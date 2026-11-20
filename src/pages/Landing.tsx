@@ -210,15 +210,15 @@ function HeroSection() {
         <div className="lg:col-span-7 text-center lg:text-left space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-pill bg-genting-950/90 border border-genting-800 text-genting-400 text-xs font-semibold tracking-wider shadow-sm">
             <Droplet size={14} className="fill-genting-500 text-genting-500 animate-pulse" />
-            <span>SISTEM INFORMASI MEDIS DARURAT (ICE)</span>
+            <span>Kartu Medis Darurat · ICE ID</span>
           </div>
 
           <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-bone-50 leading-[1.1] tracking-tight">
-            Saat darahmu bicara, <span className="text-genting-400">nyawamu terjaga.</span>
+            Satu kartu.<br /><span className="text-genting-400">Semua yang perlu diketahui.</span>
           </h1>
 
           <p className="text-bone-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
-            Kartu medis darurat fisik dan QR digital. Saat terjadi kecelakaan atau pingsan, paramedis langsung mengetahui golongan darah, alergi fatal, dan kontak keluarga tanpa butuh koneksi internet.
+            Kartu identitas medis darurat — cetak seukuran KTP, simpan di dompet. Golongan darah, alergi, dan kontak darurat langsung terbaca. Tanpa internet. Tanpa aplikasi.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
