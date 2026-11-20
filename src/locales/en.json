@@ -1,0 +1,91 @@
+{
+  "app": { "name": "Genting", "tagline": "When it's critical, your data speaks.", "description": "Digital Emergency Medical ID Card" },
+  "nav": { "cara_kerja": "How It Works", "contoh_kartu": "Card Preview", "masuk": "Sign In", "daftar": "Sign Up", "profil": "Profile", "keluar": "Sign Out" },
+  "landing": {
+    "hero_headline": "When you can't speak,\nyour card speaks for you.",
+    "hero_sub": "Create your emergency medical ID card in 3 minutes. Scannable without internet.",
+    "cta_buat": "Create Genting Card",
+    "cta_contoh": "See Example",
+    "masalah_1_title": "Locked Phone",
+    "masalah_1_desc": "Helpers can't access your medical data on a locked phone.",
+    "masalah_2_title": "Unknown Allergies",
+    "masalah_2_desc": "Wrong medication can be fatal. Your allergy history must be accessible.",
+    "masalah_3_title": "Family Far Away",
+    "masalah_3_desc": "Emergency contacts must be reachable in seconds, not minutes.",
+    "cara_1": "Fill In Data", "cara_1_desc": "Enter blood type, allergies, and emergency contacts in one form.",
+    "cara_2": "Print QR", "cara_2_desc": "Download QR as a sticker or phone lock screen wallpaper.",
+    "cara_3": "Scan in Emergency", "cara_3_desc": "Anyone can scan the QR and immediately see your critical info.",
+    "preview_title": "Genting Card Example",
+    "keamanan_title": "Your Data, Your Control",
+    "keamanan_desc": "You choose which fields are shown. Medical data is encrypted at rest.",
+    "faq_title": "Frequently Asked Questions",
+    "faq_1_q": "Is Genting free?", "faq_1_a": "Yes, completely free.",
+    "faq_2_q": "Can the QR be read without internet?", "faq_2_a": "Yes! Offline mode stores your data directly in the QR. No connection needed at all.",
+    "faq_3_q": "Is my data safe?", "faq_3_a": "Medical data is encrypted at rest. You control which fields appear on the card.",
+    "faq_4_q": "What if I change my data?", "faq_4_a": "Online mode automatically shows the latest data. Offline mode requires reprinting the QR.",
+    "faq_5_q": "Do I need to install an app?", "faq_5_a": "No. The card reader just needs a phone camera. No login or app installation needed."
+  },
+  "auth": {
+    "daftar_title": "Create Genting Account", "daftar_sub": "Your first card ready in 3 minutes.",
+    "masuk_title": "Sign In to Genting",
+    "lupa_password_title": "Forgot Password", "lupa_password_sub": "Enter your email and we'll send a reset link.",
+    "nama_lengkap": "Full Name", "email": "Email", "password": "Password",
+    "ingat_saya": "Remember me", "lupa_password_link": "Forgot password?",
+    "daftar_btn": "Create Account", "masuk_btn": "Sign In", "kirim_reset_btn": "Send Reset Link",
+    "sudah_punya_akun": "Already have an account?", "belum_punya_akun": "Don't have an account?",
+    "setuju_syarat": "I agree to the Terms of Service and Privacy Policy",
+    "kekuatan_password": "Password strength", "password_lemah": "Weak", "password_sedang": "Medium", "password_kuat": "Strong"
+  },
+  "profile": {
+    "title": "Medical Profile", "kelengkapan": "Card Completeness",
+    "data_diri": "Personal Info", "nama_lengkap": "Full Name", "tanggal_lahir": "Date of Birth",
+    "jenis_kelamin": "Gender", "laki": "Male", "perempuan": "Female", "bahasa_kartu": "Card Language",
+    "informasi_medis": "Critical Medical Information", "golongan_darah": "Blood Type", "rhesus": "Rhesus",
+    "tidak_tahu": "Unknown", "alergi_obat": "Drug Allergies", "alergi_makanan": "Food Allergies",
+    "tambah_alergi": "Add allergy...", "reaksi": "Reaction (optional)",
+    "kondisi_medis": "Medical History", "tambah_kondisi": "Add condition...",
+    "catatan_penting": "Important Notes", "catatan_placeholder": "Example: EpiPen in red backpack",
+    "kontak_darurat": "Emergency Contacts", "nama_kontak": "Name", "hubungan": "Relationship", "telepon": "Phone Number",
+    "tambah_kontak": "Add Contact", "kontak_utama": "Primary Contact",
+    "visibilitas": "Visibility Settings", "visibilitas_desc": "Choose which information appears on your public card.",
+    "tampilkan": "Show", "sembunyikan": "Hide", "selalu_tampil": "Always shown",
+    "simpan": "Save", "tersimpan": "Saved", "menyimpan": "Saving...",
+    "pengaturan_akun": "Account Settings", "ganti_email": "Change Email", "ganti_password": "Change Password",
+    "ekspor_data": "Export Data (JSON)", "hapus_akun": "Delete Account", "hapus_konfirmasi": "Type DELETE to confirm",
+    "hubungan_ortu": "Parent", "hubungan_pasangan": "Spouse", "hubungan_anak": "Child",
+    "hubungan_saudara": "Sibling", "hubungan_teman": "Friend", "hubungan_lain": "Other"
+  },
+  "qr": {
+    "title": "QR & Card",
+    "mode_offline": "Offline Mode", "mode_online": "Online Mode", "mode_hybrid": "Hybrid Mode (Recommended)",
+    "mode_offline_desc": "Data stored in QR. Readable without internet.",
+    "mode_online_desc": "QR contains link to online card. Requires internet when scanning.",
+    "mode_hybrid_desc": "Data text + online link. Best of both modes.",
+    "unduh_png": "Download PNG", "cetak": "Print Card", "salin_link": "Copy Link",
+    "regenerate": "Generate New QR", "regenerate_warning": "Old QR will be deactivated. Continue?",
+    "data_berubah": "Data changed since last QR was generated. Needs reprint.",
+    "karakter": "characters", "batas_karakter": "QR character limit"
+  },
+  "ice": {
+    "banner": "EMERGENCY MEDICAL CARD", "golongan_darah": "Blood Type",
+    "alergi": "ALLERGIES", "kondisi": "Medical Conditions", "kontak_darurat": "Emergency Contacts",
+    "telepon": "Phone", "whatsapp": "WhatsApp", "catatan": "Notes",
+    "darurat": "Call 112", "terakhir_diperbarui": "Last updated", "noinfo": "No information"
+  },
+  "common": {
+    "simpan": "Save", "batal": "Cancel", "hapus": "Delete", "edit": "Edit",
+    "tambah": "Add", "tutup": "Close", "ya": "Yes", "tidak": "No",
+    "loading": "Loading...", "error": "An error occurred", "berhasil": "Success",
+    "konfirmasi": "Confirm", "opsional": "optional", "wajib": "required"
+  },
+  "footer": {
+    "privasi": "Privacy Policy", "syarat": "Terms of Service", "kontak": "Contact",
+    "disclaimer": "Genting only displays information entered by the card owner. Not medical advice or diagnosis. Accuracy is the responsibility of the owner."
+  },
+  "errors": {
+    "required": "This field is required", "email_invalid": "Invalid email format",
+    "password_min": "Password must be at least 8 characters", "phone_invalid": "Invalid phone number format",
+    "max_contacts": "Maximum 3 emergency contacts", "not_found": "Card not found",
+    "expired": "Token is no longer active", "server": "A server error occurred"
+  }
+}

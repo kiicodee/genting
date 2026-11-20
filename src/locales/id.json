@@ -1,0 +1,91 @@
+{
+  "app": { "name": "Genting", "tagline": "Saat genting, datamu bicara.", "description": "Kartu Identitas Medis Darurat Digital" },
+  "nav": { "cara_kerja": "Cara Kerja", "contoh_kartu": "Contoh Kartu", "masuk": "Masuk", "daftar": "Daftar", "profil": "Profil", "keluar": "Keluar" },
+  "landing": {
+    "hero_headline": "Saat kamu tidak bisa bicara,\nkartu ini yang berbicara.",
+    "hero_sub": "Buat kartu identitas medis darurat dalam 3 menit. Bisa discan tanpa internet.",
+    "cta_buat": "Buat Kartu Genting",
+    "cta_contoh": "Lihat Contoh",
+    "masalah_1_title": "HP Terkunci",
+    "masalah_1_desc": "Penolong tidak bisa akses data medismu di HP yang terkunci.",
+    "masalah_2_title": "Alergi Tidak Diketahui",
+    "masalah_2_desc": "Pemberian obat yang salah bisa fatal. Riwayat alergimu harus mudah diakses.",
+    "masalah_3_title": "Keluarga Jauh",
+    "masalah_3_desc": "Kontak darurat harus bisa dihubungi dalam hitungan detik, bukan menit.",
+    "cara_1": "Isi Data", "cara_1_desc": "Isi golongan darah, alergi, dan kontak darurat dalam satu form.",
+    "cara_2": "Cetak QR", "cara_2_desc": "Unduh QR sebagai stiker atau wallpaper lockscreen HP.",
+    "cara_3": "Scan Saat Darurat", "cara_3_desc": "Siapa pun bisa scan QR dan langsung melihat info kritismu.",
+    "preview_title": "Contoh Kartu Genting",
+    "keamanan_title": "Data Kamu, Kendalimu",
+    "keamanan_desc": "Kamu memilih field mana yang tampil. Data medis dienkripsi saat disimpan.",
+    "faq_title": "Pertanyaan Umum",
+    "faq_1_q": "Apakah Genting gratis?", "faq_1_a": "Ya, sepenuhnya gratis.",
+    "faq_2_q": "Apakah QR bisa dibaca tanpa internet?", "faq_2_a": "Ya! Mode offline menyimpan datamu langsung di QR. Tidak perlu koneksi sama sekali.",
+    "faq_3_q": "Apakah data saya aman?", "faq_3_a": "Data medis dienkripsi saat disimpan. Kamu mengontrol field mana yang tampil di kartu.",
+    "faq_4_q": "Bagaimana jika saya ganti data?", "faq_4_a": "Mode online otomatis menampilkan data terbaru. Mode offline perlu cetak QR ulang.",
+    "faq_5_q": "Apakah perlu instal aplikasi?", "faq_5_a": "Tidak. Pembaca kartu cukup punya kamera HP. Tidak perlu login atau instal apapun."
+  },
+  "auth": {
+    "daftar_title": "Buat Akun Genting", "daftar_sub": "Kartu pertamamu siap dalam 3 menit.",
+    "masuk_title": "Masuk ke Genting",
+    "lupa_password_title": "Lupa Password", "lupa_password_sub": "Masukkan emailmu dan kami kirim tautan reset.",
+    "nama_lengkap": "Nama Lengkap", "email": "Email", "password": "Password",
+    "ingat_saya": "Ingat saya", "lupa_password_link": "Lupa password?",
+    "daftar_btn": "Buat Akun", "masuk_btn": "Masuk", "kirim_reset_btn": "Kirim Tautan Reset",
+    "sudah_punya_akun": "Sudah punya akun?", "belum_punya_akun": "Belum punya akun?",
+    "setuju_syarat": "Saya setuju dengan Syarat Layanan dan Kebijakan Privasi",
+    "kekuatan_password": "Kekuatan password", "password_lemah": "Lemah", "password_sedang": "Sedang", "password_kuat": "Kuat"
+  },
+  "profile": {
+    "title": "Profil Medis", "kelengkapan": "Kelengkapan Kartu",
+    "data_diri": "Data Diri", "nama_lengkap": "Nama Lengkap", "tanggal_lahir": "Tanggal Lahir",
+    "jenis_kelamin": "Jenis Kelamin", "laki": "Laki-laki", "perempuan": "Perempuan", "bahasa_kartu": "Bahasa Kartu",
+    "informasi_medis": "Informasi Medis Kritis", "golongan_darah": "Golongan Darah", "rhesus": "Rhesus",
+    "tidak_tahu": "Tidak tahu", "alergi_obat": "Alergi Obat", "alergi_makanan": "Alergi Makanan",
+    "tambah_alergi": "Tambah alergi...", "reaksi": "Reaksi (opsional)",
+    "kondisi_medis": "Riwayat Kondisi Medis", "tambah_kondisi": "Tambah kondisi...",
+    "catatan_penting": "Catatan Penting", "catatan_placeholder": "Contoh: Gunakan EpiPen di tas ransel merah",
+    "kontak_darurat": "Kontak Darurat", "nama_kontak": "Nama", "hubungan": "Hubungan", "telepon": "Nomor Telepon",
+    "tambah_kontak": "Tambah Kontak", "kontak_utama": "Kontak Utama",
+    "visibilitas": "Pengaturan Visibilitas", "visibilitas_desc": "Pilih informasi yang tampil di kartu publikmu.",
+    "tampilkan": "Tampilkan", "sembunyikan": "Sembunyikan", "selalu_tampil": "Selalu tampil",
+    "simpan": "Simpan", "tersimpan": "Tersimpan", "menyimpan": "Menyimpan...",
+    "pengaturan_akun": "Pengaturan Akun", "ganti_email": "Ganti Email", "ganti_password": "Ganti Password",
+    "ekspor_data": "Ekspor Data (JSON)", "hapus_akun": "Hapus Akun", "hapus_konfirmasi": "Ketik DELETE untuk konfirmasi",
+    "hubungan_ortu": "Orang tua", "hubungan_pasangan": "Pasangan", "hubungan_anak": "Anak",
+    "hubungan_saudara": "Saudara", "hubungan_teman": "Teman", "hubungan_lain": "Lainnya"
+  },
+  "qr": {
+    "title": "QR & Kartu",
+    "mode_offline": "Mode Offline", "mode_online": "Mode Online", "mode_hybrid": "Mode Hybrid (Rekomendasi)",
+    "mode_offline_desc": "Data tersimpan di QR. Bisa dibaca tanpa internet.",
+    "mode_online_desc": "QR berisi link ke kartu online. Butuh internet saat scan.",
+    "mode_hybrid_desc": "Teks data + link online. Terbaik dari dua mode.",
+    "unduh_png": "Unduh PNG", "cetak": "Cetak Kartu", "salin_link": "Salin Link",
+    "regenerate": "Buat QR Baru", "regenerate_warning": "QR lama akan tidak aktif. Lanjutkan?",
+    "data_berubah": "Data berubah sejak QR terakhir dibuat. Perlu cetak ulang.",
+    "karakter": "karakter", "batas_karakter": "Batas karakter QR"
+  },
+  "ice": {
+    "banner": "KARTU DARURAT MEDIS", "golongan_darah": "Golongan Darah",
+    "alergi": "ALERGI", "kondisi": "Kondisi Medis", "kontak_darurat": "Kontak Darurat",
+    "telepon": "Telepon", "whatsapp": "WhatsApp", "catatan": "Catatan",
+    "darurat": "Hubungi 112", "terakhir_diperbarui": "Terakhir diperbarui", "noinfo": "Tidak ada informasi"
+  },
+  "common": {
+    "simpan": "Simpan", "batal": "Batal", "hapus": "Hapus", "edit": "Edit",
+    "tambah": "Tambah", "tutup": "Tutup", "ya": "Ya", "tidak": "Tidak",
+    "loading": "Memuat...", "error": "Terjadi kesalahan", "berhasil": "Berhasil",
+    "konfirmasi": "Konfirmasi", "opsional": "opsional", "wajib": "wajib"
+  },
+  "footer": {
+    "privasi": "Kebijakan Privasi", "syarat": "Syarat Layanan", "kontak": "Kontak",
+    "disclaimer": "Genting hanya menampilkan informasi yang diisi oleh pemilik kartu. Bukan saran medis atau diagnosis. Akurasi menjadi tanggung jawab pemilik."
+  },
+  "errors": {
+    "required": "Field ini wajib diisi", "email_invalid": "Format email tidak valid",
+    "password_min": "Password minimal 8 karakter", "phone_invalid": "Format nomor telepon tidak valid",
+    "max_contacts": "Maksimal 3 kontak darurat", "not_found": "Kartu tidak ditemukan",
+    "expired": "Token sudah tidak aktif", "server": "Terjadi kesalahan server"
+  }
+}
