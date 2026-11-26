@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Eye, EyeOff, Zap } from 'lucide-react'
+import { Eye, EyeOff } from 'lucide-react'
 import { loginSchema, type LoginInput } from '@/lib/validators'
 import { useAuth } from '@/hooks/useAuth'
 import toast from 'react-hot-toast'
@@ -12,17 +12,21 @@ export default function Login() {
   const navigate = useNavigate()
   const [showPass, setShowPass] = useState(false)
   const [isDemoLoading, setIsDemoLoading] = useState(false)
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<LoginInput>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
   })
 
   const onSubmit = async (data: LoginInput) => {
     try {
       await login(data.email, data.password)
-      toast.success('Berhasil masuk!')
+      toast.success('Berhasil masuk')
       navigate('/profile')
     } catch {
-      toast.error('Email atau password salah.')
+      toast.error('Email atau kata sandi tidak cocok.')
     }
   }
 
@@ -30,119 +34,118 @@ export default function Login() {
     try {
       setIsDemoLoading(true)
       await login('demo@genting.id', 'demo12345')
-      toast.success('Masuk sebagai Akun Demo')
+      toast.success('Masuk ke akun demo')
       navigate('/profile')
     } catch {
-      toast.error('Gagal masuk')
+      toast.error('Gagal masuk ke akun demo')
     } finally {
       setIsDemoLoading(false)
     }
   }
 
   return (
-    <div className="min-h-screen bg-void flex flex-col">
-      {/* Top bar */}
-      <div className="px-6 py-5 flex items-center justify-between border-b border-mist">
-        <Link to="/" className="font-display font-black text-xl text-bone-50">GENTING<span className="text-genting-500">.</span></Link>
-        <Link to="/register" className="text-bone-400 hover:text-bone-100 text-sm transition-colors">
-          Belum punya akun? <span className="text-genting-400 font-semibold">Daftar</span>
+    <div className="gt-shell flex flex-col">
+      <header className="h-[72px] border-b border-black/10 bg-[#f8f7f4] px-6 flex items-center justify-between">
+        <Link to="/" className="nav__logo">
+          <span className="mark" data-mark="arc" aria-hidden="true" />
+          Genting
         </Link>
-      </div>
+        <Link to="/register" className="text-sm font-medium text-[#141311] hover:text-[#c92616]">
+          Belum punya akun? Daftar
+        </Link>
+      </header>
 
-      <div className="flex-1 flex items-center justify-center px-6 py-12">
-        <div className="w-full max-w-sm">
-          <div className="text-center mb-8">
-            <h1 className="font-display font-black text-3xl text-bone-50 mb-2">Masuk ke Genting</h1>
-            <p className="text-bone-500 text-sm">Kelola kartu identitas medismu</p>
+      <main className="flex-1 flex items-center justify-center px-6 py-12">
+        <div className="w-full max-w-[420px] gt-card space-y-6">
+          <div>
+            <h1 className="text-[32px] font-medium tracking-[-0.03em] leading-tight text-[#141311] m-0">
+              Masuk ke Genting
+            </h1>
+            <p className="text-base text-[#686764] mt-2 mb-0">
+              Kelola data medis dan cetak kartu daruratmu.
+            </p>
           </div>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
             <div>
-              <label className="block text-bone-300 text-sm font-medium mb-2">Email</label>
+              <label htmlFor="login-email" className="block text-sm font-medium text-[#141311] mb-1.5">
+                Email
+              </label>
               <input
+                id="login-email"
                 {...register('email')}
                 type="email"
-                className="input-field"
-                placeholder="kamu@email.com"
+                className="gt-input"
+                placeholder="nama@email.com"
                 autoComplete="email"
               />
-              {errors.email && <p className="text-genting-400 text-xs mt-1">{errors.email.message}</p>}
+              {errors.email && <p className="text-sm text-[#c92616] mt-1 mb-0">{errors.email.message}</p>}
             </div>
 
             <div>
-              <div className="flex items-center justify-between mb-2">
-                <label className="text-bone-300 text-sm font-medium">Password</label>
-                <Link to="/forgot-password" className="text-xs text-bone-500 hover:text-genting-400 transition-colors">
-                  Lupa password?
+              <div className="flex items-center justify-between mb-1.5">
+                <label htmlFor="login-pass" className="text-sm font-medium text-[#141311]">
+                  Kata sandi
+                </label>
+                <Link to="/forgot-password" className="text-sm text-[#686764] hover:text-[#141311]">
+                  Lupa kata sandi?
                 </Link>
               </div>
               <div className="relative">
                 <input
+                  id="login-pass"
                   {...register('password')}
                   type={showPass ? 'text' : 'password'}
-                  className="input-field pr-12"
-                  placeholder="Password kamu"
+                  className="gt-input pr-12"
+                  placeholder="Masukkan kata sandi"
                   autoComplete="current-password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPass(!showPass)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-bone-500 hover:text-bone-300"
+                  aria-label={showPass ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 bg-transparent border-0 text-[#686764] hover:text-[#141311] cursor-pointer"
                 >
-                  {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
+                  {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
-              {errors.password && <p className="text-genting-400 text-xs mt-1">{errors.password.message}</p>}
+              {errors.password && <p className="text-sm text-[#c92616] mt-1 mb-0">{errors.password.message}</p>}
             </div>
 
-            <div className="flex items-center gap-3">
-              <input
-                {...register('remember')}
-                id="remember"
-                type="checkbox"
-                className="w-4 h-4 rounded border-mist bg-shadow text-genting-600 focus:ring-genting-500"
-              />
-              <label htmlFor="remember" className="text-bone-400 text-sm">Ingat saya</label>
-            </div>
+            <label htmlFor="remember" className="inline-flex items-center gap-2.5 text-sm text-[#141311] cursor-pointer">
+              <input {...register('remember')} id="remember" type="checkbox" className="w-4 h-4 accent-[#c92616]" />
+              <span>Ingat saya di perangkat ini</span>
+            </label>
 
-            <button type="submit" disabled={isSubmitting || isDemoLoading} className="btn-primary w-full py-4 text-base">
-              {isSubmitting ? 'Memuat...' : 'Masuk'}
+            <button type="submit" disabled={isSubmitting || isDemoLoading} className="btn btn--primary w-full">
+              {isSubmitting ? 'Memuat...' : 'Masuk ke akun'}
             </button>
           </form>
 
-          <div className="relative my-6">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-mist" />
-            </div>
-            <div className="relative flex justify-center text-xs">
-              <span className="bg-void px-3 text-bone-500 uppercase tracking-wider">Atau</span>
-            </div>
+          <div className="border-t border-black/10 pt-5 space-y-4">
+            <button
+              type="button"
+              onClick={handleDemoLogin}
+              disabled={isSubmitting || isDemoLoading}
+              className="btn btn--secondary w-full"
+            >
+              {isDemoLoading ? 'Memuat...' : 'Coba dengan akun demo'}
+            </button>
+
+            <p className="text-sm text-[#686764] text-center m-0">
+              Dengan masuk, kamu menyetujui{' '}
+              <Link to="/terms" className="underline text-[#141311]">
+                Syarat layanan
+              </Link>{' '}
+              dan{' '}
+              <Link to="/privacy" className="underline text-[#141311]">
+                Kebijakan privasi
+              </Link>
+              .
+            </p>
           </div>
-
-          <button
-            type="button"
-            onClick={handleDemoLogin}
-            disabled={isSubmitting || isDemoLoading}
-            className="btn-secondary w-full py-3.5 text-sm flex items-center justify-center gap-2 text-bone-200 border-genting-900/80 hover:border-genting-700 hover:bg-genting-950/40"
-          >
-            {isDemoLoading ? (
-              'Memuat...'
-            ) : (
-              <>
-                <Zap size={16} className="text-amber-400 fill-amber-400" />
-                <span>Masuk Cepat (Akun Demo)</span>
-              </>
-            )}
-          </button>
-
-          <p className="text-center text-bone-600 text-xs mt-8">
-            Dengan masuk, kamu menyetujui{' '}
-            <Link to="/terms" className="text-bone-400 hover:text-bone-200">Syarat Layanan</Link>
-            {' '}dan{' '}
-            <Link to="/privacy" className="text-bone-400 hover:text-bone-200">Kebijakan Privasi</Link>.
-          </p>
         </div>
-      </div>
+      </main>
     </div>
   )
 }

@@ -7,21 +7,21 @@ interface ToggleProps {
 
 export function Toggle({ checked, onChange, label, disabled }: ToggleProps) {
   return (
-    <label className="toggle-label cursor-pointer select-none">
-      {label && <span className="text-sm text-bone-200">{label}</span>}
+    <label className="flex items-center justify-between gap-4 cursor-pointer select-none py-2">
+      {label && <span className="text-sm text-ink font-medium">{label}</span>}
       <button
         type="button"
         role="switch"
         aria-checked={checked}
         disabled={disabled}
         onClick={() => onChange(!checked)}
-        className={`relative inline-flex h-6 w-11 items-center rounded-pill transition-colors duration-250
-          ${checked ? 'bg-genting-600' : 'bg-mist'}
-          ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
+        className={`relative inline-flex h-7 w-12 items-center rounded-full border transition-colors duration-200
+          ${checked ? 'bg-ink border-ink' : 'bg-surface border-ink/20'}
+          ${disabled ? 'opacity-40 cursor-not-allowed' : ''}`}
       >
         <span
-          className={`inline-block h-4 w-4 transform rounded-full bg-bone-50 transition-transform duration-250
-            ${checked ? 'translate-x-6' : 'translate-x-1'}`}
+          className={`inline-block h-5 w-5 rounded-full transition-transform duration-200
+            ${checked ? 'translate-x-6 bg-paper' : 'translate-x-1 bg-muted'}`}
         />
       </button>
     </label>

@@ -13,18 +13,18 @@ const RHESUS: Array<'+' | '-'> = ['+', '-']
 
 export function BloodTypeSelect({ value, rhesus, onChangeBlood, onChangeRhesus, error }: BloodTypeSelectProps) {
   return (
-    <div className="flex flex-col gap-2">
-      <label className="text-sm text-bone-300 font-medium">Golongan Darah</label>
+    <div className="flex flex-col gap-3">
+      <label className="text-sm font-medium text-ink">Golongan Darah</label>
       <div className="flex gap-2 flex-wrap">
         {BLOOD_TYPES.map(bt => (
           <button
             key={bt}
             type="button"
             onClick={() => onChangeBlood(bt)}
-            className={`px-4 py-2 rounded-pill text-sm font-semibold border transition-colors duration-250
+            className={`w-14 h-12 rounded-xl text-lg font-medium border transition-colors
               ${value === bt
-                ? 'bg-genting-600 border-genting-600 text-bone-50'
-                : 'bg-transparent border-mist text-bone-300 hover:border-bone-500'}`}
+                ? 'bg-signal border-signal text-paper'
+                : 'bg-white border-ink/15 text-ink hover:border-ink/40'}`}
           >
             {bt === 'tidak_tahu' ? '?' : bt}
           </button>
@@ -37,17 +37,17 @@ export function BloodTypeSelect({ value, rhesus, onChangeBlood, onChangeRhesus, 
               key={r}
               type="button"
               onClick={() => onChangeRhesus(r)}
-              className={`px-4 py-2 rounded-pill text-sm font-semibold border transition-colors duration-250
+              className={`w-14 h-12 rounded-xl text-lg font-medium border transition-colors
                 ${rhesus === r
-                  ? 'bg-genting-600 border-genting-600 text-bone-50'
-                  : 'bg-transparent border-mist text-bone-300 hover:border-bone-500'}`}
+                  ? 'bg-ink border-ink text-paper'
+                  : 'bg-white border-ink/15 text-ink hover:border-ink/40'}`}
             >
               {r}
             </button>
           ))}
         </div>
       )}
-      {error && <p className="text-xs text-genting-400">{error}</p>}
+      {error && <p className="text-xs text-signal">{error}</p>}
     </div>
   )
 }

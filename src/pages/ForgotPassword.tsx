@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Mail, ArrowLeft, CheckCircle } from 'lucide-react'
+import { ArrowLeft, CheckCircle } from 'lucide-react'
 import { forgotPasswordSchema, type ForgotPasswordInput } from '@/lib/validators'
 import { useAuth } from '@/hooks/useAuth'
 import toast from 'react-hot-toast'
@@ -10,7 +10,11 @@ import toast from 'react-hot-toast'
 export default function ForgotPassword() {
   const { resetPassword } = useAuth()
   const [sent, setSent] = useState(false)
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<ForgotPasswordInput>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<ForgotPasswordInput>({
     resolver: zodResolver(forgotPasswordSchema),
   })
 
@@ -24,55 +28,62 @@ export default function ForgotPassword() {
   }
 
   return (
-    <div className="min-h-screen bg-void flex flex-col">
-      <div className="px-6 py-5 border-b border-mist">
-        <Link to="/" className="font-display font-black text-xl text-bone-50">GENTING<span className="text-genting-500">.</span></Link>
-      </div>
+    <div className="gt-shell flex flex-col">
+      <header className="h-[72px] border-b border-black/10 bg-[#f8f7f4] px-6 flex items-center justify-between">
+        <Link to="/" className="nav__logo">
+          <span className="mark" data-mark="arc" aria-hidden="true" />
+          Genting
+        </Link>
+        <Link to="/login" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#141311]">
+          <ArrowLeft size={16} />
+          <span>Kembali ke masuk</span>
+        </Link>
+      </header>
 
-      <div className="flex-1 flex items-center justify-center px-6 py-12">
-        <div className="w-full max-w-sm">
-          <Link to="/login" className="inline-flex items-center gap-2 text-bone-500 hover:text-bone-300 text-sm mb-8 transition-colors">
-            <ArrowLeft size={16} /> Kembali ke login
-          </Link>
-
+      <main className="flex-1 flex items-center justify-center px-6 py-12">
+        <div className="w-full max-w-[420px] gt-card space-y-5">
           {sent ? (
-            <div className="text-center">
-              <div className="w-16 h-16 rounded-full bg-ok/10 border border-ok/30 flex items-center justify-center mx-auto mb-6">
-                <CheckCircle size={28} className="text-ok" />
-              </div>
-              <h2 className="font-display font-black text-2xl text-bone-50 mb-3">Email terkirim!</h2>
-              <p className="text-bone-400 text-sm mb-6">Cek inbox kamu. Tautan reset berlaku 30 menit.</p>
-              <Link to="/login" className="btn-secondary w-full flex justify-center">Kembali ke Login</Link>
+            <div className="space-y-4">
+              <CheckCircle size={28} className="text-[#15803d]" />
+              <h1 className="text-[28px] font-medium tracking-[-0.02em] m-0">Email reset terkirim</h1>
+              <p className="text-base text-[#686764] m-0">
+                Periksa kotak masukmu. Tautan pengaturan ulang kata sandi berlaku 30 menit.
+              </p>
+              <Link to="/login" className="btn btn--primary w-full">
+                Kembali ke masuk
+              </Link>
             </div>
           ) : (
             <>
-              <div className="text-center mb-8">
-                <div className="w-16 h-16 rounded-full bg-genting-950 border border-genting-900 flex items-center justify-center mx-auto mb-4">
-                  <Mail size={28} className="text-genting-400" />
-                </div>
-                <h1 className="font-display font-black text-3xl text-bone-50 mb-2">Lupa Password</h1>
-                <p className="text-bone-500 text-sm">Masukkan emailmu. Kami kirim tautan reset, berlaku 30 menit.</p>
+              <div>
+                <h1 className="text-[28px] font-medium tracking-[-0.02em] m-0">Atur ulang kata sandi</h1>
+                <p className="text-base text-[#686764] mt-2 mb-0">
+                  Masukkan email akunmu. Kami kirimkan tautan reset berlaku 30 menit.
+                </p>
               </div>
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
                 <div>
-                  <label className="block text-bone-300 text-sm font-medium mb-2">Email</label>
+                  <label htmlFor="fp-email" className="block text-sm font-medium text-[#141311] mb-1.5">
+                    Email
+                  </label>
                   <input
+                    id="fp-email"
                     {...register('email')}
                     type="email"
-                    className="input-field"
-                    placeholder="kamu@email.com"
+                    className="gt-input"
+                    placeholder="nama@email.com"
                     autoComplete="email"
                   />
-                  {errors.email && <p className="text-genting-400 text-xs mt-1">{errors.email.message}</p>}
+                  {errors.email && <p className="text-sm text-[#c92616] mt-1 mb-0">{errors.email.message}</p>}
                 </div>
-                <button type="submit" disabled={isSubmitting} className="btn-primary w-full py-4">
-                  {isSubmitting ? 'Mengirim...' : 'Kirim Tautan Reset'}
+                <button type="submit" disabled={isSubmitting} className="btn btn--primary w-full">
+                  {isSubmitting ? 'Mengirim...' : 'Kirim tautan reset'}
                 </button>
               </form>
             </>
           )}
         </div>
-      </div>
+      </main>
     </div>
   )
 }

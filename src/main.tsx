@@ -1,17 +1,17 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
+import { flushSync } from 'react-dom'
 import './index.css'
 import { AppRouter } from './routes/AppRouter'
-import { Toaster } from 'react-hot-toast'
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <AppRouter />
-    <Toaster
-      position="top-center"
-      toastOptions={{
-        style: { background: '#1A1A1E', color: '#F5F4F0', border: '1px solid #2A2A30' },
-      }}
-    />
-  </React.StrictMode>
-)
+const root = ReactDOM.createRoot(document.getElementById('root')!)
+
+// Commit the initial route synchronously so tasteskill system.js / motion.js / layout.js / diagrams
+// mount cleanly against the live DOM on first paint without modifying any kit file.
+flushSync(() => {
+  root.render(
+    <React.StrictMode>
+      <AppRouter />
+    </React.StrictMode>
+  )
+})

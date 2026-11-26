@@ -14,7 +14,6 @@ export interface PhoneButtonProps {
   telepon?: string
   isMain?: boolean
   showWhatsApp?: boolean
-  // backward compatibility props
   phone?: string
   label?: string
   className?: string
@@ -48,13 +47,9 @@ export function PhoneButton({
   const digits = rawPhone.replace(/\D/g, '')
   const waNumber = digits.startsWith('0') ? '62' + digits.slice(1) : digits
 
-  // Simple button mode when only phone/label is supplied
   if (!finalHubungan && !contact && !nama && phone) {
     return (
-      <a
-        href={`tel:${digits}`}
-        className={`btn-primary inline-flex items-center gap-2 ${className}`}
-      >
+      <a href={`tel:${digits}`} className={`btn btn--primary ${className}`}>
         <Phone size={16} />
         {label ?? phone}
       </a>
@@ -62,29 +57,31 @@ export function PhoneButton({
   }
 
   return (
-    <div className={`bg-shadow rounded-2xl p-4 border border-mist ${className}`}>
-      <div className="mb-3">
+    <div
+      className={`rounded-xl bg-white border border-ink/15 overflow-hidden ${className}`}
+    >
+      <div className="p-4 border-b border-ink/10">
         <div className="flex items-center gap-2 mb-1">
           {isPrimary && (
-            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-genting-900 border border-genting-700 text-genting-300 inline-flex items-center gap-1">
-              <Star size={11} className="fill-genting-400 text-genting-400 flex-shrink-0" />
-              <span>UTAMA</span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-signal text-paper px-2 py-0.5 text-xs font-medium">
+              <Star size={11} className="fill-current" />
+              Utama
             </span>
           )}
-          <p className="text-white font-bold text-lg leading-tight">{finalNama}</p>
+          <p className="text-lg font-medium text-ink leading-tight">{finalNama}</p>
         </div>
-        <p className="text-gray-400 text-sm">
+        <p className="font-mono text-xs text-muted">
           {finalHubungan ? `${finalHubungan} · ` : ''}
           {formatPhone(rawPhone)}
         </p>
       </div>
-      <div className="flex gap-2">
+      <div className="flex">
         <a
           href={`tel:${digits}`}
-          className="flex-1 flex items-center justify-center gap-2 py-4 rounded-xl bg-genting-700 hover:bg-genting-600 active:bg-genting-800 text-white font-bold text-base transition-colors min-h-[56px]"
+          className="flex-1 flex items-center justify-center gap-2 py-3.5 bg-signal text-paper font-medium text-sm min-h-[52px] hover:opacity-90 transition-opacity"
           aria-label={`Telepon ${finalNama}`}
         >
-          <Phone size={22} />
+          <Phone size={16} />
           Telepon
         </a>
         {showWhatsApp && (
@@ -92,10 +89,10 @@ export function PhoneButton({
             href={`https://wa.me/${waNumber}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center px-4 py-4 rounded-xl bg-shadow border border-mist hover:border-green-700 text-green-400 font-bold transition-colors min-h-[56px]"
+            className="flex items-center justify-center px-5 py-3.5 bg-surface border-l border-ink/10 text-ink hover:bg-ink hover:text-paper transition-colors min-h-[52px]"
             aria-label={`WhatsApp ${finalNama}`}
           >
-            <MessageCircle size={20} />
+            <MessageCircle size={17} />
           </a>
         )}
       </div>

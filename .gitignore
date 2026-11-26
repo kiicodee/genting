@@ -34,3 +34,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Tasteskill verification cache & screenshots
+.taste-skill/

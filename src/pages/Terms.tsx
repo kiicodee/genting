@@ -1,126 +1,67 @@
 import { Link } from 'react-router-dom'
-import { FileText } from 'lucide-react'
 
 const sections = [
   {
-    title: '1. Deskripsi Layanan',
+    title: '1. Deskripsi layanan',
     content: [
-      'Genting adalah aplikasi web yang memungkinkan pengguna membuat dan berbagi kartu identitas medis darurat (ICE Card) berbasis QR.',
-      'Kartu Genting dirancang untuk memberikan informasi medis penting kepada penolong pertama (first responder) saat pemilik kartu tidak dapat berkomunikasi.',
-      'Layanan tersedia secara gratis untuk semua pengguna terdaftar. Tidak ada fitur berbayar atau langganan.',
-      'Genting beroperasi sebagai layanan independen dan bukan merupakan bagian dari sistem layanan kesehatan resmi manapun.',
+      'Genting adalah aplikasi web gratis untuk membuat kartu identitas medis darurat (ICE) dan kode QR offline maupun online.',
+      'Genting beroperasi independen dan bukan bagian dari layanan kesehatan pemerintah atau rumah sakit tertentu.',
     ],
   },
   {
-    title: '2. Tanggung Jawab Pengguna',
+    title: '2. Tanggung jawab pengguna',
     content: [
-      'Kamu bertanggung jawab penuh atas keakuratan data medis yang kamu isi. Genting tidak memverifikasi kebenaran informasi yang kamu masukkan.',
-      'Kamu wajib memperbarui kartu jika ada perubahan informasi medis penting — terutama alergi, kondisi, dan kontak darurat.',
-      'Kamu tidak boleh mengisi data orang lain tanpa izin mereka yang sah.',
-      'Kamu bertanggung jawab menjaga kerahasiaan akun dan password. Segera hubungi kami jika akunmu diakses tanpa izin.',
-      'Penggunaan layanan ini untuk tujuan penipuan, penghinaan, atau aktivitas ilegal apapun dilarang keras.',
+      'Pemilik kartu bertanggung jawab penuh atas keakuratan golongan darah, alergi, kondisi medis, dan nomor kontak yang diisi.',
+      'Perbarui kartu segera bila riwayat alergi atau kontak darurat berubah.',
     ],
   },
   {
-    title: '3. Disclaimer Medis',
+    title: '3. Batasan medis',
     content: [
-      'Genting BUKAN pengganti saran, diagnosis, atau penanganan medis profesional.',
-      'Informasi di kartu Genting hanya membantu penolong pertama mendapatkan konteks awal — keputusan medis tetap menjadi wewenang tenaga kesehatan berlisensi.',
-      'Kami tidak bertanggung jawab atas keputusan medis yang diambil berdasarkan informasi di kartu Genting.',
-      'Pastikan informasi alergi dan kondisi medis kamu diverifikasi oleh dokter sebelum dicantumkan di kartu.',
-    ],
-  },
-  {
-    title: '4. Batasan Tanggung Jawab',
-    content: [
-      'Genting disediakan "sebagaimana adanya" (as is) tanpa jaminan ketersediaan atau akurasi 100%.',
-      'Kami tidak bertanggung jawab atas kerugian langsung atau tidak langsung yang timbul dari penggunaan atau ketidakmampuan menggunakan layanan.',
-      'Kami tidak menjamin bahwa QR selalu dapat dibaca dalam semua kondisi — kerusakan fisik, perubahan format, atau masalah teknis dapat memengaruhi keterbacaan.',
-      'Dalam mode offline, data tersimpan di QR itu sendiri. Jika QR rusak atau hilang, data tidak dapat dipulihkan oleh kami.',
-    ],
-  },
-  {
-    title: '5. Penghentian & Penghapusan Akun',
-    content: [
-      'Kamu dapat menghapus akun kapan pun melalui Pengaturan Akun. Penghapusan bersifat permanen.',
-      'Kami berhak menangguhkan atau menghapus akun yang melanggar syarat ini setelah pemberitahuan, kecuali untuk pelanggaran berat yang memerlukan tindakan segera.',
-      'Jika layanan Genting dihentikan secara permanen, kami akan memberikan pemberitahuan minimal 30 hari sebelumnya agar kamu dapat mengunduh data.',
-    ],
-  },
-  {
-    title: '6. Perubahan Syarat',
-    content: [
-      'Kami dapat memperbarui syarat layanan ini. Perubahan material akan diumumkan melalui email terdaftar atau notifikasi di aplikasi.',
-      'Penggunaan layanan setelah tanggal berlakunya perubahan dianggap sebagai persetujuan terhadap syarat baru.',
-      'Versi terbaru selalu tersedia di halaman ini. Periksa tanggal "terakhir diperbarui" di bagian atas untuk mengetahui versi yang berlaku.',
+      'Genting bukan pengganti diagnosis, saran, atau tindakan medis profesional.',
+      'Informasi di kartu hanya memberi konteks awal kepada penolong pertama; keputusan tindakan tetap berada pada tenaga kesehatan berlisensi.',
     ],
   },
 ]
 
 export default function Terms() {
   return (
-    <div className="min-h-screen bg-void flex flex-col">
-      {/* Header */}
-      <div className="px-6 py-5 border-b border-mist">
-        <Link to="/" className="font-display font-black text-xl text-bone-50">
-          GENTING<span className="text-genting-500">.</span>
+    <div className="gt-shell">
+      <header className="h-[72px] border-b border-black/10 bg-[#f8f7f4] px-6 flex items-center justify-between">
+        <Link to="/" className="nav__logo">
+          <span className="mark" data-mark="arc" aria-hidden="true" />
+          Genting
         </Link>
-      </div>
+        <Link to="/privacy" className="text-sm font-medium text-[#141311]">
+          Kebijakan privasi
+        </Link>
+      </header>
 
-      <div className="flex-1 px-6 py-16">
-        <div className="max-w-2xl mx-auto">
-          {/* Title */}
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-12 rounded-card bg-genting-950 border border-genting-900 flex items-center justify-center flex-shrink-0">
-              <FileText size={22} className="text-genting-400" />
-            </div>
-            <div>
-              <p className="text-genting-500 text-xs font-semibold uppercase tracking-widest mb-1">Legal</p>
-              <h1 className="font-display font-black text-3xl text-bone-50">Syarat Layanan</h1>
-            </div>
-          </div>
-          <p className="text-bone-500 text-sm mb-12">
-            Terakhir diperbarui: 14 November 2026 · Dengan menggunakan Genting, kamu menyetujui syarat berikut.
-          </p>
-
-          <div className="card-section mb-6 border-genting-800/50">
-            <p className="text-bone-300 text-sm leading-relaxed">
-              Harap baca syarat layanan ini dengan seksama sebelum menggunakan Genting. Layanan ini dirancang untuk
-              situasi darurat medis — penggunaan yang bertanggung jawab sangat penting untuk keselamatanmu dan orang lain.
-            </p>
-          </div>
-
-          <div className="space-y-8">
-            {sections.map(({ title, content }) => (
-              <section key={title}>
-                <h2 className="font-display font-bold text-lg text-bone-100 mb-4">{title}</h2>
-                <ul className="space-y-3">
-                  {content.map((item, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <span className="w-1.5 h-1.5 rounded-full bg-genting-600 flex-shrink-0 mt-2" />
-                      <p className="text-bone-400 text-sm leading-relaxed">{item}</p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
-
-          <div className="mt-12 p-5 rounded-card bg-abyss border border-mist">
-            <p className="text-bone-500 text-sm">
-              Pertanyaan tentang syarat layanan?{' '}
-              <a href="mailto:hukum@genting.id" className="text-genting-400 hover:text-genting-300 transition-colors">
-                hukum@genting.id
-              </a>
-            </p>
-          </div>
-
-          <div className="mt-8 flex gap-4">
-            <Link to="/" className="text-bone-500 hover:text-bone-300 text-sm transition-colors">← Beranda</Link>
-            <Link to="/privacy" className="text-bone-500 hover:text-bone-300 text-sm transition-colors">Kebijakan Privasi →</Link>
-          </div>
+      <main className="max-w-[720px] mx-auto px-6 py-14 space-y-8">
+        <div>
+          <h1 className="text-[40px] font-medium tracking-[-0.03em] leading-tight m-0">Syarat layanan</h1>
+          <p className="text-sm text-[#686764] mt-2 mb-0">Diperbarui 14 November 2026</p>
         </div>
-      </div>
+
+        <div className="space-y-8">
+          {sections.map(s => (
+            <section key={s.title} className="space-y-3">
+              <h2 className="text-[22px] font-medium m-0">{s.title}</h2>
+              <ul className="space-y-2 pl-5 text-base text-[#141311]">
+                {s.content.map(item => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+
+        <p className="pt-4 border-t border-black/10 text-sm">
+          <Link to="/" className="underline text-[#141311]">
+            Kembali ke beranda
+          </Link>
+        </p>
+      </main>
     </div>
   )
 }

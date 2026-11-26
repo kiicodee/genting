@@ -1,65 +1,863 @@
-@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
-
-@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html { @apply scroll-smooth; }
-  body { @apply bg-void text-bone-100 antialiased; }
-  * { @apply box-border; }
+/* ============================================================================
+   GENTING — TASTESKILL 2.5 PAGE CSS (ONLY VISUAL INTERNALS & APP SUBPAGES)
+   Never overrides system.css, cards.css, motion.css, layout.css base rules.
+   ============================================================================ */
+
+/* Prevent Tailwind v3 logical inset utilities (.start-4, .start-7, .start-10)
+   from shifting positioned tasteskill grid items sideways */
+.start-1,
+.start-2,
+.start-3,
+.start-4,
+.start-5,
+.start-6,
+.start-7,
+.start-8,
+.start-9,
+.start-10 {
+  inset-inline-start: auto;
 }
 
-@layer components {
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-pill
-           bg-genting-600 text-bone-50 font-semibold text-sm
-           hover:bg-genting-500 active:bg-genting-700
-           transition-all duration-250 ease-smooth
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-genting-400
-           disabled:opacity-50 disabled:cursor-not-allowed
-           min-h-[44px];
+/* Hide React root when Landing portals header/main/footer directly into body */
+#root:empty {
+  display: none;
+}
+
+/* Lift muted contrast inside UI mocks above 4.5:1 */
+.ui {
+  --u-muted: #52514e;
+}
+
+/* Keep one consistent primary button height and label size across nav, hero, and close */
+.hero--triptych .hero__cta .btn,
+.nav__actions .btn {
+  height: var(--btn-h);
+  padding-inline: var(--s-5);
+  font-size: var(--t-body);
+}
+@media (max-width: 1279px) {
+  .hero--triptych .hero__cta .btn {
+    height: var(--btn-h);
+    font-size: var(--t-body);
   }
-  .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-pill
-           bg-transparent border border-bone-700 text-bone-200 font-semibold text-sm
-           hover:border-bone-400 hover:text-bone-50
-           transition-all duration-250 ease-smooth
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bone-500
-           disabled:opacity-50 disabled:cursor-not-allowed
-           min-h-[44px];
+}
+@media (max-width: 639px) {
+  .nav:not(.is-open) .nav__actions .btn {
+    height: 44px;
+    padding-inline: var(--s-3);
+    font-size: var(--t-small);
   }
-  .btn-danger {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-pill
-           bg-genting-900 border border-genting-700 text-genting-300 font-semibold text-sm
-           hover:bg-genting-800 hover:text-genting-100
-           transition-all duration-250 ease-smooth
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-genting-500
-           disabled:opacity-50 disabled:cursor-not-allowed
-           min-h-[44px];
+}
+@media (max-width: 359px) {
+  .nav__bar {
+    gap: 6px;
   }
-  .input-field {
-    @apply w-full px-4 py-3 rounded-card bg-shadow border border-mist text-bone-100
-           placeholder-bone-600 text-sm
-           focus:outline-none focus:border-genting-500 focus:ring-1 focus:ring-genting-500
-           transition-colors duration-250
-           min-h-[44px];
+  .nav__logo {
+    font-size: 16px;
+    gap: 4px;
   }
-  .card-section {
-    @apply bg-abyss border border-mist rounded-card p-6;
+  .nav__logo .mark:not(.mark--initial) {
+    width: 18px;
+    height: 18px;
   }
-  .ice-banner {
-    @apply bg-genting-700 text-bone-50 font-display font-black uppercase tracking-widest
-           text-center py-3 px-4 rounded-t-card;
+  .nav:not(.is-open) .nav__actions .btn {
+    padding-inline: 10px;
+    font-size: 13px;
+    gap: 4px;
   }
-  .toggle-label {
-    @apply flex items-center justify-between gap-4 py-3 border-b border-mist last:border-0;
+}
+
+/* Active section indicator in fixed nav */
+.nav__link[aria-current="location"]::after {
+  content: "";
+  position: absolute;
+  left: var(--s-3);
+  right: var(--s-3);
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .nav__link[aria-current="location"]::after {
+    left: var(--s-2);
+    right: var(--s-2);
+  }
+}
+
+/* --- Landing Page: Triptych Hero Collage Pieces (sized in cqw like hero-triptych.html) --- */
+.ly-collage {
+  container-type: inline-size;
+}
+.ly-collage .ly-piece {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 20px 44px -20px rgb(0 0 0 / 0.28);
+}
+
+/* Piece: Mini Physical Medical ID Card */
+.ly-collage .ly-piece.gt-id {
+  background: #141311;
+  color: #f8f7f4;
+  padding: 3.8cqw 4.2cqw;
+  display: grid;
+  align-content: space-between;
+  gap: 1.8cqw;
+  font: 400 max(13px, 1.95cqw)/1.3 var(--font-text);
+}
+.ly-collage .ly-piece.gt-id--light {
+  background: #ffffff;
+  color: #141311;
+  border: 1px solid rgb(20 19 17 / 0.14);
+}
+.gt-id__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.4cqw;
+  border-bottom: 1px solid rgb(248 247 244 / 0.16);
+}
+.gt-id--light .gt-id__top {
+  border-bottom-color: rgb(20 19 17 / 0.12);
+}
+.gt-id__brand {
+  font: 500 max(13px, 2.1cqw)/1 var(--font-display);
+  letter-spacing: -0.02em;
+  color: #f8f7f4;
+}
+.gt-id--light .gt-id__brand {
+  color: #141311;
+}
+.gt-id__tag {
+  font: 500 max(13px, 1.65cqw)/1 var(--font-mono);
+  color: #c8c7c2;
+}
+.gt-id--light .gt-id__tag {
+  color: #4a4946;
+}
+.gt-id__body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+.gt-id__name {
+  font: 500 max(15px, 3.1cqw)/1.05 var(--font-display);
+  letter-spacing: -0.02em;
+  margin: 0.5cqw 0 0;
+  color: #f8f7f4;
+}
+.gt-id--light .gt-id__name {
+  color: #141311;
+}
+.gt-id__lbl {
+  font: 500 max(13px, 1.65cqw)/1.2 var(--font-text);
+  color: #c8c7c2;
+  display: block;
+}
+.gt-id--light .gt-id__lbl,
+.gt-qr-card .gt-id__lbl,
+.gt-phone__in .gt-id__lbl,
+.gt-swatch .gt-id__lbl {
+  color: #4a4946;
+}
+.gt-id__blood {
+  background: #c92616;
+  color: #f8f7f4;
+  border-radius: 1.4cqw;
+  padding: 1.3cqw 2cqw;
+  font: 500 max(16px, 3.8cqw)/1 var(--font-display);
+  letter-spacing: -0.03em;
+  flex-shrink: 0;
+}
+.gt-id__meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6cqw;
+  padding-top: 1.6cqw;
+  border-top: 1px solid rgb(248 247 244 / 0.16);
+}
+.gt-id--light .gt-id__meta {
+  border-top-color: rgb(20 19 17 / 0.12);
+}
+.gt-id__val {
+  font: 500 max(13px, 1.85cqw)/1.25 var(--font-text);
+  display: block;
+  color: #f8f7f4;
+}
+.gt-id--light .gt-id__val,
+.gt-phone__in .gt-id__val {
+  color: #141311;
+}
+
+/* Piece: Profile Editor Panel */
+.ly-collage .ly-piece.gt-edit {
+  background: #ffffff;
+  color: #141311;
+  padding: 2.8cqw 3.2cqw;
+  display: grid;
+  gap: 1.5cqw;
+  border: 1px solid rgb(20 19 17 / 0.12);
+  font: 400 max(13px, 1.9cqw)/1.3 var(--font-text);
+}
+.gt-edit__lbl {
+  color: #4a4946;
+  font-size: max(13px, 1.75cqw);
+}
+.gt-edit__field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgb(20 19 17 / 0.16);
+  border-radius: 1.4cqw;
+  padding: 1.3cqw 1.8cqw;
+  font-weight: 500;
+  color: #141311;
+}
+.gt-edit__field em {
+  font-style: normal;
+  color: #b51f10;
+}
+.gt-edit__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6cqw;
+  color: #141311;
+}
+.gt-edit__tg {
+  width: 5.8cqw;
+  height: 3.2cqw;
+  border-radius: 99px;
+  background: #141311;
+  position: relative;
+  flex-shrink: 0;
+}
+.gt-edit__tg::after {
+  content: "";
+  position: absolute;
+  right: 0.45cqw;
+  top: 0.45cqw;
+  width: 2.3cqw;
+  height: 2.3cqw;
+  border-radius: 50%;
+  background: #f8f7f4;
+}
+
+/* Piece: QR Sticker / Back Card (bottom-right ends at 96%x96%, clear for pause disc) */
+.ly-collage .ly-piece.gt-qr-card {
+  background: #ffffff;
+  color: #141311;
+  border: 1px solid rgb(20 19 17 / 0.12);
+  padding: 3.2cqw 3.6cqw;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1.6cqw;
+  font: 400 max(13px, 1.9cqw)/1.3 var(--font-text);
+}
+.gt-qr-card__box {
+  background: #ffffff;
+  border-radius: 2cqw;
+  padding: 1.8cqw;
+  width: fit-content;
+  height: fit-content;
+  align-self: start;
+  border: 1px solid rgb(20 19 17 / 0.12);
+}
+.gt-qr-card__box svg {
+  display: block;
+  width: 112px;
+  height: 112px;
+}
+.gt-qr-card__foot {
+  padding-right: 9cqw;
+  color: #4a4946;
+  font-size: max(13px, 1.8cqw);
+}
+@media (max-width: 639px) {
+  .ly-collage .ly-piece.gt-qr-card {
+    padding: 2.6cqw 3cqw;
+    gap: 1.2cqw;
+  }
+  .gt-qr-card__box {
+    padding: 1.4cqw;
+  }
+  .gt-qr-card__box svg {
+    width: 78px;
+    height: 78px;
+  }
+}
+
+/* Piece: Mobile Emergency Screen */
+.ly-collage .ly-piece.gt-phone {
+  background: #141311;
+  border-radius: 4.4cqw;
+  padding: 1.4cqw;
+}
+.gt-phone__in {
+  width: 100%;
+  height: 100%;
+  border-radius: 3.2cqw;
+  background: #f8f7f4;
+  color: #141311;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  font: 400 max(13px, 1.9cqw)/1.3 var(--font-text);
+}
+.gt-phone__bar {
+  background: #c92616;
+  color: #f8f7f4;
+  padding: 2cqw 2.8cqw;
+  font-weight: 500;
+}
+.gt-phone__body {
+  padding: 2.5cqw 2.8cqw;
+  display: grid;
+  align-content: start;
+  gap: 1.4cqw;
+}
+.gt-phone__blood {
+  font: 500 max(22px, 5.8cqw)/1 var(--font-display);
+  letter-spacing: -0.04em;
+  color: #b51f10;
+}
+.gt-phone__call {
+  margin: 0 2.8cqw 2.8cqw;
+  padding: 1.8cqw 2.2cqw;
+  background: #141311;
+  color: #f8f7f4;
+  border-radius: 1.4cqw;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Piece: Theme Swatch Card */
+.ly-collage .ly-piece.gt-swatch {
+  background: #ffffff;
+  color: #141311;
+  padding: 2.6cqw 3.2cqw;
+  display: grid;
+  gap: 1.4cqw;
+  border: 1px solid rgb(20 19 17 / 0.12);
+  font: 500 max(13px, 1.9cqw)/1.2 var(--font-text);
+}
+.gt-swatch__dots {
+  display: flex;
+  gap: 1.6cqw;
+}
+.gt-swatch__dots i {
+  width: 4.2cqw;
+  height: 4.2cqw;
+  border-radius: 50%;
+  display: block;
+}
+.gt-swatch__dots i.on {
+  box-shadow: 0 0 0 0.45cqw #ffffff, 0 0 0 0.85cqw #141311;
+}
+
+@media (max-width: 639px) {
+  .gt-id__meta {
+    display: none;
+  }
+}
+
+/* --- Section 2: App Frame recipe (exact CSS from sections-library.md app-frame) --- */
+.app.ui {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  margin-top: var(--s-7);
+  background: var(--u-bg);
+  border: 1px solid var(--u-border);
+  border-radius: var(--u-r);
+  box-shadow: var(--u-shadow);
+}
+.app > .app__pane {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.app > .app__pane + .app__pane {
+  border-left: 1px solid var(--u-line);
+}
+.app > .app__pane > .ui-panel {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.app > .app__pane::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 48px;
+  background: linear-gradient(transparent, var(--u-bg));
+  pointer-events: none;
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .app.ui {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
+@media (max-width: 1023px) {
+  .app.ui {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .app > .app__pane--list {
+    max-height: 244px;
+  }
+  .app > .app__pane::after {
+    display: none;
+  }
+  .app .ui-win__side {
+    display: none;
+  }
+  .app .ui-win__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app > .app__pane + .app__pane {
+    border-left: 0;
+    border-top: 1px solid var(--u-line);
+  }
+}
+@media (max-width: 639px) {
+  .app.ui {
+    grid-template-rows: minmax(0, 1fr);
+    margin-top: var(--s-5);
+  }
+  .app > .app__pane--list {
+    display: none;
+  }
+  .app > .app__pane + .app__pane {
+    border-top: 0;
+  }
+}
+
+/* Open pane inside app-frame: live Genting card & medical record inspector */
+.gt-app-card {
+  padding: 20px 24px 28px;
+  display: grid;
+  gap: 14px;
+  color: var(--u-ink);
+  font: 400 13px/1.45 var(--font-text);
+}
+.gt-app-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--u-line);
+}
+.gt-app-card__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: start;
+}
+.gt-app-card__blood {
+  background: #c92616;
+  color: #f8f7f4;
+  border-radius: 10px;
+  padding: 10px 18px;
+  text-align: center;
+}
+.gt-app-card__blood span {
+  display: block;
+  font-size: 12px;
+  opacity: 0.92;
+}
+.gt-app-card__blood strong {
+  display: block;
+  font: 500 32px/1 var(--font-display);
+  letter-spacing: -0.03em;
+  margin-top: 2px;
+}
+.gt-app-card__rows {
+  display: grid;
+  gap: 9px;
+}
+.gt-app-card__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--u-line);
+  border-radius: 8px;
+  background: var(--u-surface);
+}
+@media (max-width: 1023px) {
+  .gt-app-card {
+    padding: 16px 18px 18px;
+    gap: 10px;
+  }
+  .gt-app-card__rows {
+    gap: 7px;
+  }
+  .gt-app-card__row {
+    padding: 7px 10px;
+  }
+}
+
+/* --- Section 3: Features 2x2 (#fitur) --- */
+#fitur .panel {
+  --p-h: 300px;
+}
+#fitur .dg {
+  --dg-ink: #141311;
+  --dg-muted: #262d24;
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  #fitur {
+    --h: 2;
+  }
+  #fitur > .wrap > .grid:last-child,
+  #fitur > .wrap > .group > .grid:last-child {
+    align-self: stretch;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  #fitur .card {
+    height: 100%;
+  }
+  #fitur .panel {
+    --p-h: 420px;
+  }
+}
+@media (max-width: 639px) {
+  #fitur .section-head {
+    margin-bottom: 12px;
+  }
+  #fitur .card.card--open > .panel {
+    margin-top: 14px;
+  }
+  #fitur .panel {
+    --p-h: 152px;
+  }
+  #fitur .stage {
+    --fade-h: 24px;
+  }
+  #fitur .ui-toggles__list > .ui-tg:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+/* --- Section 4: Moment (#momen giant-type-pass) --- */
+.gt-momen-rows {
+  margin-top: var(--s-6);
+}
+.gt-momen-rows > li {
+  padding-block: 12px;
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #momen .mo-gt__type {
+    font-size: clamp(64px, 9.5vw, 108px);
+  }
+  #momen .mo-gt__row {
+    margin-top: var(--s-5);
+  }
+  .gt-momen-rows {
+    margin-top: var(--s-5);
+  }
+  .gt-momen-rows > li {
+    padding-block: 10px;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .gt-momen-rows {
+    margin-top: var(--s-7);
+  }
+  .gt-momen-rows > li {
+    padding-block: 22px;
+  }
+}
+@media (max-width: 639px) {
+  #momen .mo-gt__type {
+    font-size: clamp(54px, 16vw, 68px);
+  }
+  #momen .mo-gt__row {
+    margin-top: var(--s-5);
+  }
+  .gt-momen-rows {
+    margin-top: var(--s-6);
+  }
+  .gt-momen-rows > li {
+    padding-block: 14px;
+  }
+}
+
+/* --- Section 5: Physical Card Split (#kartu, dealt bg-band) --- */
+main > section.section.bg-band#kartu {
+  --g-noise-soft: linear-gradient(transparent, transparent);
+  padding: var(--padt) 0 calc(var(--padb) + var(--bar));
+  display: flex;
+  flex-direction: column;
+  align-content: start;
+}
+@media (min-width: 1280px) {
+  main > section.section.bg-band#kartu {
+    height: calc(var(--h, 1) * 100svh);
+    min-height: calc(var(--h, 1) * 100svh);
+  }
+}
+@media (min-width: 640px) and (max-width: 1279px) {
+  main > section.section.bg-band#kartu {
+    height: auto;
+    min-height: calc(var(--h, 1) * 100svh);
+  }
+}
+@media (max-width: 639px) {
+  main > section.section.bg-band#kartu {
+    height: auto;
+    min-height: calc(var(--hm, var(--h, 1)) * 100lvh);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr;
+  }
+}
+
+#kartu > .wrap > .grid {
+  flex: 1 1 auto;
+  align-items: stretch;
+}
+.gt-card-stage {
+  background: var(--card, #f8f7f4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  min-height: 500px;
+}
+@media (max-width: 1023px) {
+  #kartu > .wrap > .grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-5);
+  }
+  .gt-card-stage {
+    flex: 1 1 auto;
+    height: auto;
+    padding: 24px;
+    min-height: 0;
+  }
+  #kartu .rows > li {
+    padding-block: 10px;
+  }
+}
+@media (max-width: 639px) {
+  #kartu .grid {
+    row-gap: 12px;
+  }
+  #kartu .split-col {
+    gap: 10px;
+  }
+  #kartu .split-col__end {
+    margin-top: 0;
+  }
+  #kartu .t-lead {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  #kartu .rows > li {
+    padding-block: 6px;
+  }
+  .gt-card-stage {
+    padding: 14px;
+    min-height: 0;
+  }
+}
+
+/* --- Section 6: FAQ (#faq — split on shared start-7 line + compact Genting spec panel) --- */
+.gt-faq-panel {
+  padding: 20px;
+  display: grid;
+  gap: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+.gt-faq-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.gt-faq-ic {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.gt-faq-ic img {
+  width: 18px;
+  height: 18px;
+}
+.gt-faq-item strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.gt-faq-item span {
+  display: block;
+  font-size: 13px;
+  color: #4a4946;
+  line-height: 1.3;
+}
+#faq > .wrap > .grid {
+  flex: 1 1 auto;
+}
+@media (min-width: 640px) {
+  #faq .faq > .faq__item {
+    padding: 22px 0;
+  }
+  #faq .faq > .faq__item:first-child {
+    padding-top: 0;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  #faq .split-col {
+    gap: 16px;
+  }
+  #faq .gt-faq-panel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px 16px;
+  }
+  #faq .gt-faq-item {
+    align-items: flex-start;
+  }
+  #faq .faq > .faq__item {
+    padding: 14px 0;
+  }
+  #faq .split-col__end {
+    margin-top: 0;
+  }
+}
+@media (max-width: 639px) {
+  #faq .grid {
+    row-gap: 14px;
+  }
+  #faq .stack-5 > * + * {
+    margin-top: 10px;
+  }
+  .gt-faq-panel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .gt-faq-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .gt-faq-item > div > span {
+    display: none;
+  }
+  #faq .faq > .faq__item {
+    padding: 12px 0;
+  }
+  #faq .faq > .faq__item h3 {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  #faq .faq > .faq__item p {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  #faq .split-col__end {
+    display: none;
+  }
+}
+
+/* --- Footer (#contact — keep descender of 'g' unclipped + fit cleanly in 1 screen at 390x844) --- */
+footer.closing .close__word {
+  padding-bottom: 0.14em;
+}
+@media (max-width: 639px) {
+  footer.closing > .wrap {
+    row-gap: 20px;
+  }
+  footer.closing .closing__cta {
+    gap: 12px;
+  }
+  footer.closing .close__word {
+    font-size: clamp(48px, 16vw, 72px);
+    margin-top: 4px;
+  }
+  footer.closing .closing__links {
+    gap: 16px;
+  }
+  footer.closing .closing__links > .grid {
+    row-gap: 16px;
+  }
+  footer.closing .footer__lede {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  footer.closing .footer__legal {
+    padding-top: 12px;
+    gap: 8px 16px;
+  }
+}
+
+/* --- Inner App Subpage Utilities (Login, Profile, ProfileQR, PublicCard, Legal, 404) --- */
+.gt-shell {
+  min-height: 100svh;
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font-family: var(--font-text);
+}
+.gt-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in oklab, var(--p-ink) 18%, transparent);
+  border-radius: var(--r-sm);
+  background: #ffffff;
+  color: var(--p-ink);
+  font: 400 16px/1.4 var(--font-text);
+  transition: border-color 140ms var(--ease);
+}
+.gt-input:focus {
+  outline: none;
+  border-color: var(--p-action);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--p-action) 16%, transparent);
+}
+.gt-card {
+  background: #ffffff;
+  border: 1px solid color-mix(in oklab, var(--p-ink) 11%, transparent);
+  border-radius: var(--r-lg);
+  padding: 28px;
+}
+@media (max-width: 639px) {
+  .gt-card {
+    padding: 20px;
+    border-radius: 16px;
   }
 }
 
 @media print {
-  @page { size: 85.6mm 54mm; margin: 0; }
-  body { background: white !important; color: black !important; }
-  .no-print { display: none !important; }
-  .print-only { display: block !important; }
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
 }

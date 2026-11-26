@@ -1,15 +1,10 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import {
-  LogOut, QrCode, User, Heart, Phone, Eye, Settings,
-  Plus, Trash2, ChevronRight, AlertTriangle, X, Check,
-  Download, Shield, Star
-} from 'lucide-react'
+import { LogOut, QrCode, Eye, Plus, Trash2, X, Check, Download } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import toast from 'react-hot-toast'
 import type { Allergy, EmergencyContact, Visibility } from '@/types'
 
-// ---- Local state (placeholder until Supabase) ----
 const DEFAULT_VISIBILITY: Visibility = {
   user_id: '',
   tampilkan_tanggal_lahir: false,
@@ -20,7 +15,6 @@ const DEFAULT_VISIBILITY: Visibility = {
   tampilkan_kontak_sekunder: true,
 }
 
-// Blood type selector component
 function BloodTypeSelect({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   const types = ['A', 'B', 'AB', 'O']
   const rhesus = ['+', '-']
@@ -29,33 +23,47 @@ function BloodTypeSelect({ value, onChange }: { value: string; onChange: (v: str
   const [unknown, setUnknown] = useState(value === 'tidak_tahu')
 
   useEffect(() => {
-    if (unknown) { onChange('tidak_tahu'); return }
+    if (unknown) {
+      onChange('tidak_tahu')
+      return
+    }
     if (blood) onChange(`${blood}${rh}`)
   }, [blood, rh, unknown])
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-3">
+      <label htmlFor="bt-unknown" className="inline-flex items-center gap-2.5 text-sm text-[#686764] cursor-pointer">
         <input
           type="checkbox"
           id="bt-unknown"
           checked={unknown}
-          onChange={e => { setUnknown(e.target.checked); if (e.target.checked) { setBlood(''); setRh('') } }}
-          className="w-4 h-4 rounded border-mist bg-shadow text-genting-600 focus:ring-genting-500"
+          onChange={e => {
+            setUnknown(e.target.checked)
+            if (e.target.checked) {
+              setBlood('')
+              setRh('')
+            }
+          }}
+          className="w-4 h-4 accent-[#c92616]"
         />
-        <label htmlFor="bt-unknown" className="text-bone-400 text-sm">Tidak tahu golongan darah</label>
-      </div>
+        <span>Tidak tahu golongan darah</span>
+      </label>
+
       {!unknown && (
-        <>
+        <div className="flex flex-wrap gap-6">
           <div>
-            <p className="text-bone-500 text-xs mb-2 uppercase tracking-wider">Golongan Darah</p>
-            <div className="flex gap-2 flex-wrap">
+            <p className="text-sm font-medium text-[#686764] mb-2 mt-0">Golongan darah</p>
+            <div className="flex gap-2">
               {types.map(t => (
                 <button
                   key={t}
                   type="button"
                   onClick={() => setBlood(t)}
-                  className={`w-14 h-14 rounded-card border-2 font-display font-black text-xl transition-all ${blood === t ? 'border-genting-500 bg-genting-950 text-genting-300' : 'border-mist bg-shadow text-bone-400 hover:border-bone-600'}`}
+                  className={`w-12 h-12 rounded-[8px] border font-medium text-lg cursor-pointer transition-colors ${
+                    blood === t
+                      ? 'bg-[#c92616] border-[#c92616] text-[#f8f7f4]'
+                      : 'bg-white border-black/15 text-[#141311] hover:border-black/40'
+                  }`}
                 >
                   {t}
                 </button>
@@ -63,27 +71,30 @@ function BloodTypeSelect({ value, onChange }: { value: string; onChange: (v: str
             </div>
           </div>
           <div>
-            <p className="text-bone-500 text-xs mb-2 uppercase tracking-wider">Rhesus</p>
+            <p className="text-sm font-medium text-[#686764] mb-2 mt-0">Rhesus</p>
             <div className="flex gap-2">
               {rhesus.map(r => (
                 <button
                   key={r}
                   type="button"
                   onClick={() => setRh(rh === r ? '' : r)}
-                  className={`w-14 h-14 rounded-card border-2 font-display font-black text-xl transition-all ${rh === r ? 'border-genting-500 bg-genting-950 text-genting-300' : 'border-mist bg-shadow text-bone-400 hover:border-bone-600'}`}
+                  className={`w-12 h-12 rounded-[8px] border font-medium text-lg cursor-pointer transition-colors ${
+                    rh === r
+                      ? 'bg-[#c92616] border-[#c92616] text-[#f8f7f4]'
+                      : 'bg-white border-black/15 text-[#141311] hover:border-black/40'
+                  }`}
                 >
                   {r}
                 </button>
               ))}
             </div>
           </div>
-        </>
+        </div>
       )}
     </div>
   )
 }
 
-// Tag input for allergies / conditions
 function TagInput({
   tags,
   onAdd,
@@ -104,58 +115,66 @@ function TagInput({
     }
   }
   return (
-    <div
-      className="bg-shadow border border-mist rounded-card p-3 min-h-[52px] flex flex-wrap gap-2 cursor-text focus-within:border-genting-500 transition-colors"
-      onClick={() => document.getElementById('tag-inp-' + placeholder.slice(0, 5))?.focus()}
-    >
+    <div className="gt-input flex flex-wrap gap-2 items-center !py-2">
       {tags.map((t, i) => (
         <span
           key={i}
-          className="inline-flex items-center gap-1 px-3 py-1 rounded-pill bg-genting-950 border border-genting-800 text-genting-300 text-sm"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[#ebeae7] text-[#141311] text-sm font-medium"
         >
           {t}
-          <button type="button" onClick={() => onRemove(i)} className="hover:text-genting-100">
-            <X size={12} />
+          <button
+            type="button"
+            onClick={() => onRemove(i)}
+            aria-label={`Hapus ${t}`}
+            className="bg-transparent border-0 p-0 text-[#686764] hover:text-[#c92616] cursor-pointer flex items-center"
+          >
+            <X size={13} />
           </button>
         </span>
       ))}
       <input
-        id={'tag-inp-' + placeholder.slice(0, 5)}
         value={input}
         onChange={e => setInput(e.target.value)}
         onKeyDown={handleKey}
-        className="flex-1 min-w-[120px] bg-transparent outline-none text-bone-200 text-sm placeholder-bone-700"
+        className="flex-1 min-w-[140px] border-0 bg-transparent outline-none text-base text-[#141311]"
         placeholder={tags.length === 0 ? placeholder : ''}
       />
     </div>
   )
 }
 
-// Toggle component
-function Toggle({
+function SwitchControl({
   checked,
   onChange,
   disabled,
+  label,
 }: {
   checked: boolean
   onChange: (v: boolean) => void
   disabled?: boolean
+  label: string
 }) {
   return (
     <button
       type="button"
-      onClick={() => !disabled && onChange(!checked)}
+      role="switch"
+      aria-checked={checked}
+      aria-label={label}
       disabled={disabled}
-      className={`relative w-11 h-6 rounded-pill transition-colors duration-250 focus-visible:ring-2 focus-visible:ring-genting-500 focus-visible:outline-none ${checked ? 'bg-genting-600' : 'bg-mist'} ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
+      onClick={() => !disabled && onChange(!checked)}
+      className={`relative w-12 h-7 rounded-full border-0 transition-colors cursor-pointer ${
+        checked ? 'bg-[#141311]' : 'bg-[#d4d1c7]'
+      } ${disabled ? 'opacity-40 cursor-not-allowed' : ''}`}
     >
       <span
-        className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-bone-50 shadow transition-transform duration-250 ${checked ? 'translate-x-5' : 'translate-x-0'}`}
+        className={`absolute top-1 left-1 w-5 h-5 rounded-full bg-white transition-transform ${
+          checked ? 'translate-x-5' : 'translate-x-0'
+        }`}
       />
     </button>
   )
 }
 
-// Progress completion
 function calculateProgress(bloodType: string, allergies: Allergy[], contacts: EmergencyContact[]): number {
   let score = 0
   if (bloodType && bloodType !== '') score += 40
@@ -168,7 +187,6 @@ export default function Profile() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
 
-  // State — loads from localStorage mock or user
   const [nama, setNama] = useState(user?.nama_lengkap || '')
   const [tanggalLahir, setTanggalLahir] = useState('')
   const [jenisKelamin, setJenisKelamin] = useState<'L' | 'P' | ''>('')
@@ -185,7 +203,6 @@ export default function Profile() {
   const [deleteConfirm, setDeleteConfirm] = useState('')
   const [showDeleteModal, setShowDeleteModal] = useState(false)
 
-  // Load saved profile data if present
   useEffect(() => {
     try {
       const saved = localStorage.getItem('genting_profile_data')
@@ -209,17 +226,12 @@ export default function Profile() {
     }
   }, [user])
 
-  const allergyObjs: Allergy[] = allergiesDrug.map(a => ({
-    id: '',
-    user_id: '',
-    tipe: 'drug',
-    nama: a,
-  }))
+  const allergyObjs: Allergy[] = allergiesDrug.map(a => ({ id: '', user_id: '', tipe: 'drug', nama: a }))
   const contactObjs: EmergencyContact[] = contacts.map((c, i) => ({
     ...c,
     id: '',
     user_id: '',
-    prioritas: ((i + 1) as 1 | 2 | 3),
+    prioritas: (i + 1) as 1 | 2 | 3,
   }))
   const progress = calculateProgress(bloodType, allergyObjs, contactObjs)
 
@@ -230,26 +242,29 @@ export default function Profile() {
 
   const saveSection = async (section: string) => {
     setSaving(section)
-    await new Promise(r => setTimeout(r, 400))
+    await new Promise(r => setTimeout(r, 300))
     try {
-      localStorage.setItem('genting_profile_data', JSON.stringify({
-        nama: nama || user?.nama_lengkap,
-        tanggalLahir,
-        jenisKelamin,
-        bloodType,
-        catatanPenting,
-        allergiesDrug,
-        allergiesFood,
-        conditions,
-        contacts,
-        visibility,
-        updatedAt: new Date().toISOString()
-      }))
+      localStorage.setItem(
+        'genting_profile_data',
+        JSON.stringify({
+          nama: nama || user?.nama_lengkap,
+          tanggalLahir,
+          jenisKelamin,
+          bloodType,
+          catatanPenting,
+          allergiesDrug,
+          allergiesFood,
+          conditions,
+          contacts,
+          visibility,
+          updatedAt: new Date().toISOString(),
+        })
+      )
     } catch {
       // ignore
     }
     setSaving(null)
-    toast.success('Tersimpan!')
+    toast.success('Profil tersimpan')
   }
 
   const handleDeleteAccount = async () => {
@@ -257,7 +272,7 @@ export default function Profile() {
       localStorage.removeItem('genting_profile_data')
       setShowDeleteModal(false)
       await logout()
-      toast.success('Akun dan seluruh data berhasil dihapus.')
+      toast.success('Akun dan data telah dihapus')
       navigate('/')
     } catch {
       toast.error('Gagal menghapus akun')
@@ -265,12 +280,15 @@ export default function Profile() {
   }
 
   const addContact = () => {
-    if (contacts.length >= 3) { toast.error('Maksimal 3 kontak darurat'); return }
+    if (contacts.length >= 3) {
+      toast.error('Maksimal 3 kontak darurat')
+      return
+    }
     setContacts([...contacts, { nama: '', hubungan: '', telepon: '' }])
   }
 
   const updateContact = (i: number, field: string, value: string) => {
-    setContacts(contacts.map((c, idx) => idx === i ? { ...c, [field]: value } : c))
+    setContacts(contacts.map((c, idx) => (idx === i ? { ...c, [field]: value } : c)))
   }
 
   const removeContact = (i: number) => setContacts(contacts.filter((_, idx) => idx !== i))
@@ -296,125 +314,85 @@ export default function Profile() {
     a.download = 'genting-data.json'
     a.click()
     URL.revokeObjectURL(url)
-    toast.success('Data diekspor!')
+    toast.success('Berkas JSON diunduh')
   }
 
   const HUBUNGAN_OPTIONS = ['Orang tua', 'Pasangan', 'Anak', 'Saudara', 'Teman', 'Lainnya']
 
   return (
-    <div className="min-h-screen bg-void">
-      {/* Navbar */}
-      <nav className="sticky top-0 z-40 bg-void/95 backdrop-blur-sm border-b border-mist">
-        <div className="max-w-2xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link to="/" className="font-display font-black text-lg text-bone-50">
-            GENTING<span className="text-genting-500">.</span>
+    <div className="gt-shell pb-20">
+      <header className="sticky top-0 z-40 h-[72px] bg-[#f8f7f4] border-b border-black/10 px-6 flex items-center justify-between">
+        <Link to="/" className="nav__logo">
+          <span className="mark" data-mark="arc" aria-hidden="true" />
+          Genting
+        </Link>
+        <div className="flex items-center gap-3">
+          <Link to="/c/demo-token" target="_blank" className="btn btn--secondary">
+            <Eye size={16} />
+            <span className="hidden sm:inline">Kartu publik</span>
           </Link>
-          <div className="flex items-center gap-2.5">
-            <Link to="/c/demo-token" target="_blank" className="btn-secondary text-xs sm:text-sm px-3 py-2 inline-flex items-center gap-1.5 text-bone-300 hover:text-bone-100 transition-colors">
-              <Eye size={15} /> <span className="hidden sm:inline">Lihat</span> Kartu
-            </Link>
-            <Link to="/profile/qr" className="btn-secondary text-xs sm:text-sm px-3.5 py-2 inline-flex items-center gap-1.5 text-bone-200">
-              <QrCode size={15} /> QR &amp; Kartu
-            </Link>
-            <button
-              onClick={handleLogout}
-              className="text-bone-500 hover:text-bone-300 p-2 transition-colors"
-              title="Keluar"
-            >
-              <LogOut size={18} />
-            </button>
-          </div>
+          <Link to="/profile/qr" className="btn btn--primary">
+            <QrCode size={16} />
+            <span>Studio QR</span>
+          </Link>
+          <button
+            type="button"
+            onClick={handleLogout}
+            aria-label="Keluar dari akun"
+            className="w-11 h-11 rounded-[8px] border border-black/15 bg-white text-[#141311] hover:border-black/40 flex items-center justify-center cursor-pointer"
+          >
+            <LogOut size={16} />
+          </button>
         </div>
-      </nav>
+      </header>
 
-      <div className="max-w-2xl mx-auto px-6 py-8 space-y-6">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <main className="max-w-[780px] mx-auto px-6 py-10 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2">
           <div>
-            <h1 className="font-display font-black text-3xl text-bone-50 mb-1">Profil Medis</h1>
-            <p className="text-bone-500 text-sm">Kelola informasi untuk kartu darurat kamu</p>
+            <h1 className="text-[36px] font-medium tracking-[-0.03em] leading-tight m-0">
+              Profil medis
+            </h1>
+            <p className="text-base text-[#686764] mt-1 mb-0">
+              Data ini langsung tampil pada kartu fisik dan kode QR daruratmu.
+            </p>
           </div>
-          <div className="flex items-center gap-2">
-            <Link to="/c/demo-token" target="_blank" className="btn-secondary text-sm px-3.5 py-2 inline-flex items-center gap-1.5">
-              <Eye size={16} /> Preview Kartu
-            </Link>
-            <Link to="/profile/qr" className="btn-primary text-sm px-4 py-2 inline-flex items-center gap-1.5">
-              <QrCode size={16} /> Buat QR
-            </Link>
+          <div className="text-left sm:text-right">
+            <span className="text-sm text-[#686764] block">Kelengkapan kartu</span>
+            <strong className="text-[28px] font-medium text-[#c92616]">{progress}%</strong>
           </div>
         </div>
 
-        {/* Progress bar */}
-        <div className="card-section">
-          <div className="flex items-center justify-between mb-3">
-            <p className="text-bone-300 text-sm font-semibold">Kelengkapan Kartu</p>
-            <span className="font-display font-black text-2xl text-genting-400">{progress}%</span>
-          </div>
-          <div className="h-2 bg-mist rounded-pill overflow-hidden">
-            <div
-              className="h-full bg-genting-600 rounded-pill transition-all duration-600"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
-          {progress < 100 && (
-            <div className="text-bone-400 text-xs mt-2 flex items-center gap-1.5">
-              {progress < 40 ? (
-                <>
-                  <AlertTriangle size={13} className="text-warn flex-shrink-0" />
-                  <span>Isi golongan darah dulu — ini yang paling penting!</span>
-                </>
-              ) : progress < 80 ? (
-                <>
-                  <Phone size={13} className="text-genting-400 flex-shrink-0" />
-                  <span>Tambahkan kontak darurat minimal 1</span>
-                </>
-              ) : (
-                <>
-                  <Check size={13} className="text-ok flex-shrink-0" />
-                  <span>Tambahkan alergi untuk melengkapi kartumu</span>
-                </>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* A. Data Diri */}
-        <div className="card-section space-y-5">
-          <div className="flex items-center gap-3 mb-2">
-            <User size={18} className="text-genting-500" />
-            <h2 className="font-semibold text-bone-100 text-lg">Data Diri</h2>
-          </div>
+        {/* Data Diri */}
+        <section className="gt-card space-y-5">
+          <h2 className="text-[22px] font-medium tracking-[-0.02em] m-0">Data diri</h2>
           <div>
-            <label className="block text-bone-400 text-sm mb-2">
-              Nama Lengkap <span className="text-genting-500">*</span>
+            <label htmlFor="p-nama" className="block text-sm font-medium mb-1.5">
+              Nama lengkap
             </label>
-            <input
-              value={nama}
-              onChange={e => setNama(e.target.value)}
-              className="input-field"
-              placeholder="Nama kamu"
-            />
+            <input id="p-nama" value={nama} onChange={e => setNama(e.target.value)} className="gt-input" />
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-bone-400 text-sm mb-2">
-                Tanggal Lahir <span className="text-bone-600 text-xs">(opsional)</span>
+              <label htmlFor="p-dob" className="block text-sm font-medium mb-1.5">
+                Tanggal lahir (opsional)
               </label>
               <input
+                id="p-dob"
                 type="date"
                 value={tanggalLahir}
                 onChange={e => setTanggalLahir(e.target.value)}
-                className="input-field"
+                className="gt-input"
               />
             </div>
             <div>
-              <label className="block text-bone-400 text-sm mb-2">
-                Jenis Kelamin <span className="text-bone-600 text-xs">(opsional)</span>
+              <label htmlFor="p-gender" className="block text-sm font-medium mb-1.5">
+                Jenis kelamin (opsional)
               </label>
               <select
+                id="p-gender"
                 value={jenisKelamin}
                 onChange={e => setJenisKelamin(e.target.value as 'L' | 'P' | '')}
-                className="input-field"
+                className="gt-input"
               >
                 <option value="">Pilih...</option>
                 <option value="L">Laki-laki</option>
@@ -422,369 +400,216 @@ export default function Profile() {
               </select>
             </div>
           </div>
-          <button
-            onClick={() => saveSection('diri')}
-            className="btn-secondary text-sm w-full inline-flex items-center justify-center gap-2"
-          >
-            {saving === 'diri' ? (
-              <>
-                <span className="w-4 h-4 border border-current border-t-transparent rounded-full animate-spin" />
-                Menyimpan...
-              </>
-            ) : (
-              <>
-                <Check size={15} /> Simpan Data Diri
-              </>
-            )}
+          <button type="button" onClick={() => saveSection('diri')} className="btn btn--secondary">
+            <Check size={16} />
+            <span>{saving === 'diri' ? 'Menyimpan...' : 'Simpan data diri'}</span>
           </button>
-        </div>
+        </section>
 
-        {/* B. Informasi Medis */}
-        <div className="card-section space-y-6">
-          <div className="flex items-center gap-3 mb-2">
-            <Heart size={18} className="text-genting-500" />
-            <h2 className="font-semibold text-bone-100 text-lg">Informasi Medis Kritis</h2>
+        {/* Informasi Medis */}
+        <section className="gt-card space-y-5">
+          <h2 className="text-[22px] font-medium tracking-[-0.02em] m-0">Informasi medis kritis</h2>
+          <BloodTypeSelect value={bloodType} onChange={setBloodType} />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium mb-1.5">Alergi obat</label>
+              <TagInput
+                tags={allergiesDrug}
+                onAdd={t => setAllergiesDrug([...allergiesDrug, t])}
+                onRemove={i => setAllergiesDrug(allergiesDrug.filter((_, idx) => idx !== i))}
+                placeholder="Ketik lalu tekan Enter"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1.5">Alergi makanan</label>
+              <TagInput
+                tags={allergiesFood}
+                onAdd={t => setAllergiesFood([...allergiesFood, t])}
+                onRemove={i => setAllergiesFood(allergiesFood.filter((_, idx) => idx !== i))}
+                placeholder="Ketik lalu tekan Enter"
+              />
+            </div>
           </div>
 
-          {/* Blood type */}
           <div>
-            <label className="block text-bone-400 text-sm mb-3">
-              Golongan Darah <span className="text-genting-500">*</span>
-            </label>
-            <BloodTypeSelect value={bloodType} onChange={setBloodType} />
-          </div>
-
-          {/* Drug allergies */}
-          <div>
-            <label className="block text-bone-400 text-sm mb-2">
-              <span className="inline-flex items-center gap-1">
-                <AlertTriangle size={14} className="text-warn" /> Alergi Obat
-              </span>
-            </label>
-            <TagInput
-              tags={allergiesDrug}
-              onAdd={t => setAllergiesDrug([...allergiesDrug, t])}
-              onRemove={i => setAllergiesDrug(allergiesDrug.filter((_, idx) => idx !== i))}
-              placeholder="Ketik nama obat lalu Enter..."
-            />
-            <p className="text-bone-700 text-xs mt-1">Contoh: Penisilin, Aspirin, Sulfa</p>
-          </div>
-
-          {/* Food allergies */}
-          <div>
-            <label className="block text-bone-400 text-sm mb-2">
-              <span className="inline-flex items-center gap-1">
-                <AlertTriangle size={14} className="text-warn" /> Alergi Makanan
-              </span>
-            </label>
-            <TagInput
-              tags={allergiesFood}
-              onAdd={t => setAllergiesFood([...allergiesFood, t])}
-              onRemove={i => setAllergiesFood(allergiesFood.filter((_, idx) => idx !== i))}
-              placeholder="Ketik nama makanan lalu Enter..."
-            />
-            <p className="text-bone-700 text-xs mt-1">Contoh: Udang, Kacang, Susu</p>
-          </div>
-
-          {/* Conditions */}
-          <div>
-            <label className="block text-bone-400 text-sm mb-2">Riwayat Kondisi Medis</label>
+            <label className="block text-sm font-medium mb-1.5">Kondisi medis</label>
             <TagInput
               tags={conditions}
               onAdd={t => setConditions([...conditions, t])}
               onRemove={i => setConditions(conditions.filter((_, idx) => idx !== i))}
-              placeholder="Contoh: Asma, Diabetes, Epilepsi..."
+              placeholder="Contoh: Asma, Diabetes"
             />
           </div>
 
-          {/* Important notes */}
           <div>
-            <label className="block text-bone-400 text-sm mb-2">
-              Catatan Penting <span className="text-bone-600 text-xs">(maks. 200 karakter)</span>
+            <label htmlFor="p-note" className="block text-sm font-medium mb-1.5">
+              Catatan penting ({catatanPenting.length}/200)
             </label>
             <textarea
+              id="p-note"
               value={catatanPenting}
               onChange={e => setCatatanPenting(e.target.value.slice(0, 200))}
               rows={2}
-              className="input-field resize-none"
-              placeholder="Contoh: Gunakan EpiPen di tas ransel merah"
+              className="gt-input resize-none"
             />
-            <p className="text-bone-700 text-xs mt-1 text-right">{catatanPenting.length}/200</p>
           </div>
 
-          <button
-            onClick={() => saveSection('medis')}
-            className="btn-secondary text-sm w-full inline-flex items-center justify-center gap-2"
-          >
-            {saving === 'medis' ? (
-              <>
-                <span className="w-4 h-4 border border-current border-t-transparent rounded-full animate-spin" />
-                Menyimpan...
-              </>
-            ) : (
-              <>
-                <Check size={15} /> Simpan Info Medis
-              </>
-            )}
+          <button type="button" onClick={() => saveSection('medis')} className="btn btn--secondary">
+            <Check size={16} />
+            <span>{saving === 'medis' ? 'Menyimpan...' : 'Simpan info medis'}</span>
           </button>
-        </div>
+        </section>
 
-        {/* C. Kontak Darurat */}
-        <div className="card-section space-y-4">
+        {/* Kontak Darurat */}
+        <section className="gt-card space-y-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <Phone size={18} className="text-genting-500" />
-              <h2 className="font-semibold text-bone-100 text-lg">Kontak Darurat</h2>
-            </div>
-            <span className="text-bone-600 text-xs">{contacts.length}/3</span>
+            <h2 className="text-[22px] font-medium tracking-[-0.02em] m-0">Kontak darurat</h2>
+            <span className="text-sm text-[#686764]">{contacts.length} dari 3</span>
           </div>
-          <p className="text-bone-600 text-sm">Kontak yang bisa dihubungi saat darurat. Urutan = prioritas.</p>
-
-          {contacts.length === 0 && (
-            <div className="text-center py-6 border border-dashed border-mist rounded-card">
-              <Phone size={24} className="text-bone-700 mx-auto mb-2" />
-              <p className="text-bone-600 text-sm">Belum ada kontak darurat</p>
-              <p className="text-bone-700 text-xs">Minimal 1 kontak sebelum QR bisa dibuat</p>
-            </div>
-          )}
 
           {contacts.map((c, i) => (
-            <div key={i} className="bg-shadow border border-mist rounded-card p-4 space-y-3">
+            <div key={i} className="p-4 rounded-[12px] bg-[#f8f7f4] border border-black/10 space-y-3">
               <div className="flex items-center justify-between">
-                <span
-                  className={`text-xs font-semibold px-2 py-0.5 rounded-pill inline-flex items-center gap-1 ${i === 0 ? 'bg-genting-950 text-genting-400 border border-genting-800' : 'bg-mist text-bone-400'}`}
-                >
-                  {i === 0 ? (
-                    <>
-                      <Star size={11} className="fill-genting-400 text-genting-400" />
-                      <span>Kontak Utama</span>
-                    </>
-                  ) : (
-                    `Kontak ${i + 1}`
-                  )}
+                <span className="text-sm font-medium text-[#141311]">
+                  {i === 0 ? 'Kontak utama' : `Kontak ${i + 1}`}
                 </span>
                 <button
+                  type="button"
                   onClick={() => removeContact(i)}
-                  className="text-bone-600 hover:text-genting-400 transition-colors"
+                  aria-label="Hapus kontak"
+                  className="bg-transparent border-0 text-[#686764] hover:text-[#c92616] cursor-pointer p-1"
                 >
                   <Trash2 size={16} />
                 </button>
               </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-bone-500 text-xs mb-1 block">Nama</label>
-                  <input
-                    value={c.nama}
-                    onChange={e => updateContact(i, 'nama', e.target.value)}
-                    className="input-field text-sm"
-                    placeholder="Nama kontak"
-                  />
-                </div>
-                <div>
-                  <label className="text-bone-500 text-xs mb-1 block">Hubungan</label>
-                  <select
-                    value={c.hubungan}
-                    onChange={e => updateContact(i, 'hubungan', e.target.value)}
-                    className="input-field text-sm"
-                  >
-                    <option value="">Pilih...</option>
-                    {HUBUNGAN_OPTIONS.map(h => (
-                      <option key={h} value={h}>{h}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-              <div>
-                <label className="text-bone-500 text-xs mb-1 block">Nomor Telepon</label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <input
-                  value={c.telepon}
-                  onChange={e => updateContact(i, 'telepon', e.target.value)}
-                  className="input-field text-sm"
-                  placeholder="08xx-xxxx-xxxx"
-                  type="tel"
+                  value={c.nama}
+                  onChange={e => updateContact(i, 'nama', e.target.value)}
+                  className="gt-input"
+                  placeholder="Nama kontak"
+                  aria-label="Nama kontak"
                 />
+                <select
+                  value={c.hubungan}
+                  onChange={e => updateContact(i, 'hubungan', e.target.value)}
+                  className="gt-input"
+                  aria-label="Hubungan"
+                >
+                  <option value="">Hubungan...</option>
+                  {HUBUNGAN_OPTIONS.map(h => (
+                    <option key={h} value={h}>
+                      {h}
+                    </option>
+                  ))}
+                </select>
               </div>
+              <input
+                value={c.telepon}
+                onChange={e => updateContact(i, 'telepon', e.target.value)}
+                className="gt-input font-mono"
+                placeholder="Nomor telepon"
+                type="tel"
+                aria-label="Nomor telepon"
+              />
             </div>
           ))}
 
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             {contacts.length < 3 && (
-              <button
-                onClick={addContact}
-                className="btn-secondary text-sm flex-1 inline-flex items-center justify-center gap-2"
-              >
-                <Plus size={15} /> Tambah Kontak
+              <button type="button" onClick={addContact} className="btn btn--secondary">
+                <Plus size={16} />
+                <span>Tambah kontak</span>
               </button>
             )}
-            {contacts.length > 0 && (
-              <button
-                onClick={() => saveSection('kontak')}
-                className="btn-secondary text-sm flex-1 inline-flex items-center justify-center gap-2"
-              >
-                {saving === 'kontak' ? (
-                  <>
-                    <span className="w-4 h-4 border border-current border-t-transparent rounded-full animate-spin" />
-                    Menyimpan...
-                  </>
-                ) : (
-                  <>
-                    <Check size={15} /> Simpan Kontak
-                  </>
-                )}
-              </button>
-            )}
+            <button type="button" onClick={() => saveSection('kontak')} className="btn btn--primary">
+              <Check size={16} />
+              <span>{saving === 'kontak' ? 'Menyimpan...' : 'Simpan kontak'}</span>
+            </button>
           </div>
-        </div>
+        </section>
 
-        {/* D. Visibilitas */}
-        <div className="card-section space-y-1">
-          <div className="flex items-center gap-3 mb-4">
-            <Eye size={18} className="text-genting-500" />
-            <h2 className="font-semibold text-bone-100 text-lg">Pengaturan Visibilitas</h2>
-          </div>
-          <p className="text-bone-500 text-sm mb-4">Pilih informasi yang tampil di kartu publik saat di-scan.</p>
-
+        {/* Visibilitas */}
+        <section className="gt-card space-y-2">
+          <h2 className="text-[22px] font-medium tracking-[-0.02em] mb-3 mt-0">Pengaturan visibilitas</h2>
           {(
             [
-              { key: 'tampilkan_tanggal_lahir', label: 'Tanggal Lahir', locked: false },
-              { key: 'tampilkan_alergi_obat', label: 'Alergi Obat', locked: false },
-              { key: 'tampilkan_alergi_makanan', label: 'Alergi Makanan', locked: false },
-              { key: 'tampilkan_kondisi', label: 'Kondisi Medis', locked: false },
-              { key: 'tampilkan_catatan', label: 'Catatan Penting', locked: false },
-              { key: 'tampilkan_kontak_sekunder', label: 'Kontak #2 & #3', locked: false },
-            ] as { key: keyof Visibility; label: string; locked: boolean }[]
-          ).map(({ key, label, locked }) => (
-            <div key={key} className="toggle-label">
-              <div>
-                <p className="text-bone-200 text-sm font-medium">{label}</p>
-                {locked && <p className="text-bone-600 text-xs">Selalu tampil</p>}
-              </div>
-              <Toggle
+              { key: 'tampilkan_tanggal_lahir', label: 'Tanggal lahir' },
+              { key: 'tampilkan_alergi_obat', label: 'Alergi obat' },
+              { key: 'tampilkan_alergi_makanan', label: 'Alergi makanan' },
+              { key: 'tampilkan_kondisi', label: 'Kondisi medis' },
+              { key: 'tampilkan_catatan', label: 'Catatan penting' },
+              { key: 'tampilkan_kontak_sekunder', label: 'Kontak kedua dan ketiga' },
+            ] as { key: keyof Visibility; label: string }[]
+          ).map(({ key, label }) => (
+            <div key={key} className="flex items-center justify-between py-3 border-b border-black/10 last:border-0">
+              <span className="text-base text-[#141311]">{label}</span>
+              <SwitchControl
+                label={label}
                 checked={visibility[key] as boolean}
                 onChange={v => setVisibility({ ...visibility, [key]: v })}
-                disabled={locked}
               />
             </div>
           ))}
-
-          <div className="toggle-label opacity-50">
-            <div>
-              <p className="text-bone-200 text-sm font-medium">Golongan Darah</p>
-              <p className="text-bone-600 text-xs">Selalu tampil — tidak bisa disembunyikan</p>
-            </div>
-            <Toggle checked={true} onChange={() => {}} disabled={true} />
+          <div className="pt-3">
+            <button type="button" onClick={() => saveSection('visibilitas')} className="btn btn--secondary">
+              <Check size={16} />
+              <span>{saving === 'visibilitas' ? 'Menyimpan...' : 'Simpan visibilitas'}</span>
+            </button>
           </div>
-          <div className="toggle-label opacity-50">
-            <div>
-              <p className="text-bone-200 text-sm font-medium">Kontak Utama</p>
-              <p className="text-bone-600 text-xs">Selalu tampil — tidak bisa disembunyikan</p>
-            </div>
-            <Toggle checked={true} onChange={() => {}} disabled={true} />
-          </div>
+        </section>
 
-          <button
-            onClick={() => saveSection('visibilitas')}
-            className="btn-secondary text-sm w-full inline-flex items-center justify-center gap-2 mt-4"
-          >
-            {saving === 'visibilitas' ? (
-              'Menyimpan...'
-            ) : (
-              <>
-                <Check size={15} /> Simpan Pengaturan
-              </>
-            )}
+        {/* Akun & Ekspor */}
+        <section className="gt-card flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onClick={exportData} className="btn btn--secondary">
+            <Download size={16} />
+            <span>Ekspor data JSON</span>
           </button>
-        </div>
-
-        {/* E. Pengaturan Akun */}
-        <div className="card-section space-y-3">
-          <div className="flex items-center gap-3 mb-2">
-            <Settings size={18} className="text-genting-500" />
-            <h2 className="font-semibold text-bone-100 text-lg">Pengaturan Akun</h2>
-          </div>
-
           <button
-            onClick={exportData}
-            className="w-full flex items-center justify-between p-4 bg-shadow border border-mist rounded-card hover:border-bone-600 transition-colors"
-          >
-            <div className="flex items-center gap-3">
-              <Download size={16} className="text-bone-400" />
-              <span className="text-bone-200 text-sm">Ekspor Data (JSON)</span>
-            </div>
-            <ChevronRight size={16} className="text-bone-600" />
-          </button>
-
-          <button
+            type="button"
             onClick={() => setShowDeleteModal(true)}
-            className="w-full flex items-center justify-between p-4 bg-genting-950 border border-genting-900 rounded-card hover:border-genting-700 transition-colors"
+            className="btn btn--secondary !text-[#c92616]"
           >
-            <div className="flex items-center gap-3">
-              <Trash2 size={16} className="text-genting-500" />
-              <span className="text-genting-400 text-sm">Hapus Akun</span>
-            </div>
-            <ChevronRight size={16} className="text-genting-700" />
+            <Trash2 size={16} />
+            <span>Hapus akun</span>
           </button>
-        </div>
+        </section>
+      </main>
 
-        {/* QR CTA */}
-        <div className="card-section bg-gradient-to-r from-genting-950 to-abyss border-genting-900 text-center py-8">
-          <QrCode size={40} className="text-genting-400 mx-auto mb-4" />
-          <h3 className="font-display font-black text-xl text-bone-50 mb-2">QR Kamu Siap Dibuat</h3>
-          <p className="text-bone-500 text-sm mb-6">Buat QR, unduh PNG, atau cetak ukuran kartu nama.</p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link to="/profile/qr" className="btn-primary px-8 py-4 inline-flex items-center gap-2">
-              <QrCode size={18} /> Ke Halaman QR &amp; Kartu
-            </Link>
-            <Link to="/c/demo-token" target="_blank" className="btn-secondary px-6 py-4 inline-flex items-center gap-2">
-              <Eye size={18} /> Preview Kartu Publik
-            </Link>
-          </div>
-        </div>
-
-        {/* Disclaimer */}
-        <div className="flex gap-3 p-4 bg-abyss border border-mist rounded-card">
-          <Shield size={16} className="text-bone-600 flex-shrink-0 mt-0.5" />
-          <p className="text-bone-700 text-xs leading-relaxed">
-            Genting hanya menampilkan informasi yang kamu isi. Bukan saran atau diagnosis medis. Pastikan data selalu diperbarui.
-          </p>
-        </div>
-      </div>
-
-      {/* Delete modal */}
       {showDeleteModal && (
-        <div className="fixed inset-0 bg-void/90 backdrop-blur-sm z-50 flex items-center justify-center p-6">
-          <div className="bg-abyss border border-genting-900 rounded-card p-6 max-w-sm w-full space-y-4">
-            <div className="flex items-center gap-3">
-              <Trash2 size={22} className="text-genting-500" />
-              <h3 className="font-display font-black text-xl text-bone-50">Hapus Akun</h3>
-            </div>
-            <p className="text-bone-400 text-sm">
-              Ini akan menghapus semua data kamu secara permanen. Tidak bisa dibatalkan.
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-6">
+          <div className="gt-card max-w-md w-full space-y-4">
+            <h3 className="text-[22px] font-medium m-0">Hapus akun secara permanen</h3>
+            <p className="text-base text-[#686764] m-0">
+              Seluruh data medis dan kontak akan dihapus dan tidak dapat dikembalikan. Ketik{' '}
+              <strong className="font-mono text-[#141311]">DELETE</strong> untuk melanjutkan.
             </p>
-            <div>
-              <label className="text-bone-400 text-xs mb-2 block">
-                Ketik <span className="font-mono text-genting-400">DELETE</span> untuk konfirmasi
-              </label>
-              <input
-                value={deleteConfirm}
-                onChange={e => setDeleteConfirm(e.target.value)}
-                className="input-field"
-                placeholder="DELETE"
-              />
-            </div>
+            <input
+              value={deleteConfirm}
+              onChange={e => setDeleteConfirm(e.target.value)}
+              className="gt-input font-mono"
+              placeholder="DELETE"
+              aria-label="Konfirmasi penghapusan"
+            />
             <div className="flex gap-3">
               <button
-                onClick={() => { setShowDeleteModal(false); setDeleteConfirm('') }}
-                className="btn-secondary flex-1 text-sm"
+                type="button"
+                onClick={() => {
+                  setShowDeleteModal(false)
+                  setDeleteConfirm('')
+                }}
+                className="btn btn--secondary flex-1"
               >
                 Batal
               </button>
               <button
+                type="button"
                 disabled={deleteConfirm !== 'DELETE'}
                 onClick={handleDeleteAccount}
-                className="btn-danger flex-1 text-sm disabled:opacity-30"
+                className="btn btn--primary flex-1"
               >
-                Hapus Seterusnya
+                Hapus akun
               </button>
             </div>
           </div>

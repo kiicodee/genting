@@ -1,16 +1,6 @@
 import React, { useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
-import { 
-  RotateCw, 
-  Check, 
-  Droplet, 
-  AlertTriangle, 
-  Phone, 
-  Activity, 
-  ShieldCheck, 
-  Siren,
-  Wifi
-} from 'lucide-react'
+import { AlertTriangle, Phone, Activity, ShieldCheck, Siren, Wifi } from 'lucide-react'
 import type { CardData } from '@/types'
 
 export interface PhysicalIDCardProps {
@@ -28,7 +18,7 @@ export interface PhysicalIDCardProps {
 }
 
 const DEFAULT_CARD_DATA: CardData = {
-  user: { nama_lengkap: 'RINA PUTRI', bahasa: 'id' },
+  user: { nama_lengkap: 'Rina Putri', bahasa: 'id' },
   medical: {
     user_id: 'demo',
     golongan_darah: 'O',
@@ -40,9 +30,7 @@ const DEFAULT_CARD_DATA: CardData = {
     { id: '1', user_id: 'demo', tipe: 'drug', nama: 'Penisilin', keparahan: 'berat' },
     { id: '2', user_id: 'demo', tipe: 'food', nama: 'Udang', keparahan: 'sedang' },
   ],
-  conditions: [
-    { id: '1', user_id: 'demo', nama: 'Asma' }
-  ],
+  conditions: [{ id: '1', user_id: 'demo', nama: 'Asma' }],
   contacts: [
     { id: '1', user_id: 'demo', nama: 'Ibu Rina', hubungan: 'Orang tua', telepon: '0812-3456-7890', prioritas: 1 },
     { id: '2', user_id: 'demo', nama: 'Ayah Rina', hubungan: 'Orang tua', telepon: '0812-9876-5432', prioritas: 2 },
@@ -59,22 +47,22 @@ const DEFAULT_CARD_DATA: CardData = {
   updated_at: '2026-11-14T10:00:00Z',
 }
 
-// Metallic EMV Smart Chip Component
-function EMVChip({ className = '' }: { className?: string }) {
+function EMVChip() {
   return (
-    <div 
-      className={`w-7 h-5 sm:w-8 sm:h-6 rounded-[3px] bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 p-[1.5px] border border-amber-300/80 shadow-inner relative overflow-hidden flex items-center justify-center flex-shrink-0 ${className}`}
+    <div
+      className="w-7 h-5 sm:w-8 sm:h-6 rounded-[4px] p-[1.5px] border border-amber-400/70 relative overflow-hidden flex items-center justify-center flex-shrink-0"
       style={{
         WebkitPrintColorAdjust: 'exact',
         printColorAdjust: 'exact',
+        background: 'linear-gradient(135deg, #f3d78a 0%, #cfa144 55%, #9a7020 100%)',
       }}
     >
-      <div className="w-full h-full border border-amber-900/40 rounded-[2px] grid grid-cols-3 grid-rows-2">
-        <div className="border-r border-b border-amber-900/40" />
-        <div className="border-r border-b border-amber-900/40" />
-        <div className="border-b border-amber-900/40" />
-        <div className="border-r border-amber-900/40" />
-        <div className="border-r border-amber-900/40" />
+      <div className="w-full h-full border border-black/30 rounded-[2px] grid grid-cols-3 grid-rows-2">
+        <div className="border-r border-b border-black/30" />
+        <div className="border-r border-b border-black/30" />
+        <div className="border-b border-black/30" />
+        <div className="border-r border-black/30" />
+        <div className="border-r border-black/30" />
         <div />
       </div>
     </div>
@@ -83,7 +71,7 @@ function EMVChip({ className = '' }: { className?: string }) {
 
 export function PhysicalIDCard({
   data = {},
-  qrValue = 'GENTING - KARTU DARURAT MEDIS\nNama: RINA PUTRI\nGol: O+\nAlergi: Penisilin, Udang\nKontak: 081234567890\ngenting.app/c/demo',
+  qrValue = 'GENTING KARTU DARURAT\nNama: Rina Putri\nGol: O+\nAlergi: Penisilin, Udang\nKontak: 081234567890\ngenting.aeteic.com/c/demo',
   defaultSide = 'front',
   interactiveFlip = true,
   showControls = true,
@@ -109,9 +97,10 @@ export function PhysicalIDCard({
 
   const { user, medical, allergies, conditions, contacts, visibility } = merged
 
-  const bloodType = medical.golongan_darah === 'tidak_tahu'
-    ? '?'
-    : `${medical.golongan_darah}${medical.rhesus ?? ''}`
+  const bloodType =
+    medical.golongan_darah === 'tidak_tahu'
+      ? '?'
+      : `${medical.golongan_darah}${medical.rhesus ?? ''}`
 
   const sortedContacts = [...contacts].sort((a, b) => a.prioritas - b.prioritas)
   const mainContact = sortedContacts[0]
@@ -121,137 +110,162 @@ export function PhysicalIDCard({
   const allAllergies = [...drugAllergies, ...foodAllergies]
   const visibleConditions = visibility.tampilkan_kondisi ? conditions : []
 
-  // Default portrait photo
-  const defaultPhoto = user.nama_lengkap.toLowerCase().includes('budi') 
-    ? 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80'
-    : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80'
-  const activePhoto = photoUrl || defaultPhoto
+  const initials = user.nama_lengkap
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map(part => part[0]?.toUpperCase() ?? '')
+    .join('') || 'ID'
 
   const isDark = theme === 'dark'
+  const bgHex = isDark ? '#141311' : '#ffffff'
+  const fgHex = isDark ? '#f8f7f4' : '#141311'
+  const mutedHex = isDark ? '#b4b3ae' : '#504f4c'
+  const ruleColor = isDark ? 'rgba(248,247,244,0.16)' : 'rgba(20,19,17,0.14)'
 
-  // SISI DEPAN (FRONT SIDE): ID-1 LAYOUT LENGKAP DENGAN PAS FOTO, CHIP, GOL DARAH, KONTAK
   const renderFront = (isPrint = false) => (
-    <div 
-      className={`relative w-full h-full aspect-[85.6/53.98] select-none flex flex-col justify-between overflow-hidden transition-all ${
-        isDark 
-          ? 'bg-[#0e0e11] text-bone-100 border border-white/10' 
-          : 'bg-white text-slate-900 border border-slate-300'
-      } ${
-        isPrint 
-          ? '!rounded-[3.2mm] !p-3 !border-neutral-500 !shadow-none' 
-          : 'rounded-2xl p-4 sm:p-5 shadow-2xl'
+    <div
+      className={`relative w-full h-full aspect-[85.6/53.98] select-none flex flex-col justify-between overflow-hidden ${
+        isPrint ? '!rounded-[3.18mm] !p-3 !border !border-neutral-400 !shadow-none' : 'rounded-[16px] p-4 sm:p-5 border'
       }`}
       style={{
         WebkitPrintColorAdjust: 'exact',
         printColorAdjust: 'exact',
-        colorAdjust: 'exact',
-        backgroundColor: isDark ? '#0e0e11' : '#ffffff',
-        color: isDark ? '#f5f5f7' : '#0f172a',
-        backgroundImage: isDark ? `
-          radial-gradient(circle at 100% 0%, rgba(230, 0, 0, 0.22) 0%, transparent 45%),
-          radial-gradient(circle at 0% 100%, rgba(255, 255, 255, 0.04) 0%, transparent 40%)
-        ` : `
-          radial-gradient(circle at 100% 0%, rgba(230, 0, 0, 0.08) 0%, transparent 45%),
-          radial-gradient(circle at 0% 100%, rgba(0, 0, 0, 0.02) 0%, transparent 40%)
-        `
+        backgroundColor: bgHex,
+        color: fgHex,
+        borderColor: ruleColor,
       }}
     >
-      {/* Top Header Row */}
-      <div className="flex items-center justify-between border-b pb-1.5" style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)' }}>
-        <div className="flex items-center gap-2">
-          <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded flex items-center justify-center ${isDark ? 'bg-genting-950 border border-genting-800 text-genting-400' : 'bg-red-50 border border-red-200 text-red-600'}`}>
+      {/* Top Header */}
+      <div className="flex items-center justify-between pb-2 border-b" style={{ borderColor: ruleColor }}>
+        <div className="flex items-center gap-2 min-w-0">
+          <div
+            className="w-5 h-5 sm:w-6 sm:h-6 rounded-[6px] flex items-center justify-center flex-shrink-0"
+            style={{
+              WebkitPrintColorAdjust: 'exact',
+              printColorAdjust: 'exact',
+              backgroundColor: '#c92616',
+              color: '#f8f7f4',
+            }}
+          >
             <Activity size={13} />
           </div>
-          <div>
-            <span className={`font-display font-black text-xs sm:text-sm tracking-wider uppercase ${isDark ? 'text-bone-50' : 'text-slate-900'}`}>
-              GENTING<span className="text-genting-500">.</span>
+          <div className="flex items-baseline gap-2 truncate">
+            <span className="font-display font-medium text-sm sm:text-base tracking-tight" style={{ color: fgHex }}>
+              Genting
             </span>
-            <span className={`text-[8px] sm:text-[9px] font-mono uppercase tracking-wider ml-1.5 ${isDark ? 'text-bone-500' : 'text-slate-500'}`}>
-              MEDICAL ID
+            <span className="text-[10px] font-mono" style={{ color: mutedHex }}>
+              Kartu Medis ICE
             </span>
           </div>
         </div>
-
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2 flex-shrink-0">
           <EMVChip />
-          <Wifi size={13} className={`rotate-90 ${isDark ? 'text-bone-500' : 'text-slate-400'}`} />
+          <Wifi size={12} className="rotate-90" style={{ color: mutedHex }} />
         </div>
       </div>
 
-      {/* Main Body: 2 Columns (Data Left, Large Pas Foto Right) */}
-      <div className="flex items-stretch justify-between gap-3 my-auto py-1 flex-1">
-        {/* Left Column: Complete Medical & Emergency Data */}
-        <div className="flex-1 min-w-0 flex flex-col justify-between space-y-1">
-          {/* Name */}
-          <div>
-            <p className={`text-[7.5px] sm:text-[8.5px] font-mono uppercase tracking-wider ${isDark ? 'text-bone-500' : 'text-slate-500'}`}>
-              NAMA LENGKAP
-            </p>
-            <h3 className={`font-sans font-black text-sm sm:text-lg tracking-tight uppercase truncate leading-tight ${isDark ? 'text-bone-50' : 'text-slate-900'}`}>
-              {user.nama_lengkap}
-            </h3>
-          </div>
-
-          {/* Blood Type Badge */}
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-lg border shadow-sm w-fit" style={{
-            backgroundColor: isDark ? 'rgba(69, 0, 0, 0.5)' : '#fef2f2',
-            borderColor: isDark ? 'rgba(230, 0, 0, 0.45)' : '#fecaca'
-          }}>
-            <Droplet size={13} className="text-genting-500 fill-genting-500 flex-shrink-0" />
-            <div className="flex items-baseline gap-1.5">
-              <span className={`text-[7px] sm:text-[8px] font-mono font-bold uppercase leading-none ${isDark ? 'text-genting-300' : 'text-red-700'}`}>
-                GOLONGAN
-              </span>
-              <span className={`font-display font-black text-sm sm:text-base leading-none ${isDark ? 'text-genting-400' : 'text-red-600'}`}>
+      {/* Body: 2 Columns (Data left, large Pas Foto right) */}
+      <div className="flex items-stretch justify-between gap-3 my-auto py-1 flex-1 min-h-0">
+        <div className="flex-1 min-w-0 flex flex-col justify-between gap-1.5">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[10px] font-mono m-0" style={{ color: mutedHex }}>
+                Nama pemilik
+              </p>
+              <p
+                className="font-display font-medium text-base sm:text-xl tracking-tight truncate m-0 leading-tight"
+                style={{ color: fgHex }}
+              >
+                {user.nama_lengkap}
+              </p>
+            </div>
+            <div
+              className="rounded-[8px] px-2.5 py-1 text-center flex-shrink-0"
+              style={{
+                WebkitPrintColorAdjust: 'exact',
+                printColorAdjust: 'exact',
+                backgroundColor: '#c92616',
+                color: '#f8f7f4',
+              }}
+            >
+              <span className="block text-[8px] font-mono leading-none opacity-90">Gol. darah</span>
+              <span className="block font-display font-medium text-base sm:text-lg leading-tight">
                 {bloodType}
               </span>
             </div>
           </div>
 
-          {/* Contact & Allergies Rows */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t" style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)' }}>
-            <div className="min-w-0">
-              <p className={`text-[7px] sm:text-[8px] font-mono uppercase tracking-wider mb-0.5 flex items-center gap-1 ${isDark ? 'text-bone-500' : 'text-slate-500'}`}>
-                <Phone size={8.5} className="text-genting-500" />
-                <span className="truncate">KONTAK DARURAT</span>
+          <div className="flex items-start gap-3 pt-1.5 border-t" style={{ borderColor: ruleColor }}>
+            <div className="flex-1 min-w-0">
+              <p className="text-[9px] font-mono flex items-center gap-1 m-0" style={{ color: mutedHex }}>
+                <Phone size={9} style={{ color: '#c92616' }} />
+                <span>Kontak darurat</span>
               </p>
-              <p className={`font-bold text-[9.5px] sm:text-xs truncate ${isDark ? 'text-bone-100' : 'text-slate-800'}`}>
-                {mainContact ? `${mainContact.nama} (${mainContact.telepon})` : '-'}
+              <p className="font-medium text-[11px] sm:text-xs truncate m-0" style={{ color: fgHex }}>
+                {mainContact ? `${mainContact.nama}` : '-'}
               </p>
+              {mainContact && (
+                <p className="font-mono text-[9.5px] sm:text-[10.5px] truncate m-0" style={{ color: mutedHex }}>
+                  {mainContact.telepon}
+                </p>
+              )}
             </div>
 
-            <div className="min-w-0">
-              <p className={`text-[7px] sm:text-[8px] font-mono uppercase tracking-wider mb-0.5 flex items-center gap-1 ${isDark ? 'text-bone-500' : 'text-slate-500'}`}>
-                <AlertTriangle size={8.5} className="text-amber-500" />
-                <span className="truncate">ALERGI</span>
+            <div className="flex-1 min-w-0">
+              <p className="text-[9px] font-mono flex items-center gap-1 m-0" style={{ color: mutedHex }}>
+                <AlertTriangle size={9} style={{ color: isDark ? '#f59e0b' : '#b45309' }} />
+                <span>Alergi</span>
               </p>
-              <p className={`font-bold text-[9.5px] sm:text-xs truncate ${isDark ? 'text-bone-100' : 'text-slate-800'}`}>
-                {allAllergies.length > 0 ? allAllergies.map(a => a.nama).join(', ') : 'Tidak Ada'}
+              <p className="font-medium text-[11px] sm:text-xs line-clamp-2 m-0" style={{ color: fgHex }}>
+                {allAllergies.length > 0 ? allAllergies.map(a => a.nama).join(', ') : 'Tidak ada'}
               </p>
             </div>
           </div>
         </div>
 
-        {/* Right Column: Large, Prominent Pas Foto ID Portrait (KTP Style) */}
         {showPhoto && (
-          <div className="flex flex-col items-center justify-center flex-shrink-0">
-            <div className={`relative w-[78px] h-[104px] sm:w-[94px] sm:h-[126px] rounded-lg overflow-hidden border shadow-md flex-shrink-0 ${
-              isDark 
-                ? 'border-white/20 bg-neutral-900 shadow-black/50' 
-                : 'border-slate-300 bg-slate-100'
-            }`}>
-              <img 
-                src={activePhoto} 
-                alt={user.nama_lengkap} 
-                className="w-full h-full object-cover object-top"
-                crossOrigin="anonymous"
-              />
-              {/* Official Seal / Overlay Watermark */}
-              <div className="absolute bottom-0 inset-x-0 bg-black/65 backdrop-blur-[2px] py-0.5 text-center border-t border-white/20">
-                <span className="text-[6.5px] sm:text-[7px] font-mono font-bold text-white uppercase tracking-wider">
-                  VERIFIED
-                </span>
-              </div>
+          <div className="flex items-center justify-center flex-shrink-0">
+            <div
+              className="relative w-[78px] h-[104px] sm:w-[94px] sm:h-[126px] rounded-[8px] overflow-hidden border flex-shrink-0 flex flex-col items-center justify-end"
+              style={{
+                borderColor: ruleColor,
+                backgroundColor: isDark ? '#23221f' : '#ebeae7',
+              }}
+            >
+              {photoUrl ? (
+                <img
+                  src={photoUrl}
+                  alt={`Pas foto ${user.nama_lengkap}`}
+                  className="w-full h-full object-cover object-top"
+                  crossOrigin="anonymous"
+                />
+              ) : (
+                <svg
+                  viewBox="0 0 94 126"
+                  className="w-full h-full"
+                  role="img"
+                  aria-label={`Slot pas foto ${user.nama_lengkap}`}
+                >
+                  <rect width="94" height="126" fill={isDark ? '#23221f' : '#ebeae7'} />
+                  <circle cx="47" cy="46" r="18" fill={isDark ? '#3a3935' : '#cfcec9'} />
+                  <path
+                    d="M17 116c2-22 15-34 30-34s28 12 30 34z"
+                    fill={isDark ? '#3a3935' : '#cfcec9'}
+                  />
+                  <text
+                    x="47"
+                    y="108"
+                    textAnchor="middle"
+                    fill={isDark ? '#f8f7f4' : '#141311'}
+                    fontSize="13"
+                    fontWeight="500"
+                    fontFamily="var(--font-mono), monospace"
+                  >
+                    {initials}
+                  </text>
+                </svg>
+              )}
             </div>
           </div>
         )}
@@ -259,54 +273,37 @@ export function PhysicalIDCard({
     </div>
   )
 
-  // SISI BELAKANG (BACK SIDE): QR CODE, 112 HOTLINE, CATATAN MEDIS, RESCUE NETWORK
   const renderBack = (isPrint = false) => (
-    <div 
-      className={`relative w-full h-full aspect-[85.6/53.98] select-none flex flex-col justify-between overflow-hidden transition-all ${
-        isDark 
-          ? 'bg-[#0e0e11] text-bone-100 border border-white/10' 
-          : 'bg-white text-slate-900 border border-slate-300'
-      } ${
-        isPrint 
-          ? '!rounded-[3.2mm] !p-3 !border-neutral-500 !shadow-none' 
-          : 'rounded-2xl p-4 sm:p-5 shadow-2xl'
+    <div
+      className={`relative w-full h-full aspect-[85.6/53.98] select-none flex flex-col justify-between overflow-hidden ${
+        isPrint ? '!rounded-[3.18mm] !p-3 !border !border-neutral-400 !shadow-none' : 'rounded-[16px] p-4 sm:p-5 border'
       }`}
       style={{
         WebkitPrintColorAdjust: 'exact',
         printColorAdjust: 'exact',
-        colorAdjust: 'exact',
-        backgroundColor: isDark ? '#0e0e11' : '#ffffff',
-        color: isDark ? '#f5f5f7' : '#0f172a',
-        backgroundImage: isDark ? `
-          radial-gradient(circle at 0% 100%, rgba(230, 0, 0, 0.15) 0%, transparent 45%),
-          radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.03) 0%, transparent 40%)
-        ` : `
-          radial-gradient(circle at 0% 100%, rgba(230, 0, 0, 0.06) 0%, transparent 45%),
-          radial-gradient(circle at 100% 0%, rgba(0, 0, 0, 0.02) 0%, transparent 40%)
-        `
+        backgroundColor: bgHex,
+        color: fgHex,
+        borderColor: ruleColor,
       }}
     >
-      {/* Top Header Row */}
-      <div className="flex items-center justify-between border-b pb-2" style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)' }}>
-        <p className={`text-[8.5px] sm:text-[9.5px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 ${isDark ? 'text-bone-400' : 'text-slate-600'}`}>
-          <ShieldCheck size={12} className="text-emerald-500" />
-          <span>INFORMASI MEDIS RESMI</span>
+      <div className="flex items-center justify-between pb-2 border-b" style={{ borderColor: ruleColor }}>
+        <p className="text-[10px] font-mono flex items-center gap-1.5 m-0" style={{ color: mutedHex }}>
+          <ShieldCheck size={12} style={{ color: '#c92616' }} />
+          <span>Informasi medis darurat</span>
         </p>
-        <span className={`text-[7.5px] sm:text-[8px] font-mono uppercase tracking-widest ${isDark ? 'text-bone-600' : 'text-slate-400'}`}>
-          REVERSE SIDE
+        <span className="text-[9px] font-mono" style={{ color: mutedHex }}>
+          Sisi belakang
         </span>
       </div>
 
-      {/* Middle Row: Medical Details & Clean QR Code */}
       <div className="flex items-center justify-between gap-3 my-auto py-1">
-        {/* Left: Medical Notes */}
         <div className="space-y-1.5 flex-1 min-w-0">
           {visibleConditions.length > 0 && (
             <div>
-              <p className={`text-[7.5px] sm:text-[8.5px] font-mono uppercase tracking-wider ${isDark ? 'text-bone-500' : 'text-slate-500'}`}>
-                KONDISI MEDIS
+              <p className="text-[9px] font-mono m-0" style={{ color: mutedHex }}>
+                Kondisi medis
               </p>
-              <p className={`font-semibold text-[10px] sm:text-xs truncate ${isDark ? 'text-bone-100' : 'text-slate-800'}`}>
+              <p className="font-medium text-xs truncate m-0" style={{ color: fgHex }}>
                 {visibleConditions.map(c => c.nama).join(', ')}
               </p>
             </div>
@@ -314,54 +311,55 @@ export function PhysicalIDCard({
 
           {medical.catatan_penting && (
             <div>
-              <p className={`text-[7.5px] sm:text-[8.5px] font-mono uppercase tracking-wider ${isDark ? 'text-bone-500' : 'text-slate-500'}`}>
-                CATATAN KHUSUS
+              <p className="text-[9px] font-mono m-0" style={{ color: mutedHex }}>
+                Catatan penting
               </p>
-              <p className={`font-medium text-[9px] sm:text-[10px] leading-tight line-clamp-2 ${isDark ? 'text-bone-200' : 'text-slate-700'}`}>
+              <p className="text-[10.5px] leading-snug line-clamp-2 m-0" style={{ color: fgHex }}>
                 {medical.catatan_penting}
               </p>
             </div>
           )}
 
           <div>
-            <p className={`text-[7.5px] sm:text-[8.5px] font-mono uppercase tracking-wider ${isDark ? 'text-bone-500' : 'text-slate-500'}`}>
-              NOMOR DARURAT
+            <p className="text-[9px] font-mono m-0" style={{ color: mutedHex }}>
+              Nomor darurat nasional
             </p>
-            <p className="font-bold text-genting-500 flex items-center gap-1 text-[10px] sm:text-xs">
+            <p className="font-medium text-xs flex items-center gap-1 m-0" style={{ color: '#c92616' }}>
               <Siren size={11} />
-              <span>112 (Nasional Bebas Pulsa)</span>
+              <span>112 (bebas pulsa)</span>
             </p>
           </div>
         </div>
 
-        {/* Right: High-Resolution Crisp QR Code */}
-        <div 
-          className="flex flex-col items-center justify-center p-1.5 rounded-lg bg-white text-neutral-900 border border-neutral-300 shadow-sm flex-shrink-0"
-          style={{ WebkitPrintColorAdjust: 'exact', printColorAdjust: 'exact' }}
+        <div
+          className="flex flex-col items-center justify-center p-2 rounded-[8px] bg-white border flex-shrink-0"
+          style={{
+            WebkitPrintColorAdjust: 'exact',
+            printColorAdjust: 'exact',
+            borderColor: 'rgba(20,19,17,0.16)',
+          }}
         >
-          <QRCodeSVG 
-            value={qrValue} 
-            size={isPrint ? 64 : 72} 
-            level="M" 
+          <QRCodeSVG
+            value={qrValue}
+            size={isPrint ? 64 : 74}
+            level="M"
             includeMargin={false}
-            fgColor="#0A0A0B"
-            bgColor="#FFFFFF"
+            fgColor="#141311"
+            bgColor="#ffffff"
           />
-          <p className="font-mono font-bold text-[5.5px] sm:text-[6px] text-neutral-800 mt-0.5 uppercase tracking-tighter">
-            PINDAI DATA
-          </p>
         </div>
       </div>
 
-      {/* Bottom Footer */}
-      <div className="flex items-center justify-between pt-1.5 border-t text-[7.5px] sm:text-[8px] font-mono" style={{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)', color: isDark ? '#71717a' : '#94a3b8' }}>
-        <span>GENTING RESCUE NETWORK</span>
-        <span>BERLAKU SEUMUR HIDUP</span>
+      <div
+        className="flex items-center justify-between pt-1.5 border-t text-[9px] font-mono"
+        style={{ borderColor: ruleColor, color: mutedHex }}
+      >
+        <span>genting.aeteic.com</span>
+        <span>85,6 × 54 mm</span>
       </div>
     </div>
   )
 
-  // PRINT MODE DIRECT EMBED
   if (isPrintZone) {
     return defaultSide === 'front' ? renderFront(true) : renderBack(true)
   }
@@ -369,66 +367,52 @@ export function PhysicalIDCard({
   if (printMode) {
     return (
       <div className="flex flex-col sm:flex-row gap-4 items-center justify-center p-2 bg-white text-black">
-        <div className="w-[85.6mm] h-[53.98mm]">
-          {renderFront(true)}
-        </div>
-        <div className="w-[85.6mm] h-[53.98mm]">
-          {renderBack(true)}
-        </div>
+        <div className="w-[85.6mm] h-[53.98mm]">{renderFront(true)}</div>
+        <div className="w-[85.6mm] h-[53.98mm]">{renderBack(true)}</div>
       </div>
     )
   }
 
-  // INTERACTIVE CARD VIEW ON SCREEN WITH 3D FLIP
   return (
     <div className={`flex flex-col items-center w-full max-w-[460px] mx-auto ${className}`}>
-      {/* Interactive Card Canvas */}
-      <div 
-        className="w-full cursor-pointer transition-transform duration-300 hover:scale-[1.01]"
-        onClick={() => interactiveFlip && setSide(s => s === 'front' ? 'back' : 'front')}
-        title={interactiveFlip ? 'Klik untuk membalik kartu' : undefined}
+      <div
+        className="ui w-full cursor-pointer"
+        onClick={() => interactiveFlip && setSide(s => (s === 'front' ? 'back' : 'front'))}
+        role={interactiveFlip ? 'button' : undefined}
+        tabIndex={interactiveFlip ? 0 : undefined}
+        onKeyDown={e => {
+          if (interactiveFlip && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault()
+            setSide(s => (s === 'front' ? 'back' : 'front'))
+          }
+        }}
+        aria-label={interactiveFlip ? 'Balik sisi kartu medis' : undefined}
       >
         {side === 'front' ? renderFront() : renderBack()}
       </div>
 
-      {/* Card Controls (Sisi Depan / Sisi Belakang) */}
       {showControls && (
-        <div className="flex items-center justify-between w-full mt-3 px-1 text-xs">
-          <div className="inline-flex rounded-pill bg-shadow p-1 border border-mist">
+        <div className="flex items-center justify-center w-full mt-3">
+          <div className="tabs" role="tablist" aria-label="Pilih sisi kartu medis">
             <button
               type="button"
+              role="tab"
+              aria-selected={side === 'front'}
               onClick={() => setSide('front')}
-              className={`px-3 py-1 rounded-pill text-xs font-semibold transition-all flex items-center gap-1.5 ${
-                side === 'front' 
-                  ? 'bg-genting-600 text-white shadow-sm' 
-                  : 'text-bone-400 hover:text-bone-100'
-              }`}
+              className="tab"
             >
-              <Check size={12} className={side === 'front' ? 'opacity-100' : 'opacity-0'} />
-              Sisi Depan
+              Lihat depan
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={side === 'back'}
               onClick={() => setSide('back')}
-              className={`px-3 py-1 rounded-pill text-xs font-semibold transition-all flex items-center gap-1.5 ${
-                side === 'back' 
-                  ? 'bg-genting-600 text-white shadow-sm' 
-                  : 'text-bone-400 hover:text-bone-100'
-              }`}
+              className="tab"
             >
-              <Check size={12} className={side === 'back' ? 'opacity-100' : 'opacity-0'} />
-              Sisi Belakang
+              Lihat belakang
             </button>
           </div>
-
-          <button
-            type="button"
-            onClick={() => setSide(s => s === 'front' ? 'back' : 'front')}
-            className="inline-flex items-center gap-1.5 text-bone-400 hover:text-genting-400 transition-colors py-1 px-2 text-xs font-medium"
-          >
-            <RotateCw size={13} />
-            <span>Balik Kartu</span>
-          </button>
         </div>
       )}
     </div>
