@@ -2,8 +2,8 @@
 @tailwind utilities;
 
 /* ============================================================================
-   GENTING — TASTESKILL 2.5 PAGE CSS (ONLY VISUAL INTERNALS & APP SUBPAGES)
-   Never overrides system.css, cards.css, motion.css, layout.css base rules.
+   GENTING — SUPERLIST-INSPIRED TASTESKILL 2.5 PAGE CSS
+   Never edits kit files in public/assets/; sets visual internals & overrides here.
    ============================================================================ */
 
 /* Prevent Tailwind v3 logical inset utilities (.start-4, .start-7, .start-10)
@@ -26,29 +26,95 @@
   display: none;
 }
 
-/* Lift muted contrast inside UI mocks above 4.5:1 */
-.ui {
-  --u-muted: #52514e;
+/* Crimson-red lit ground (replaces green sage in #fitur panels & fluted-glass) */
+:root,
+html[data-ground="sage"] {
+  --ground-bg: #eab5ad;
+  --ground-surface: #f7dbd6;
+  --ground-ink: #2b1210;
+  --ground-muted: #5c2a24;
+  --ground-accent: #d61f11;
 }
 
-/* Keep one consistent primary button height and label size across nav, hero, and close */
-.hero--triptych .hero__cta .btn,
+/* Lift muted contrast inside UI mocks above 4.5:1 */
+.ui {
+  --u-muted: #4f4e57;
+}
+
+/* ============================================================================
+   SUPERLIST-STYLE PILL BUTTONS & TABS
+   Tactile vertical red gradient, crisp 0.5px top inner highlight, full pill.
+   ============================================================================ */
+html[data-buttons="pill"] .btn--primary {
+  height: var(--btn-h);
+  padding-inline: 22px;
+  border-radius: 999px;
+  border: 0;
+  background: linear-gradient(180deg, #e02d16 0%, #bf1107 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.12),
+    0 3px 8px -2px rgba(191, 17, 7, 0.34),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.45);
+}
+html[data-buttons="pill"] .btn--primary:hover {
+  background: linear-gradient(180deg, #eb3820 0%, #ca160b 100%);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.14),
+    0 6px 14px -4px rgba(191, 17, 7, 0.42),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.52);
+}
+html[data-buttons="pill"] .btn--primary::after {
+  content: none;
+  display: none;
+}
+
+html[data-buttons="pill"] .btn--secondary {
+  height: var(--btn-h);
+  padding-inline: 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #141316;
+  border: 1px solid rgba(20, 19, 22, 0.16);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+html[data-buttons="pill"] .btn--secondary:hover {
+  background: #f5f4f2;
+  border-color: rgba(20, 19, 22, 0.28);
+}
+
 .nav__actions .btn {
   height: var(--btn-h);
-  padding-inline: var(--s-5);
-  font-size: var(--t-body);
+  padding-inline: 22px;
+  font-size: 15px;
 }
-@media (max-width: 1279px) {
-  .hero--triptych .hero__cta .btn {
-    height: var(--btn-h);
-    font-size: var(--t-body);
-  }
+.nav__link {
+  font-weight: 600;
 }
+
+/* Superlist tactile pill tabs */
+.gt-pill-tabs .tab {
+  border-radius: 999px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+}
+
 @media (max-width: 639px) {
   .nav:not(.is-open) .nav__actions .btn {
     height: 44px;
-    padding-inline: var(--s-3);
-    font-size: var(--t-small);
+    padding-inline: 14px;
+    font-size: 14px;
   }
 }
 @media (max-width: 359px) {
@@ -64,9 +130,8 @@
     height: 18px;
   }
   .nav:not(.is-open) .nav__actions .btn {
-    padding-inline: 10px;
+    padding-inline: 11px;
     font-size: 13px;
-    gap: 4px;
   }
 }
 
@@ -82,432 +147,363 @@
   background: currentColor;
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
+  .nav__bar {
+    gap: 14px;
+  }
+  .nav__links {
+    gap: 0;
+  }
+  .nav__link {
+    font-size: 13.5px;
+    padding: 0 6px;
+  }
+  .nav__actions {
+    gap: 10px;
+  }
   .nav__link[aria-current="location"]::after {
-    left: var(--s-2);
-    right: var(--s-2);
+    left: 6px;
+    right: 6px;
   }
 }
 
-/* --- Landing Page: Triptych Hero Collage Pieces (sized in cqw like hero-triptych.html) --- */
-.ly-collage {
-  container-type: inline-size;
+/* ============================================================================
+   SECTION 1: FLOATING CARD HERO (.hero--split + .gt-hero-float)
+   ============================================================================ */
+@media (min-width: 1024px) {
+  #hero {
+    --hgap: clamp(56px, 11svh, 108px);
+    --hpadb: clamp(44px, 7svh, 72px);
+  }
 }
-.ly-collage .ly-piece {
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 20px 44px -20px rgb(0 0 0 / 0.28);
+@media (max-width: 639px) {
+  #hero {
+    --hgap: 54px;
+  }
 }
-
-/* Piece: Mini Physical Medical ID Card */
-.ly-collage .ly-piece.gt-id {
-  background: #141311;
-  color: #f8f7f4;
-  padding: 3.8cqw 4.2cqw;
-  display: grid;
-  align-content: space-between;
-  gap: 1.8cqw;
-  font: 400 max(13px, 1.95cqw)/1.3 var(--font-text);
-}
-.ly-collage .ly-piece.gt-id--light {
-  background: #ffffff;
-  color: #141311;
-  border: 1px solid rgb(20 19 17 / 0.14);
-}
-.gt-id__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 1.4cqw;
-  border-bottom: 1px solid rgb(248 247 244 / 0.16);
-}
-.gt-id--light .gt-id__top {
-  border-bottom-color: rgb(20 19 17 / 0.12);
-}
-.gt-id__brand {
-  font: 500 max(13px, 2.1cqw)/1 var(--font-display);
-  letter-spacing: -0.02em;
-  color: #f8f7f4;
-}
-.gt-id--light .gt-id__brand {
-  color: #141311;
-}
-.gt-id__tag {
-  font: 500 max(13px, 1.65cqw)/1 var(--font-mono);
-  color: #c8c7c2;
-}
-.gt-id--light .gt-id__tag {
-  color: #4a4946;
-}
-.gt-id__body {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 2cqw;
-}
-.gt-id__name {
-  font: 500 max(15px, 3.1cqw)/1.05 var(--font-display);
-  letter-spacing: -0.02em;
-  margin: 0.5cqw 0 0;
-  color: #f8f7f4;
-}
-.gt-id--light .gt-id__name {
-  color: #141311;
-}
-.gt-id__lbl {
-  font: 500 max(13px, 1.65cqw)/1.2 var(--font-text);
-  color: #c8c7c2;
-  display: block;
-}
-.gt-id--light .gt-id__lbl,
-.gt-qr-card .gt-id__lbl,
-.gt-phone__in .gt-id__lbl,
-.gt-swatch .gt-id__lbl {
-  color: #4a4946;
-}
-.gt-id__blood {
-  background: #c92616;
-  color: #f8f7f4;
-  border-radius: 1.4cqw;
-  padding: 1.3cqw 2cqw;
-  font: 500 max(16px, 3.8cqw)/1 var(--font-display);
-  letter-spacing: -0.03em;
-  flex-shrink: 0;
-}
-.gt-id__meta {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.6cqw;
-  padding-top: 1.6cqw;
-  border-top: 1px solid rgb(248 247 244 / 0.16);
-}
-.gt-id--light .gt-id__meta {
-  border-top-color: rgb(20 19 17 / 0.12);
-}
-.gt-id__val {
-  font: 500 max(13px, 1.85cqw)/1.25 var(--font-text);
-  display: block;
-  color: #f8f7f4;
-}
-.gt-id--light .gt-id__val,
-.gt-phone__in .gt-id__val {
-  color: #141311;
-}
-
-/* Piece: Profile Editor Panel */
-.ly-collage .ly-piece.gt-edit {
-  background: #ffffff;
-  color: #141311;
-  padding: 2.8cqw 3.2cqw;
-  display: grid;
-  gap: 1.5cqw;
-  border: 1px solid rgb(20 19 17 / 0.12);
-  font: 400 max(13px, 1.9cqw)/1.3 var(--font-text);
-}
-.gt-edit__lbl {
-  color: #4a4946;
-  font-size: max(13px, 1.75cqw);
-}
-.gt-edit__field {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border: 1px solid rgb(20 19 17 / 0.16);
-  border-radius: 1.4cqw;
-  padding: 1.3cqw 1.8cqw;
-  font-weight: 500;
-  color: #141311;
-}
-.gt-edit__field em {
-  font-style: normal;
-  color: #b51f10;
-}
-.gt-edit__row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.6cqw;
-  color: #141311;
-}
-.gt-edit__tg {
-  width: 5.8cqw;
-  height: 3.2cqw;
-  border-radius: 99px;
-  background: #141311;
+.gt-hero-float {
   position: relative;
-  flex-shrink: 0;
-}
-.gt-edit__tg::after {
-  content: "";
-  position: absolute;
-  right: 0.45cqw;
-  top: 0.45cqw;
-  width: 2.3cqw;
-  height: 2.3cqw;
-  border-radius: 50%;
-  background: #f8f7f4;
-}
-
-/* Piece: QR Sticker / Back Card (bottom-right ends at 96%x96%, clear for pause disc) */
-.ly-collage .ly-piece.gt-qr-card {
-  background: #ffffff;
-  color: #141311;
-  border: 1px solid rgb(20 19 17 / 0.12);
-  padding: 3.2cqw 3.6cqw;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 1.6cqw;
-  font: 400 max(13px, 1.9cqw)/1.3 var(--font-text);
-}
-.gt-qr-card__box {
-  background: #ffffff;
-  border-radius: 2cqw;
-  padding: 1.8cqw;
-  width: fit-content;
-  height: fit-content;
-  align-self: start;
-  border: 1px solid rgb(20 19 17 / 0.12);
-}
-.gt-qr-card__box svg {
-  display: block;
-  width: 112px;
-  height: 112px;
-}
-.gt-qr-card__foot {
-  padding-right: 9cqw;
-  color: #4a4946;
-  font-size: max(13px, 1.8cqw);
-}
-@media (max-width: 639px) {
-  .ly-collage .ly-piece.gt-qr-card {
-    padding: 2.6cqw 3cqw;
-    gap: 1.2cqw;
-  }
-  .gt-qr-card__box {
-    padding: 1.4cqw;
-  }
-  .gt-qr-card__box svg {
-    width: 78px;
-    height: 78px;
-  }
-}
-
-/* Piece: Mobile Emergency Screen */
-.ly-collage .ly-piece.gt-phone {
-  background: #141311;
-  border-radius: 4.4cqw;
-  padding: 1.4cqw;
-}
-.gt-phone__in {
-  width: 100%;
   height: 100%;
-  border-radius: 3.2cqw;
-  background: #f8f7f4;
-  color: #141311;
-  overflow: hidden;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  font: 400 max(13px, 1.9cqw)/1.3 var(--font-text);
-}
-.gt-phone__bar {
-  background: #c92616;
-  color: #f8f7f4;
-  padding: 2cqw 2.8cqw;
-  font-weight: 500;
-}
-.gt-phone__body {
-  padding: 2.5cqw 2.8cqw;
-  display: grid;
-  align-content: start;
-  gap: 1.4cqw;
-}
-.gt-phone__blood {
-  font: 500 max(22px, 5.8cqw)/1 var(--font-display);
-  letter-spacing: -0.04em;
-  color: #b51f10;
-}
-.gt-phone__call {
-  margin: 0 2.8cqw 2.8cqw;
-  padding: 1.8cqw 2.2cqw;
-  background: #141311;
-  color: #f8f7f4;
-  border-radius: 1.4cqw;
-  font-weight: 500;
-  text-align: center;
-}
-
-/* Piece: Theme Swatch Card */
-.ly-collage .ly-piece.gt-swatch {
-  background: #ffffff;
-  color: #141311;
-  padding: 2.6cqw 3.2cqw;
-  display: grid;
-  gap: 1.4cqw;
-  border: 1px solid rgb(20 19 17 / 0.12);
-  font: 500 max(13px, 1.9cqw)/1.2 var(--font-text);
-}
-.gt-swatch__dots {
+  min-height: 0;
   display: flex;
-  gap: 1.6cqw;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: clamp(16px, 2.6svh, 28px);
+  padding-top: 0;
+  padding-bottom: 0;
 }
-.gt-swatch__dots i {
-  width: 4.2cqw;
-  height: 4.2cqw;
-  border-radius: 50%;
-  display: block;
+.gt-hero-float > .loop-pause {
+  left: 0;
+  right: auto;
+  bottom: 4px;
 }
-.gt-swatch__dots i.on {
-  box-shadow: 0 0 0 0.45cqw #ffffff, 0 0 0 0.85cqw #141311;
+.gt-hero-card {
+  width: min(100%, 426px, 54svh);
+  will-change: transform;
+}
+.gt-hero-card--front {
+  align-self: flex-start;
+  animation: gt-float-a 5.4s ease-in-out infinite;
+}
+.gt-hero-card--back {
+  align-self: flex-end;
+  animation: gt-float-b 5.4s ease-in-out infinite;
+}
+.gt-hero-float.is-paused .gt-hero-card {
+  animation-play-state: paused;
 }
 
+@keyframes gt-float-a {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes gt-float-b {
+  0%,
+  100% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gt-hero-card--front,
+  .gt-hero-card--back {
+    animation: none;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #hero h1 {
+    font-size: 48px;
+  }
+  .gt-hero-float {
+    gap: 16px;
+    padding-bottom: 0;
+  }
+  .gt-hero-card {
+    width: min(100%, 356px);
+  }
+}
+@media (max-width: 1023px) {
+  .gt-hero-float {
+    justify-content: center;
+    padding-bottom: 36px;
+    gap: 14px;
+  }
+  .gt-hero-card {
+    width: min(100%, 344px);
+  }
+}
 @media (max-width: 639px) {
-  .gt-id__meta {
+  .gt-hero-float {
+    padding-bottom: 0;
+    justify-content: center;
+    align-items: center;
+  }
+  .gt-hero-card--front {
+    align-self: center;
+    width: 100%;
+    animation: none;
+  }
+  .gt-hero-card--back {
+    display: none;
+  }
+  .gt-hero-float > .loop-pause {
     display: none;
   }
 }
 
-/* --- Section 2: App Frame recipe (exact CSS from sections-library.md app-frame) --- */
+/* ============================================================================
+   SECTION 2: GENTING MEDICAL PROFILE -> CARD & QR WORKSPACE (#aplikasi)
+   ============================================================================ */
 .app.ui {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   margin-top: var(--s-7);
-  background: var(--u-bg);
-  border: 1px solid var(--u-border);
-  border-radius: var(--u-r);
-  box-shadow: var(--u-shadow);
+  background: #ffffff;
+  border: 1px solid rgba(20, 19, 22, 0.12);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px -32px rgba(20, 19, 22, 0.18), 0 1px 2px rgba(20, 19, 22, 0.06);
+  overflow: hidden;
 }
-.app > .app__pane {
+.gt-ws-pane {
   position: relative;
   min-width: 0;
   min-height: 0;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
 }
-.app > .app__pane + .app__pane {
-  border-left: 1px solid var(--u-line);
+.gt-ws-pane--editor {
+  background: #ffffff;
+  border-right: 1px solid rgba(20, 19, 22, 0.1);
 }
-.app > .app__pane > .ui-panel {
-  width: 100%;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
+.gt-ws-pane--preview {
+  background: #ffffff;
 }
-.app > .app__pane::after {
+.gt-ws-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(20, 19, 22, 0.08);
+  background: #ffffff;
+  font-size: 13px;
+}
+.gt-ws-bar__title {
+  font-weight: 600;
+  color: #141316;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.gt-ws-bar__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #b81a0e;
+  font-size: 12px;
+  font-weight: 600;
+}
+.gt-ws-bar__badge::before {
   content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 48px;
-  background: linear-gradient(transparent, var(--u-bg));
-  pointer-events: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d61f11;
 }
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .app.ui {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  }
+.gt-ws-body {
+  padding: 18px 20px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  flex: 1 1 auto;
+  min-height: 0;
 }
-@media (max-width: 1023px) {
-  .app.ui {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
+.gt-ws-field {
+  display: grid;
+  gap: 5px;
+}
+.gt-ws-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4f4e57;
+}
+.gt-ws-input {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #fafafa;
+  border: 1px solid rgba(20, 19, 22, 0.12);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #141316;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gt-ws-seg {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 1px solid rgba(20, 19, 22, 0.14);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fafafa;
+}
+.gt-ws-seg__cell {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4f4e57;
+  border-right: 1px solid rgba(20, 19, 22, 0.08);
+}
+.gt-ws-seg__cell:last-child {
+  border-right: 0;
+}
+.gt-ws-seg__cell.is-on {
+  background: #141316;
+  color: #ffffff;
+}
+
+/* Right Pane: Synchronized Wallet Card + QR Output */
+.gt-ws-mini-card {
+  background: #111113;
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: grid;
+  gap: 10px;
+}
+.gt-ws-mini-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+}
+.gt-ws-mini-card__main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.gt-ws-mini-card__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+}
+.gt-ws-qr-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fafafa;
+  border: 1px solid rgba(20, 19, 22, 0.1);
+}
+.gt-ws-qr-frame {
+  padding: 8px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 19, 22, 0.1);
+  flex-shrink: 0;
+}
+.gt-ws-qr-info {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  color: #141316;
+  min-width: 0;
+}
+.gt-ws-qr-info strong {
+  font-weight: 600;
+  font-size: 14px;
+}
+.gt-ws-qr-info span {
+  font-size: 12.5px;
+  color: #4f4e57;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .gt-ws-bar {
+    padding: 10px 14px;
+    font-size: 12.5px;
   }
-  .app > .app__pane--list {
-    max-height: 244px;
+  .gt-ws-body {
+    padding: 14px;
+    gap: 10px;
   }
-  .app > .app__pane::after {
-    display: none;
+  .gt-ws-mini-card {
+    padding: 14px;
   }
-  .app .ui-win__side {
-    display: none;
-  }
-  .app .ui-win__body {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .app > .app__pane + .app__pane {
-    border-left: 0;
-    border-top: 1px solid var(--u-line);
+  .gt-ws-qr-box {
+    gap: 10px;
+    padding: 10px 12px;
   }
 }
 @media (max-width: 639px) {
   .app.ui {
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr);
     margin-top: var(--s-5);
   }
-  .app > .app__pane--list {
+  .gt-ws-pane--editor {
     display: none;
   }
-  .app > .app__pane + .app__pane {
-    border-top: 0;
+  .gt-ws-body {
+    padding: 14px;
+    gap: 12px;
+  }
+  .gt-ws-qr-box {
+    gap: 12px;
+    padding: 12px;
   }
 }
 
-/* Open pane inside app-frame: live Genting card & medical record inspector */
-.gt-app-card {
-  padding: 20px 24px 28px;
-  display: grid;
-  gap: 14px;
-  color: var(--u-ink);
-  font: 400 13px/1.45 var(--font-text);
-}
-.gt-app-card__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--u-line);
-}
-.gt-app-card__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 16px;
-  align-items: start;
-}
-.gt-app-card__blood {
-  background: #c92616;
-  color: #f8f7f4;
-  border-radius: 10px;
-  padding: 10px 18px;
-  text-align: center;
-}
-.gt-app-card__blood span {
-  display: block;
-  font-size: 12px;
-  opacity: 0.92;
-}
-.gt-app-card__blood strong {
-  display: block;
-  font: 500 32px/1 var(--font-display);
-  letter-spacing: -0.03em;
-  margin-top: 2px;
-}
-.gt-app-card__rows {
-  display: grid;
-  gap: 9px;
-}
-.gt-app-card__row {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 12px;
-  border: 1px solid var(--u-line);
-  border-radius: 8px;
-  background: var(--u-surface);
-}
-@media (max-width: 1023px) {
-  .gt-app-card {
-    padding: 16px 18px 18px;
-    gap: 10px;
-  }
-  .gt-app-card__rows {
-    gap: 7px;
-  }
-  .gt-app-card__row {
-    padding: 7px 10px;
-  }
-}
-
-/* --- Section 3: Features 2x2 (#fitur) --- */
+/* ============================================================================
+   SECTION 3: FEATURES 2x2 (#fitur — Crimson-red grounds & fluted-glass)
+   ============================================================================ */
 #fitur .panel {
   --p-h: 300px;
 }
 #fitur .dg {
-  --dg-ink: #141311;
-  --dg-muted: #262d24;
+  --dg-ink: #141316;
+  --dg-muted: #2b1210;
+  --dg-accent: #d61f11;
 }
 @media (min-width: 640px) and (max-width: 1023px) {
   #fitur {
@@ -528,23 +524,46 @@
 }
 @media (max-width: 639px) {
   #fitur .section-head {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   #fitur .card.card--open > .panel {
-    margin-top: 14px;
+    margin-top: 10px;
   }
   #fitur .panel {
-    --p-h: 152px;
+    --p-h: 138px;
   }
   #fitur .stage {
-    --fade-h: 24px;
+    --fade-h: 20px;
   }
-  #fitur .ui-toggles__list > .ui-tg:nth-child(n + 3) {
+  #fitur .ui-toggles__list > .ui-tg:nth-child(n + 2) {
+    display: none;
+  }
+  #fitur .ui-toggles .ui-head {
+    padding: 10px 14px;
+  }
+  #fitur .ui-toggles .ui-tg {
+    padding: 10px 14px;
+  }
+  #fitur .at-right.to-edge {
+    --ay: 10px !important;
+  }
+  #fitur .ui-checks {
+    padding: 10px 14px;
+  }
+  #fitur .ui-checks__head {
+    margin-bottom: 6px;
+  }
+  #fitur .ui-checks__list {
+    gap: 4px;
+  }
+  #fitur .ui-checks__list > .ui-check:nth-child(n + 3) {
     display: none;
   }
 }
 
-/* --- Section 4: Moment (#momen giant-type-pass) --- */
+/* ============================================================================
+   SECTION 4: MOMENT (#momen giant-type-pass)
+   ============================================================================ */
 .gt-momen-rows {
   margin-top: var(--s-6);
 }
@@ -588,76 +607,70 @@
   }
 }
 
-/* --- Section 5: Physical Card Split (#kartu, dealt bg-band) --- */
-main > section.section.bg-band#kartu {
-  --g-noise-soft: linear-gradient(transparent, transparent);
-  padding: var(--padt) 0 calc(var(--padb) + var(--bar));
-  display: flex;
-  flex-direction: column;
-  align-content: start;
+/* ============================================================================
+   SECTION 5: PHYSICAL CARD STUDIO (#kartu — Clean White ground, Hitam & Putih card)
+   ============================================================================ */
+#kartu {
+  background: #ffffff;
 }
-@media (min-width: 1280px) {
-  main > section.section.bg-band#kartu {
-    height: calc(var(--h, 1) * 100svh);
-    min-height: calc(var(--h, 1) * 100svh);
-  }
-}
-@media (min-width: 640px) and (max-width: 1279px) {
-  main > section.section.bg-band#kartu {
-    height: auto;
-    min-height: calc(var(--h, 1) * 100svh);
-  }
-}
-@media (max-width: 639px) {
-  main > section.section.bg-band#kartu {
-    height: auto;
-    min-height: calc(var(--hm, var(--h, 1)) * 100lvh);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 1fr;
-  }
-}
-
 #kartu > .wrap > .grid {
   flex: 1 1 auto;
   align-items: stretch;
 }
-.gt-card-stage {
-  background: var(--card, #f8f7f4);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  padding: 32px;
+.frame.gt-card-stage {
+  background: #f5f4f2;
+  border: 1px solid rgba(20, 19, 22, 0.08);
+  border-radius: 24px;
+  padding: 36px;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
   height: 100%;
   min-height: 500px;
+}
+.frame.gt-card-stage::before {
+  display: none;
+}
+.gt-card-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .frame.gt-card-stage {
+    padding: 20px;
+  }
 }
 @media (max-width: 1023px) {
   #kartu > .wrap > .grid {
     display: flex;
     flex-direction: column;
-    gap: var(--s-5);
+    gap: 16px;
   }
-  .gt-card-stage {
+  #kartu .split-col {
+    gap: 12px;
+  }
+  .frame.gt-card-stage {
     flex: 1 1 auto;
     height: auto;
-    padding: 24px;
+    padding: 18px 24px;
     min-height: 0;
   }
+  .frame.gt-card-stage > div {
+    max-width: 410px;
+  }
   #kartu .rows > li {
-    padding-block: 10px;
+    padding-block: 7px;
   }
 }
 @media (max-width: 639px) {
   #kartu .grid {
-    row-gap: 12px;
+    row-gap: 10px;
   }
   #kartu .split-col {
     gap: 10px;
-  }
-  #kartu .split-col__end {
-    margin-top: 0;
   }
   #kartu .t-lead {
     font-size: 16px;
@@ -666,13 +679,30 @@ main > section.section.bg-band#kartu {
   #kartu .rows > li {
     padding-block: 6px;
   }
-  .gt-card-stage {
+  #kartu .gt-card-controls {
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  #kartu .gt-card-controls .gt-pill-tabs {
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  #kartu .gt-card-controls .gt-pill-tabs .tab {
+    padding: 0 11px;
+    font-size: 12.5px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .frame.gt-card-stage {
     padding: 14px;
+    border-radius: 20px;
     min-height: 0;
   }
 }
 
-/* --- Section 6: FAQ (#faq — split on shared start-7 line + compact Genting spec panel) --- */
+/* ============================================================================
+   SECTION 6: FAQ (#faq — aligned on shared start-7 split line)
+   ============================================================================ */
 .gt-faq-panel {
   padding: 20px;
   display: grid;
@@ -689,8 +719,8 @@ main > section.section.bg-band#kartu {
 .gt-faq-ic {
   width: 36px;
   height: 36px;
-  border-radius: 8px;
-  background: var(--surface);
+  border-radius: 10px;
+  background: #fef2f0;
   display: grid;
   place-items: center;
   flex: none;
@@ -702,14 +732,14 @@ main > section.section.bg-band#kartu {
 .gt-faq-item strong {
   display: block;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink);
   line-height: 1.25;
 }
 .gt-faq-item span {
   display: block;
   font-size: 13px;
-  color: #4a4946;
+  color: #4f4e57;
   line-height: 1.3;
 }
 #faq > .wrap > .grid {
@@ -778,70 +808,197 @@ main > section.section.bg-band#kartu {
   }
 }
 
-/* --- Footer (#contact — keep descender of 'g' unclipped + fit cleanly in 1 screen at 390x844) --- */
+/* ============================================================================
+   SECTION 7: FOOTER (#contact)
+   ============================================================================ */
 footer.closing .close__word {
-  padding-bottom: 0.14em;
+  font-size: clamp(56px, 12.5vw, 180px);
+  line-height: 1.06;
+  padding-top: 0.04em;
+  padding-bottom: 0.1em;
+  overflow: visible;
 }
 @media (max-width: 639px) {
   footer.closing > .wrap {
-    row-gap: 20px;
+    row-gap: 14px;
   }
   footer.closing .closing__cta {
-    gap: 12px;
+    gap: 10px;
   }
   footer.closing .close__word {
-    font-size: clamp(48px, 16vw, 72px);
-    margin-top: 4px;
+    font-size: clamp(42px, 14vw, 58px);
+    line-height: 1.06;
+    margin-top: 2px;
   }
   footer.closing .closing__links {
-    gap: 16px;
+    gap: 12px;
   }
   footer.closing .closing__links > .grid {
-    row-gap: 16px;
+    row-gap: 12px;
   }
   footer.closing .footer__lede {
     font-size: 15px;
     line-height: 1.4;
   }
   footer.closing .footer__legal {
-    padding-top: 12px;
-    gap: 8px 16px;
+    padding-top: 10px;
+    gap: 6px 16px;
   }
 }
 
-/* --- Inner App Subpage Utilities (Login, Profile, ProfileQR, PublicCard, Legal, 404) --- */
+/* ============================================================================
+   INNER APP SUBPAGE UTILITIES (Login, Profile, ProfileQR, PublicCard, Legal, 404)
+   Isolates inner pages from landing-only system.css rules (100svh sections, 12-col .grid, preflight:false).
+   ============================================================================ */
 .gt-shell {
   min-height: 100svh;
-  background: var(--p-bg);
-  color: var(--p-ink);
+  background: #f5f4f2;
+  color: #141316;
   font-family: var(--font-text);
 }
+:where(.gt-shell *, .gt-shell *::before, .gt-shell *::after) {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: 0;
+  border-color: rgba(20, 19, 22, 0.12);
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+}
+/* Override system.css full-screen section lock on inner app routes */
+.gt-shell main > section {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0;
+}
+.gt-shell main > section.gt-card {
+  padding: 28px;
+}
+/* Protect Tailwind grids inside inner pages from system.css .grid > * { grid-column: 1 / -1 } */
+.gt-shell .grid > * {
+  grid-column: auto;
+}
+.gt-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.gt-grid-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+@media (min-width: 640px) {
+  .gt-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 768px) {
+  .gt-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Centered inner-page sticky navbar */
+.gt-app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 68px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(20, 19, 22, 0.09);
+}
+.gt-app-header__inner {
+  width: 100%;
+  height: 100%;
+  margin-inline: auto;
+  padding-inline: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.gt-app-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #f5f4f2;
+  border: 1px solid rgba(20, 19, 22, 0.08);
+}
+.gt-app-nav--desktop {
+  display: none;
+}
+@media (min-width: 768px) {
+  .gt-app-nav--desktop {
+    display: inline-flex;
+  }
+}
+.gt-app-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #52525c;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease), box-shadow 140ms var(--ease);
+}
+.gt-app-nav__link:hover {
+  color: #141316;
+}
+.gt-app-nav__link.is-active {
+  background: #ffffff;
+  color: #141316;
+  box-shadow: 0 1px 2px rgba(20, 19, 22, 0.08);
+}
+
 .gt-input {
   width: 100%;
-  min-height: 48px;
+  min-height: 46px;
   padding: 10px 14px;
-  border: 1px solid color-mix(in oklab, var(--p-ink) 18%, transparent);
-  border-radius: var(--r-sm);
+  border: 1px solid rgba(20, 19, 22, 0.16);
+  border-radius: 12px;
   background: #ffffff;
-  color: var(--p-ink);
-  font: 400 16px/1.4 var(--font-text);
-  transition: border-color 140ms var(--ease);
+  color: #141316;
+  font: 400 15px/1.4 var(--font-text);
+  transition: border-color 140ms var(--ease), box-shadow 140ms var(--ease);
+}
+.gt-input::placeholder {
+  color: #8b8b96;
 }
 .gt-input:focus {
   outline: none;
-  border-color: var(--p-action);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--p-action) 16%, transparent);
+  border-color: #d61f11;
+  box-shadow: 0 0 0 3px rgba(214, 31, 17, 0.14);
 }
 .gt-card {
   background: #ffffff;
-  border: 1px solid color-mix(in oklab, var(--p-ink) 11%, transparent);
-  border-radius: var(--r-lg);
+  border: 1px solid rgba(20, 19, 22, 0.09);
+  border-radius: 20px;
   padding: 28px;
+  box-shadow: 0 1px 2px rgba(20, 19, 22, 0.04), 0 8px 24px -16px rgba(20, 19, 22, 0.08);
 }
 @media (max-width: 639px) {
-  .gt-card {
+  .gt-card,
+  .gt-shell main > section.gt-card {
     padding: 20px;
     border-radius: 16px;
+  }
+  .gt-app-header__inner {
+    padding-inline: 16px;
+    gap: 10px;
   }
 }
 

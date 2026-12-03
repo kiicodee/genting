@@ -42,15 +42,17 @@ function AppShell() {
           position="top-center"
           toastOptions={{
             style: {
-              background: '#141311',
-              color: '#f8f7f4',
-              border: '1px solid rgba(248, 247, 244, 0.14)',
-              borderRadius: '10px',
-              fontFamily: '"Urbanist", system-ui, sans-serif',
+              background: '#141316',
+              color: '#ffffff',
+              border: '1px solid rgba(255, 255, 255, 0.12)',
+              borderRadius: '999px',
+              padding: '10px 18px',
+              fontFamily: '"Plus Jakarta Sans", system-ui, sans-serif',
               fontSize: '14px',
+              fontWeight: 500,
             },
             success: {
-              iconTheme: { primary: '#c92616', secondary: '#f8f7f4' },
+              iconTheme: { primary: '#d61f11', secondary: '#ffffff' },
             },
           }}
         />

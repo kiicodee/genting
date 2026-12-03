@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { AppHeader } from '@/components/ui/AppHeader'
 
 const sections = [
   {
@@ -28,41 +29,48 @@ const sections = [
 
 export default function Privacy() {
   return (
-    <div className="gt-shell">
-      <header className="h-[72px] border-b border-black/10 bg-[#f8f7f4] px-6 flex items-center justify-between">
-        <Link to="/" className="nav__logo">
-          <span className="mark" data-mark="arc" aria-hidden="true" />
-          Genting
-        </Link>
-        <Link to="/terms" className="text-sm font-medium text-[#141311]">
-          Syarat layanan
-        </Link>
-      </header>
-
-      <main className="max-w-[720px] mx-auto px-6 py-14 space-y-8">
-        <div>
-          <h1 className="text-[40px] font-medium tracking-[-0.03em] leading-tight m-0">Kebijakan privasi</h1>
-          <p className="text-sm text-[#686764] mt-2 mb-0">Diperbarui 14 November 2026</p>
-        </div>
-
-        <div className="space-y-8">
-          {sections.map(s => (
-            <section key={s.title} className="space-y-3">
-              <h2 className="text-[22px] font-medium m-0">{s.title}</h2>
-              <ul className="space-y-2 pl-5 text-base text-[#141311]">
-                {s.content.map(item => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
-
-        <p className="pt-4 border-t border-black/10 text-sm">
-          <Link to="/" className="underline text-[#141311]">
-            Kembali ke beranda
+    <div className="gt-shell pb-16">
+      <AppHeader
+        variant="legal"
+        rightSlot={
+          <Link
+            to="/terms"
+            className="inline-flex items-center h-9 px-4 rounded-full bg-white text-sm font-semibold text-[#141316] hover:bg-[#f5f4f2] transition-colors"
+            style={{ border: '1px solid rgba(20, 19, 22, 0.14)' }}
+          >
+            Syarat layanan
           </Link>
-        </p>
+        }
+      />
+
+      <main className="max-w-[740px] mx-auto px-5 py-10">
+        <div className="gt-card space-y-8">
+          <div>
+            <h1 className="text-[32px] sm:text-[38px] font-semibold tracking-[-0.03em] leading-tight m-0 text-[#141316]">
+              Kebijakan privasi
+            </h1>
+            <p className="text-sm text-[#52525c] mt-2 mb-0">Diperbarui 14 November 2026</p>
+          </div>
+
+          <div className="space-y-6">
+            {sections.map(s => (
+              <div key={s.title} className="space-y-2.5">
+                <h2 className="text-[20px] font-semibold tracking-[-0.02em] m-0 text-[#141316]">{s.title}</h2>
+                <ul className="space-y-2 pl-5 list-disc text-[15px] text-[#141316] leading-relaxed">
+                  {s.content.map(item => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <p className="pt-5 border-t border-black/10 text-sm m-0">
+            <Link to="/" className="underline text-[#141316] font-semibold">
+              Kembali ke beranda
+            </Link>
+          </p>
+        </div>
       </main>
     </div>
   )

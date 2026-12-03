@@ -47,7 +47,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const loggedUser: User = {
         id: 'usr_' + Math.random().toString(36).substring(2, 9),
         email: cleanEmail,
-        nama_lengkap: cleanEmail.toLowerCase().includes('demo') ? 'Budi Santoso' : (fallbackName || 'Pengguna Genting'),
+        nama_lengkap: cleanEmail.toLowerCase().includes('demo') ? 'Rina Putri' : (fallbackName || 'Pengguna Genting'),
         bahasa: 'id',
         created_at: new Date().toISOString(),
         email_verified_at: new Date().toISOString(),

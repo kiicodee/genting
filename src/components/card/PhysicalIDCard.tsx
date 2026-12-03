@@ -1,6 +1,5 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
-import { AlertTriangle, Phone, Activity, ShieldCheck, Siren, Wifi } from 'lucide-react'
 import type { CardData } from '@/types'
 
 export interface PhysicalIDCardProps {
@@ -32,8 +31,8 @@ const DEFAULT_CARD_DATA: CardData = {
   ],
   conditions: [{ id: '1', user_id: 'demo', nama: 'Asma' }],
   contacts: [
-    { id: '1', user_id: 'demo', nama: 'Ibu Rina', hubungan: 'Orang tua', telepon: '0812-3456-7890', prioritas: 1 },
-    { id: '2', user_id: 'demo', nama: 'Ayah Rina', hubungan: 'Orang tua', telepon: '0812-9876-5432', prioritas: 2 },
+    { id: '1', user_id: 'demo', nama: 'Ibu Rina', hubungan: 'Orang tua', telepon: 'Telepon 1-ketuk', prioritas: 1 },
+    { id: '2', user_id: 'demo', nama: 'Ayah Rina', hubungan: 'Orang tua', telepon: 'Kontak cadangan', prioritas: 2 },
   ],
   visibility: {
     user_id: 'demo',
@@ -47,31 +46,29 @@ const DEFAULT_CARD_DATA: CardData = {
   updated_at: '2026-11-14T10:00:00Z',
 }
 
-function EMVChip() {
+function GentingMark({ size = 18 }: { size?: number }) {
   return (
-    <div
-      className="w-7 h-5 sm:w-8 sm:h-6 rounded-[4px] p-[1.5px] border border-amber-400/70 relative overflow-hidden flex items-center justify-center flex-shrink-0"
+    <span
+      className="inline-flex items-center justify-center rounded-[6px] flex-shrink-0"
       style={{
+        width: size,
+        height: size,
+        backgroundColor: '#d61f11',
         WebkitPrintColorAdjust: 'exact',
         printColorAdjust: 'exact',
-        background: 'linear-gradient(135deg, #f3d78a 0%, #cfa144 55%, #9a7020 100%)',
       }}
+      aria-hidden="true"
     >
-      <div className="w-full h-full border border-black/30 rounded-[2px] grid grid-cols-3 grid-rows-2">
-        <div className="border-r border-b border-black/30" />
-        <div className="border-r border-b border-black/30" />
-        <div className="border-b border-black/30" />
-        <div className="border-r border-black/30" />
-        <div className="border-r border-black/30" />
-        <div />
-      </div>
-    </div>
+      <svg width={Math.round(size * 0.6)} height={Math.round(size * 0.6)} viewBox="0 0 12 12" fill="none">
+        <path d="M5 1.5h2v3.5h3.5v2H7v3.5H5V7H1.5V5H5V1.5z" fill="#ffffff" />
+      </svg>
+    </span>
   )
 }
 
 export function PhysicalIDCard({
   data = {},
-  qrValue = 'GENTING KARTU DARURAT\nNama: Rina Putri\nGol: O+\nAlergi: Penisilin, Udang\nKontak: 081234567890\ngenting.aeteic.com/c/demo',
+  qrValue = 'GENTING KARTU DARURAT\nNama: Rina Putri\nGol: O+\nAlergi: Penisilin, Udang\nKondisi: Asma\nKontak: Ibu Rina\ngenting.aeteic.com/c/demo',
   defaultSide = 'front',
   interactiveFlip = true,
   showControls = true,
@@ -104,133 +101,190 @@ export function PhysicalIDCard({
 
   const sortedContacts = [...contacts].sort((a, b) => a.prioritas - b.prioritas)
   const mainContact = sortedContacts[0]
+  const secondContact = sortedContacts[1]
 
   const drugAllergies = visibility.tampilkan_alergi_obat ? allergies.filter(a => a.tipe === 'drug') : []
   const foodAllergies = visibility.tampilkan_alergi_makanan ? allergies.filter(a => a.tipe === 'food') : []
   const allAllergies = [...drugAllergies, ...foodAllergies]
   const visibleConditions = visibility.tampilkan_kondisi ? conditions : []
 
-  const initials = user.nama_lengkap
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map(part => part[0]?.toUpperCase() ?? '')
-    .join('') || 'ID'
+  const initials =
+    user.nama_lengkap
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map(part => part[0]?.toUpperCase() ?? '')
+      .join('') || 'ID'
 
   const isDark = theme === 'dark'
-  const bgHex = isDark ? '#141311' : '#ffffff'
-  const fgHex = isDark ? '#f8f7f4' : '#141311'
-  const mutedHex = isDark ? '#b4b3ae' : '#504f4c'
-  const ruleColor = isDark ? 'rgba(248,247,244,0.16)' : 'rgba(20,19,17,0.14)'
+  const bgHex = isDark ? '#111113' : '#ffffff'
+  const fgHex = isDark ? '#ffffff' : '#111113'
+  const mutedHex = isDark ? '#a8a8b3' : '#52525c'
+  const ruleColor = isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(17, 17, 19, 0.1)'
+  const allergyBg = isDark ? '#241414' : '#fef2f0'
+  const allergyBorder = isDark ? 'rgba(239, 68, 68, 0.34)' : 'rgba(214, 31, 17, 0.22)'
+  const allergyLabel = isDark ? '#ff8478' : '#c41d11'
+  const photoBg = isDark ? '#1c1c20' : '#f4f4f6'
+  const photoSilhouette = isDark ? '#32323a' : '#d4d4dc'
+  const cardShadow = isDark
+    ? '0 22px 48px -22px rgba(17, 17, 19, 0.55), 0 4px 14px -4px rgba(17, 17, 19, 0.28)'
+    : '0 22px 48px -22px rgba(17, 17, 19, 0.18), 0 4px 14px -4px rgba(17, 17, 19, 0.08)'
 
   const renderFront = (isPrint = false) => (
     <div
-      className={`relative w-full h-full aspect-[85.6/53.98] select-none flex flex-col justify-between overflow-hidden ${
-        isPrint ? '!rounded-[3.18mm] !p-3 !border !border-neutral-400 !shadow-none' : 'rounded-[16px] p-4 sm:p-5 border'
+      className={`relative w-full aspect-[85.6/53.98] select-none flex flex-col justify-between overflow-hidden ${
+        isPrint ? '!rounded-[3.18mm] !p-3 !border !border-neutral-400 !shadow-none' : 'rounded-[18px] p-3 sm:p-5 border'
       }`}
       style={{
         WebkitPrintColorAdjust: 'exact',
         printColorAdjust: 'exact',
         backgroundColor: bgHex,
         color: fgHex,
-        borderColor: ruleColor,
+        borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(17, 17, 19, 0.12)',
+        boxShadow: isPrint ? 'none' : cardShadow,
+        fontFamily: 'var(--font-text)',
       }}
     >
-      {/* Top Header */}
-      <div className="flex items-center justify-between pb-2 border-b" style={{ borderColor: ruleColor }}>
+      {/* Top Bar: Brand mark left, ICE label right — crisp, aligned, zero fake bank chip */}
+      <div className="flex items-center justify-between pb-1.5 sm:pb-2.5 border-b" style={{ borderColor: ruleColor }}>
         <div className="flex items-center gap-2 min-w-0">
-          <div
-            className="w-5 h-5 sm:w-6 sm:h-6 rounded-[6px] flex items-center justify-center flex-shrink-0"
+          <GentingMark size={isPrint ? 16 : 18} />
+          <span
+            className="font-semibold text-[13px] sm:text-[15px] tracking-[-0.025em] leading-none"
+            style={{ color: fgHex }}
+          >
+            Genting
+          </span>
+        </div>
+        <div className="flex items-center gap-1.5 flex-shrink-0">
+          <span
+            className="w-1.5 h-1.5 rounded-full"
             style={{
+              backgroundColor: '#e02d16',
               WebkitPrintColorAdjust: 'exact',
               printColorAdjust: 'exact',
-              backgroundColor: '#c92616',
-              color: '#f8f7f4',
             }}
+            aria-hidden="true"
+          />
+          <span
+            className="font-mono text-[9px] sm:text-[10px] font-medium tracking-[0.04em] leading-none"
+            style={{ color: mutedHex }}
           >
-            <Activity size={13} />
-          </div>
-          <div className="flex items-baseline gap-2 truncate">
-            <span className="font-display font-medium text-sm sm:text-base tracking-tight" style={{ color: fgHex }}>
-              Genting
-            </span>
-            <span className="text-[10px] font-mono" style={{ color: mutedHex }}>
-              Kartu Medis ICE
-            </span>
-          </div>
-        </div>
-        <div className="flex items-center gap-2 flex-shrink-0">
-          <EMVChip />
-          <Wifi size={12} className="rotate-90" style={{ color: mutedHex }} />
+            KARTU MEDIS ICE
+          </span>
         </div>
       </div>
 
-      {/* Body: 2 Columns (Data left, large Pas Foto right) */}
-      <div className="flex items-stretch justify-between gap-3 my-auto py-1 flex-1 min-h-0">
-        <div className="flex-1 min-w-0 flex flex-col justify-between gap-1.5">
-          <div className="flex items-start justify-between gap-2">
+      {/* Main Grid: Structured Left Info + Flush 3:4 Portrait Right */}
+      <div className="flex items-stretch justify-between gap-3 pt-2 sm:pt-2.5 flex-1 min-h-0">
+        <div className="flex-1 min-w-0 flex flex-col justify-between gap-1.5 sm:gap-2">
+          {/* Identity + Blood Type */}
+          <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <p className="text-[10px] font-mono m-0" style={{ color: mutedHex }}>
-                Nama pemilik
-              </p>
-              <p
-                className="font-display font-medium text-base sm:text-xl tracking-tight truncate m-0 leading-tight"
+              <span className="block text-[9.5px] sm:text-[10px] leading-tight font-medium" style={{ color: mutedHex }}>
+                Pemilik kartu
+              </span>
+              <span
+                className="block font-semibold text-[15px] sm:text-[20px] tracking-[-0.03em] leading-[1.15] truncate mt-0.5"
                 style={{ color: fgHex }}
               >
                 {user.nama_lengkap}
-              </p>
+              </span>
             </div>
             <div
-              className="rounded-[8px] px-2.5 py-1 text-center flex-shrink-0"
+              className="rounded-[9px] sm:rounded-[10px] px-2 sm:px-2.5 py-1 sm:py-1.5 text-center flex-shrink-0 min-w-[42px] sm:min-w-[52px]"
               style={{
                 WebkitPrintColorAdjust: 'exact',
                 printColorAdjust: 'exact',
-                backgroundColor: '#c92616',
-                color: '#f8f7f4',
+                backgroundColor: '#d61f11',
+                color: '#ffffff',
               }}
             >
-              <span className="block text-[8px] font-mono leading-none opacity-90">Gol. darah</span>
-              <span className="block font-display font-medium text-base sm:text-lg leading-tight">
+              <span className="block font-mono text-[7.5px] sm:text-[8px] font-medium leading-none opacity-90 tracking-[0.04em]">
+                GOL
+              </span>
+              <span className="block font-semibold text-[14px] sm:text-[18px] leading-none mt-0.5 sm:mt-1 tracking-[-0.02em]">
                 {bloodType}
               </span>
             </div>
           </div>
 
-          <div className="flex items-start gap-3 pt-1.5 border-t" style={{ borderColor: ruleColor }}>
+          {/* High-Priority Allergy Strip */}
+          <div
+            className="rounded-[8px] sm:rounded-[9px] px-2 sm:px-2.5 py-1 sm:py-1.5 border flex items-center justify-between gap-2 min-w-0"
+            style={{
+              WebkitPrintColorAdjust: 'exact',
+              printColorAdjust: 'exact',
+              backgroundColor: allergyBg,
+              borderColor: allergyBorder,
+            }}
+          >
+            <span
+              className="font-mono text-[9px] sm:text-[9.5px] font-medium flex-shrink-0 leading-none"
+              style={{ color: allergyLabel }}
+            >
+              Alergi
+            </span>
+            <span
+              className="text-[10.5px] sm:text-[12px] font-semibold truncate leading-tight text-right"
+              style={{ color: fgHex }}
+            >
+              {allAllergies.length > 0 ? allAllergies.map(a => a.nama).join(' · ') : 'Tidak ada'}
+            </span>
+          </div>
+
+          {/* Bottom 2-Column Metadata (Flex row — immune to system.css .grid override) */}
+          <div className="flex items-end justify-between gap-2 pt-1.5 sm:pt-2 border-t" style={{ borderColor: ruleColor }}>
             <div className="flex-1 min-w-0">
-              <p className="text-[9px] font-mono flex items-center gap-1 m-0" style={{ color: mutedHex }}>
-                <Phone size={9} style={{ color: '#c92616' }} />
-                <span>Kontak darurat</span>
-              </p>
-              <p className="font-medium text-[11px] sm:text-xs truncate m-0" style={{ color: fgHex }}>
-                {mainContact ? `${mainContact.nama}` : '-'}
-              </p>
+              <span className="block text-[9px] sm:text-[9.5px] leading-tight font-medium" style={{ color: mutedHex }}>
+                Kontak darurat
+              </span>
+              <span
+                className="block text-[10.5px] sm:text-[12px] font-semibold truncate leading-tight mt-0.5"
+                style={{ color: fgHex }}
+              >
+                {mainContact ? mainContact.nama : '-'}
+              </span>
               {mainContact && (
-                <p className="font-mono text-[9.5px] sm:text-[10.5px] truncate m-0" style={{ color: mutedHex }}>
+                <span
+                  className="block font-mono text-[9px] sm:text-[10px] truncate leading-tight"
+                  style={{ color: mutedHex }}
+                >
                   {mainContact.telepon}
-                </p>
+                </span>
               )}
             </div>
 
-            <div className="flex-1 min-w-0">
-              <p className="text-[9px] font-mono flex items-center gap-1 m-0" style={{ color: mutedHex }}>
-                <AlertTriangle size={9} style={{ color: isDark ? '#f59e0b' : '#b45309' }} />
-                <span>Alergi</span>
-              </p>
-              <p className="font-medium text-[11px] sm:text-xs line-clamp-2 m-0" style={{ color: fgHex }}>
-                {allAllergies.length > 0 ? allAllergies.map(a => a.nama).join(', ') : 'Tidak ada'}
-              </p>
+            <div className="w-[42%] min-w-0 text-right">
+              <span className="block text-[9px] sm:text-[9.5px] leading-tight font-medium" style={{ color: mutedHex }}>
+                Kondisi
+              </span>
+              <span
+                className="block text-[10.5px] sm:text-[12px] font-semibold truncate leading-tight mt-0.5"
+                style={{ color: fgHex }}
+              >
+                {visibleConditions.length > 0 ? visibleConditions.map(c => c.nama).join(', ') : 'Normal'}
+              </span>
+              <span
+                className="block font-mono text-[9px] sm:text-[10px] truncate leading-tight"
+                style={{ color: mutedHex }}
+              >
+                85,6×54 mm
+              </span>
             </div>
           </div>
         </div>
 
+        {/* Flush Full-Height 3:4 Pas Foto Frame */}
         {showPhoto && (
-          <div className="flex items-center justify-center flex-shrink-0">
+          <div className="flex items-stretch flex-shrink-0">
             <div
-              className="relative w-[78px] h-[104px] sm:w-[94px] sm:h-[126px] rounded-[8px] overflow-hidden border flex-shrink-0 flex flex-col items-center justify-end"
+              className="relative w-[68px] sm:w-[92px] h-full rounded-[9px] sm:rounded-[10px] overflow-hidden border flex items-center justify-center"
               style={{
+                WebkitPrintColorAdjust: 'exact',
+                printColorAdjust: 'exact',
                 borderColor: ruleColor,
-                backgroundColor: isDark ? '#23221f' : '#ebeae7',
+                backgroundColor: photoBg,
               }}
             >
               {photoUrl ? (
@@ -242,24 +296,33 @@ export function PhysicalIDCard({
                 />
               ) : (
                 <svg
-                  viewBox="0 0 94 126"
+                  viewBox="0 0 92 122"
                   className="w-full h-full"
                   role="img"
                   aria-label={`Slot pas foto ${user.nama_lengkap}`}
                 >
-                  <rect width="94" height="126" fill={isDark ? '#23221f' : '#ebeae7'} />
-                  <circle cx="47" cy="46" r="18" fill={isDark ? '#3a3935' : '#cfcec9'} />
+                  <rect width="92" height="122" fill={photoBg} />
+                  <circle cx="46" cy="44" r="17" fill={photoSilhouette} />
                   <path
-                    d="M17 116c2-22 15-34 30-34s28 12 30 34z"
-                    fill={isDark ? '#3a3935' : '#cfcec9'}
+                    d="M16 112c2.5-21 15-33 30-33s27.5 12 30 33z"
+                    fill={photoSilhouette}
+                  />
+                  <rect
+                    x="27"
+                    y="92"
+                    width="38"
+                    height="20"
+                    rx="10"
+                    fill={bgHex}
+                    opacity="0.92"
                   />
                   <text
-                    x="47"
-                    y="108"
+                    x="46"
+                    y="106"
                     textAnchor="middle"
-                    fill={isDark ? '#f8f7f4' : '#141311'}
-                    fontSize="13"
-                    fontWeight="500"
+                    fill={fgHex}
+                    fontSize="11"
+                    fontWeight="600"
                     fontFamily="var(--font-mono), monospace"
                   >
                     {initials}
@@ -275,87 +338,102 @@ export function PhysicalIDCard({
 
   const renderBack = (isPrint = false) => (
     <div
-      className={`relative w-full h-full aspect-[85.6/53.98] select-none flex flex-col justify-between overflow-hidden ${
-        isPrint ? '!rounded-[3.18mm] !p-3 !border !border-neutral-400 !shadow-none' : 'rounded-[16px] p-4 sm:p-5 border'
+      className={`relative w-full aspect-[85.6/53.98] select-none flex flex-col justify-between overflow-hidden ${
+        isPrint ? '!rounded-[3.18mm] !p-3 !border !border-neutral-400 !shadow-none' : 'rounded-[18px] p-3.5 sm:p-4 border'
       }`}
       style={{
         WebkitPrintColorAdjust: 'exact',
         printColorAdjust: 'exact',
         backgroundColor: bgHex,
         color: fgHex,
-        borderColor: ruleColor,
+        borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(17, 17, 19, 0.12)',
+        boxShadow: isPrint ? 'none' : cardShadow,
+        fontFamily: 'var(--font-text)',
       }}
     >
+      {/* Top Bar */}
       <div className="flex items-center justify-between pb-2 border-b" style={{ borderColor: ruleColor }}>
-        <p className="text-[10px] font-mono flex items-center gap-1.5 m-0" style={{ color: mutedHex }}>
-          <ShieldCheck size={12} style={{ color: '#c92616' }} />
-          <span>Informasi medis darurat</span>
-        </p>
-        <span className="text-[9px] font-mono" style={{ color: mutedHex }}>
-          Sisi belakang
+        <div className="flex items-center gap-2 min-w-0">
+          <GentingMark size={isPrint ? 15 : 16} />
+          <span className="font-semibold text-[12px] sm:text-[13px] tracking-[-0.02em] truncate" style={{ color: fgHex }}>
+            Informasi Medis Darurat
+          </span>
+        </div>
+        <span className="font-mono text-[9px] tracking-[0.04em] flex-shrink-0" style={{ color: mutedHex }}>
+          SISI BELAKANG
         </span>
       </div>
 
-      <div className="flex items-center justify-between gap-3 my-auto py-1">
-        <div className="space-y-1.5 flex-1 min-w-0">
-          {visibleConditions.length > 0 && (
-            <div>
-              <p className="text-[9px] font-mono m-0" style={{ color: mutedHex }}>
-                Kondisi medis
-              </p>
-              <p className="font-medium text-xs truncate m-0" style={{ color: fgHex }}>
-                {visibleConditions.map(c => c.nama).join(', ')}
-              </p>
-            </div>
-          )}
-
+      {/* Body: Structured Notes Left + Clean White QR Frame Right */}
+      <div className="flex items-center justify-between gap-3 py-1.5 flex-1 min-h-0">
+        <div className="flex-1 min-w-0 flex flex-col justify-center gap-1.5">
           {medical.catatan_penting && (
-            <div>
-              <p className="text-[9px] font-mono m-0" style={{ color: mutedHex }}>
+            <div className="min-w-0">
+              <span className="block text-[9px] font-medium leading-tight" style={{ color: mutedHex }}>
                 Catatan penting
-              </p>
-              <p className="text-[10.5px] leading-snug line-clamp-2 m-0" style={{ color: fgHex }}>
+              </span>
+              <span
+                className="block text-[10.5px] sm:text-[11.5px] font-medium leading-tight truncate mt-0.5"
+                style={{ color: fgHex }}
+              >
                 {medical.catatan_penting}
-              </p>
+              </span>
             </div>
           )}
 
-          <div>
-            <p className="text-[9px] font-mono m-0" style={{ color: mutedHex }}>
-              Nomor darurat nasional
-            </p>
-            <p className="font-medium text-xs flex items-center gap-1 m-0" style={{ color: '#c92616' }}>
-              <Siren size={11} />
-              <span>112 (bebas pulsa)</span>
-            </p>
+          <div className="min-w-0">
+            <span className="block text-[9px] font-medium leading-tight" style={{ color: mutedHex }}>
+              Kontak keluarga
+            </span>
+            <span className="block text-[10.5px] sm:text-[11.5px] font-semibold truncate leading-tight mt-0.5" style={{ color: fgHex }}>
+              {[mainContact?.nama, secondContact?.nama].filter(Boolean).join(' · ') || '-'}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2 pt-0.5">
+            <span
+              className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold leading-none"
+              style={{
+                WebkitPrintColorAdjust: 'exact',
+                printColorAdjust: 'exact',
+                backgroundColor: '#d61f11',
+                color: '#ffffff',
+              }}
+            >
+              Darurat 112
+            </span>
+            <span className="text-[9.5px] font-mono leading-none" style={{ color: mutedHex }}>
+              Bebas pulsa
+            </span>
           </div>
         </div>
 
         <div
-          className="flex flex-col items-center justify-center p-2 rounded-[8px] bg-white border flex-shrink-0"
+          className="flex flex-col items-center justify-center p-1.5 rounded-[10px] bg-white border flex-shrink-0"
           style={{
             WebkitPrintColorAdjust: 'exact',
             printColorAdjust: 'exact',
-            borderColor: 'rgba(20,19,17,0.16)',
+            borderColor: 'rgba(17, 17, 19, 0.14)',
           }}
         >
           <QRCodeSVG
             value={qrValue}
-            size={isPrint ? 64 : 74}
+            size={isPrint ? 68 : 74}
             level="M"
             includeMargin={false}
-            fgColor="#141311"
+            fgColor="#111113"
             bgColor="#ffffff"
           />
         </div>
       </div>
 
+      {/* Footer Micro Row */}
       <div
-        className="flex items-center justify-between pt-1.5 border-t text-[9px] font-mono"
+        className="flex items-center justify-between pt-1.5 border-t text-[9px] font-mono leading-none"
         style={{ borderColor: ruleColor, color: mutedHex }}
       >
         <span>genting.aeteic.com</span>
-        <span>85,6 × 54 mm</span>
+        <span>Pindai QR tanpa sinyal</span>
       </div>
     </div>
   )
@@ -374,26 +452,34 @@ export function PhysicalIDCard({
   }
 
   return (
-    <div className={`flex flex-col items-center w-full max-w-[460px] mx-auto ${className}`}>
+    <div className={`flex flex-col items-center w-full max-w-[468px] mx-auto ${className}`}>
       <div
-        className="ui w-full cursor-pointer"
-        onClick={() => interactiveFlip && setSide(s => (s === 'front' ? 'back' : 'front'))}
-        role={interactiveFlip ? 'button' : undefined}
+        className={`ui w-full ${interactiveFlip ? 'cursor-pointer' : ''}`}
+        onClick={interactiveFlip ? () => setSide(s => (s === 'front' ? 'back' : 'front')) : undefined}
+        role={interactiveFlip ? 'button' : 'img'}
         tabIndex={interactiveFlip ? 0 : undefined}
-        onKeyDown={e => {
-          if (interactiveFlip && (e.key === 'Enter' || e.key === ' ')) {
-            e.preventDefault()
-            setSide(s => (s === 'front' ? 'back' : 'front'))
-          }
-        }}
-        aria-label={interactiveFlip ? 'Balik sisi kartu medis' : undefined}
+        onKeyDown={
+          interactiveFlip
+            ? e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  setSide(s => (s === 'front' ? 'back' : 'front'))
+                }
+              }
+            : undefined
+        }
+        aria-label={
+          interactiveFlip
+            ? 'Balik sisi kartu medis'
+            : `Pratinjau kartu medis Genting warna ${isDark ? 'hitam' : 'putih'} sisi ${side === 'front' ? 'depan' : 'belakang'}`
+        }
       >
         {side === 'front' ? renderFront() : renderBack()}
       </div>
 
       {showControls && (
-        <div className="flex items-center justify-center w-full mt-3">
-          <div className="tabs" role="tablist" aria-label="Pilih sisi kartu medis">
+        <div className="flex items-center justify-center w-full mt-3 sm:mt-4">
+          <div className="tabs gt-pill-tabs" role="tablist" aria-label="Pilih sisi kartu medis">
             <button
               type="button"
               role="tab"

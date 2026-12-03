@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { ArrowLeft, CheckCircle } from 'lucide-react'
 import { forgotPasswordSchema, type ForgotPasswordInput } from '@/lib/validators'
 import { useAuth } from '@/hooks/useAuth'
+import { AppHeader } from '@/components/ui/AppHeader'
 import toast from 'react-hot-toast'
 
 export default function ForgotPassword() {
@@ -29,24 +30,29 @@ export default function ForgotPassword() {
 
   return (
     <div className="gt-shell flex flex-col">
-      <header className="h-[72px] border-b border-black/10 bg-[#f8f7f4] px-6 flex items-center justify-between">
-        <Link to="/" className="nav__logo">
-          <span className="mark" data-mark="arc" aria-hidden="true" />
-          Genting
-        </Link>
-        <Link to="/login" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#141311]">
-          <ArrowLeft size={16} />
-          <span>Kembali ke masuk</span>
-        </Link>
-      </header>
+      <AppHeader
+        variant="auth"
+        rightSlot={
+          <Link
+            to="/login"
+            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-white text-sm font-semibold text-[#141316] hover:bg-[#f5f4f2] transition-colors"
+            style={{ border: '1px solid rgba(20, 19, 22, 0.14)' }}
+          >
+            <ArrowLeft size={15} />
+            <span>Masuk</span>
+          </Link>
+        }
+      />
 
-      <main className="flex-1 flex items-center justify-center px-6 py-12">
-        <div className="w-full max-w-[420px] gt-card space-y-5">
+      <main className="flex-1 flex items-center justify-center px-5 py-10 sm:py-14">
+        <div className="w-full max-w-[440px] gt-card space-y-5">
           {sent ? (
             <div className="space-y-4">
               <CheckCircle size={28} className="text-[#15803d]" />
-              <h1 className="text-[28px] font-medium tracking-[-0.02em] m-0">Email reset terkirim</h1>
-              <p className="text-base text-[#686764] m-0">
+              <h1 className="text-[26px] font-semibold tracking-[-0.02em] m-0 text-[#141316]">
+                Email reset terkirim
+              </h1>
+              <p className="text-[15px] text-[#52525c] m-0 leading-relaxed">
                 Periksa kotak masukmu. Tautan pengaturan ulang kata sandi berlaku 30 menit.
               </p>
               <Link to="/login" className="btn btn--primary w-full">
@@ -56,14 +62,16 @@ export default function ForgotPassword() {
           ) : (
             <>
               <div>
-                <h1 className="text-[28px] font-medium tracking-[-0.02em] m-0">Atur ulang kata sandi</h1>
-                <p className="text-base text-[#686764] mt-2 mb-0">
+                <h1 className="text-[26px] sm:text-[28px] font-semibold tracking-[-0.03em] m-0 text-[#141316]">
+                  Atur ulang kata sandi
+                </h1>
+                <p className="text-[15px] text-[#52525c] mt-2 mb-0 leading-relaxed">
                   Masukkan email akunmu. Kami kirimkan tautan reset berlaku 30 menit.
                 </p>
               </div>
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
                 <div>
-                  <label htmlFor="fp-email" className="block text-sm font-medium text-[#141311] mb-1.5">
+                  <label htmlFor="fp-email" className="block text-sm font-semibold text-[#141316] mb-1.5">
                     Email
                   </label>
                   <input
@@ -74,7 +82,7 @@ export default function ForgotPassword() {
                     placeholder="nama@email.com"
                     autoComplete="email"
                   />
-                  {errors.email && <p className="text-sm text-[#c92616] mt-1 mb-0">{errors.email.message}</p>}
+                  {errors.email && <p className="text-sm text-[#d61f11] mt-1.5 mb-0">{errors.email.message}</p>}
                 </div>
                 <button type="submit" disabled={isSubmitting} className="btn btn--primary w-full">
                   {isSubmitting ? 'Mengirim...' : 'Kirim tautan reset'}

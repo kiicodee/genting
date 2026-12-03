@@ -78,18 +78,10 @@ const GIANT_TYPE_OPTS = JSON.stringify({
   focusY: 62,
 })
 
-function ArrowIcon() {
-  return (
-    <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-      <path className="m-arrow__stem" d="M1 6h8" />
-      <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
-    </svg>
-  )
-}
-
 export default function Landing() {
   const [cardTheme, setCardTheme] = useState<'dark' | 'light'>('dark')
   const [showPhoto, setShowPhoto] = useState(true)
+  const [floatPaused, setFloatPaused] = useState(false)
   const [activeSection, setActiveSection] = useState<string>('')
 
   useEffect(() => {
@@ -115,7 +107,7 @@ export default function Landing() {
 
   const page = (
     <>
-      {/* 1. NAV (nav-centre, dealt) */}
+      {/* 1. NAV (nav-centre) */}
       <header className="nav nav--centre">
         <div className="wrap nav__bar">
           <a className="skip-link" href="#top">
@@ -203,7 +195,6 @@ export default function Landing() {
             </Link>
             <Link className="btn btn--primary" to="/register">
               Buat kartu Genting
-              <ArrowIcon />
             </Link>
           </div>
 
@@ -216,189 +207,89 @@ export default function Landing() {
       </header>
 
       <main id="top">
-        {/* 2. HERO (triptych, dealt — Figma's hero for multi-output software) */}
-        <section className="hero hero--triptych bg-halo" id="hero" data-enter aria-labelledby="hero-h">
+        {/* 2. FLOATING CARD HERO (Split Editorial + Floating Hitam & Putih Physical Cards) */}
+        <section className="hero hero--split bg-halo" id="hero" data-enter aria-labelledby="hero-h">
           <div className="wrap">
-            <div className="hero-text grid hero__grid">
-              <div className="span-3">
+            <div className="hero-text grid hero-split">
+              <div className="span-5 hero-copy">
                 <h1 id="hero-h">Kartu medis darurat untuk dompetmu</h1>
                 <p className="hero__lead">
                   Cetak kartu 85,6 × 54 mm dan kode QR offline gratis. Golongan darah, alergi, dan
                   kontak keluarga terbaca tanpa sinyal.
                 </p>
+                <div className="btn-row">
+                  <Link className="btn btn--primary" to="/register">
+                    Buat kartu Genting
+                  </Link>
+                  <Link className="btn btn--secondary" to="/c/demo-token">
+                    Lihat kartu publik
+                  </Link>
+                </div>
+                <dl className="hero-facts">
+                  <div>
+                    <dt>Ukuran dompet</dt>
+                    <dd>{'85,6 × 54\u00A0mm'}</dd>
+                  </div>
+                  <div>
+                    <dt>Kode QR</dt>
+                    <dd>Offline</dd>
+                  </div>
+                  <div>
+                    <dt>Biaya</dt>
+                    <dd>Gratis</dd>
+                  </div>
+                </dl>
               </div>
 
               <div
-                className="ly-collage span-6 start-4"
-                role="img"
-                aria-label="Keluaran Genting: kartu identitas medis dompet, kode QR offline, dan layar darurat ponsel"
+                className={`span-6 start-7 hero-visual gt-hero-float ${floatPaused ? 'is-paused' : ''}`}
               >
-                {/* Set 1: all pieces <= 48% wide so stacked collage never breaks SR-6; bottom-right at 96%x96% */}
-                <div className="ly-collage__set is-on">
-                  <div
-                    className="ly-piece gt-qr-card"
-                    style={{ left: '48%', top: '44%', width: '48%', height: '52%' }}
-                  >
-                    <span className="gt-id__lbl">Kode QR offline</span>
-                    <div className="gt-qr-card__box">
-                      <QRCodeSVG
-                        value={SAMPLE_QR_PAYLOAD}
-                        size={112}
-                        level="M"
-                        includeMargin={false}
-                        fgColor="#141311"
-                        bgColor="#ffffff"
-                      />
-                    </div>
-                    <span className="gt-qr-card__foot">Terbaca tanpa sinyal</span>
-                  </div>
-
-                  <div className="ly-piece gt-id" style={{ left: '2%', top: '4%', width: '48%' }}>
-                    <div className="gt-id__top">
-                      <span className="gt-id__brand">Genting</span>
-                      <span className="gt-id__tag">ICE ID-1</span>
-                    </div>
-                    <div className="gt-id__body">
-                      <div>
-                        <span className="gt-id__lbl">Pemilik kartu</span>
-                        <p className="gt-id__name">Rina Putri</p>
-                      </div>
-                      <span className="gt-id__blood">O+</span>
-                    </div>
-                    <div className="gt-id__meta">
-                      <div>
-                        <span className="gt-id__lbl">Alergi</span>
-                        <span className="gt-id__val">Penisilin, Udang</span>
-                      </div>
-                      <div>
-                        <span className="gt-id__lbl">Kontak</span>
-                        <span className="gt-id__val">Ibu Rina</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="ly-piece gt-edit" style={{ left: '53%', top: '4%', width: '45%' }}>
-                    <span className="gt-edit__lbl">Profil medis · Darurat</span>
-                    <div className="gt-edit__field">
-                      <span>Golongan darah</span>
-                      <span>
-                        <em>O+</em>
-                      </span>
-                    </div>
-                    <div className="gt-edit__row">
-                      <span>Tampil publik</span>
-                      <span className="gt-edit__tg" aria-hidden="true" />
-                    </div>
-                  </div>
+                <div className="gt-hero-card gt-hero-card--front">
+                  <PhysicalIDCard
+                    data={SAMPLE_CARD_DATA}
+                    qrValue={SAMPLE_QR_PAYLOAD}
+                    defaultSide="front"
+                    interactiveFlip={false}
+                    showControls={false}
+                    theme="dark"
+                    showPhoto={true}
+                  />
                 </div>
-
-                {/* Set 2: Paper card + Mobile Emergency Screen + Theme Swatch */}
-                <div className="ly-collage__set" aria-hidden="true">
-                  <div
-                    className="ly-piece gt-id gt-id--light"
-                    style={{ left: '2%', top: '5%', width: '48%' }}
-                  >
-                    <div className="gt-id__top">
-                      <span className="gt-id__brand">Genting</span>
-                      <span className="gt-id__tag">Kertas A4</span>
-                    </div>
-                    <div className="gt-id__body">
-                      <div>
-                        <span className="gt-id__lbl">Pemilik kartu</span>
-                        <p className="gt-id__name">Rina Putri</p>
-                      </div>
-                      <span className="gt-id__blood">O+</span>
-                    </div>
-                    <div className="gt-id__meta">
-                      <div>
-                        <span className="gt-id__lbl">Kondisi</span>
-                        <span className="gt-id__val">Asma</span>
-                      </div>
-                      <div>
-                        <span className="gt-id__lbl">Catatan</span>
-                        <span className="gt-id__val">EpiPen di tas</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div
-                    className="ly-piece gt-phone"
-                    style={{ left: '55%', top: '28%', width: '41%', height: '68%' }}
-                  >
-                    <div className="gt-phone__in">
-                      <div className="gt-phone__bar">Kartu Darurat Medis</div>
-                      <div className="gt-phone__body">
-                        <span className="gt-id__lbl">Rina Putri</span>
-                        <span className="gt-phone__blood">O+</span>
-                        <span className="gt-id__val">Alergi: Penisilin, Udang</span>
-                        <span className="gt-id__lbl">Kondisi: Asma</span>
-                      </div>
-                      <div className="gt-phone__call">Telepon Ibu Rina</div>
-                    </div>
-                  </div>
-
-                  <div className="ly-piece gt-swatch" style={{ left: '4%', top: '62%', width: '44%' }}>
-                    <span>Tema cetak</span>
-                    <div className="gt-swatch__dots">
-                      <i className="on" style={{ background: '#141311' }} />
-                      <i style={{ background: '#f8f7f4', boxShadow: 'inset 0 0 0 1px #ccc' }} />
-                      <i style={{ background: '#c92616' }} />
-                    </div>
-                  </div>
+                <div className="gt-hero-card gt-hero-card--back">
+                  <PhysicalIDCard
+                    data={SAMPLE_CARD_DATA}
+                    qrValue={SAMPLE_QR_PAYLOAD}
+                    defaultSide="back"
+                    interactiveFlip={false}
+                    showControls={false}
+                    theme="light"
+                    showPhoto={false}
+                  />
                 </div>
-
-                {/* Set 3: Contacts + Print sheet */}
-                <div className="ly-collage__set" aria-hidden="true">
-                  <div className="ly-piece gt-edit" style={{ left: '2%', top: '5%', width: '48%' }}>
-                    <span className="gt-edit__lbl">Kontak darurat</span>
-                    <div className="gt-edit__field">
-                      <span>Ibu Rina</span>
-                      <span>
-                        <em>Utama</em>
-                      </span>
-                    </div>
-                    <div className="gt-edit__field">
-                      <span>Ayah Rina</span>
-                      <span>Prioritas 2</span>
-                    </div>
-                  </div>
-
-                  <div
-                    className="ly-piece gt-qr-card"
-                    style={{ left: '48%', top: '44%', width: '48%', height: '52%' }}
-                  >
-                    <span className="gt-id__lbl">Lembar cetak A4</span>
-                    <div className="gt-qr-card__box">
-                      <QRCodeSVG
-                        value={SAMPLE_QR_PAYLOAD}
-                        size={100}
-                        level="M"
-                        includeMargin={false}
-                        fgColor="#141311"
-                        bgColor="#ffffff"
-                      />
-                    </div>
-                    <span className="gt-qr-card__foot">85,6 × 54 mm</span>
-                  </div>
-
-                  <div className="ly-piece gt-swatch" style={{ left: '3%', top: '58%', width: '36%' }}>
-                    <span>Mode QR</span>
-                    <span className="gt-id__lbl">Hybrid aktif</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="span-3 start-10 hero__cta">
-                <Link className="btn btn--primary" to="/register">
-                  Buat kartu Genting
-                  <ArrowIcon />
-                </Link>
+                <button
+                  type="button"
+                  className="loop-pause"
+                  aria-pressed={floatPaused}
+                  aria-label={floatPaused ? 'Lanjutkan animasi kartu' : 'Jeda animasi kartu'}
+                  onClick={() => setFloatPaused(p => !p)}
+                >
+                  {floatPaused ? (
+                    <svg viewBox="0 0 14 14" aria-hidden="true">
+                      <path d="M4 2.5 11.5 7 4 11.5z" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 14 14" aria-hidden="true">
+                      <rect x="3" y="2.5" width="2.8" height="9" rx="0.8" />
+                      <rect x="8.2" y="2.5" width="2.8" height="9" rx="0.8" />
+                    </svg>
+                  )}
+                </button>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 3. APP FRAME (#aplikasi — real Genting 2-pane workspace across .wrap) */}
+        {/* 3. APP FRAME (#aplikasi — Real Genting Medical Profile Editor -> Live Card & QR Sync) */}
         <section className="section" id="aplikasi" aria-labelledby="aplikasi-h">
           <div className="wrap">
             <div className="grid">
@@ -407,12 +298,12 @@ export default function Landing() {
               </h2>
               <div className="span-6 start-7 stack-4">
                 <p>
-                  Isi data medis sekali di Genting. Setiap pembaruan langsung memperbarui kartu
-                  publik, lembar cetak A4, dan kode QR.
+                  Isi data medis sekali di Genting. Setiap pembaruan langsung menyinkronkan kartu
+                  dompet, lembar cetak A4, dan kode QR.
                 </p>
                 <p>
                   <Link className="link" to="/c/demo-token">
-                    Lihat kartu publik
+                    Coba kartu publik
                   </Link>
                 </p>
               </div>
@@ -421,182 +312,116 @@ export default function Landing() {
             <div
               className="ui app fill"
               role="img"
-              aria-label="Dashboard profil medis Genting dengan daftar bagian profil di kiri dan kartu darurat di kanan"
-              data-ui-pause-host=""
+              aria-label="Editor profil medis Genting di kiri yang otomatis menyinkronkan kartu dompet fisik dan kode QR offline di kanan"
             >
-              {/* Left pane: window fragment rewritten to Genting (6 clean rows, zero truncation) */}
-              <div className="app__pane app__pane--list">
-                <div
-                  className="ui ui-panel ui-win"
-                  data-ui="window"
-                  data-open="Aktif"
-                  data-work="Menyimpan"
-                  data-done="Tersimpan"
-                >
-                  <div className="ui-win__bar">
-                    <span className="ui-dots" aria-hidden="true">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                    <span className="ui-win__crumb">
-                      Genting <i>/</i> <b>Profil medis</b>
-                    </span>
-                    <span className="ui-spacer" />
-                    <span className="ui-win__search" aria-hidden="true">
-                      <span className="ui-win__ph">Cari bagian</span>
-                      <span className="ui-kbd">/</span>
-                    </span>
+              {/* Left Pane: Real Medical Profile Form */}
+              <div className="gt-ws-pane gt-ws-pane--editor">
+                <div className="gt-ws-bar">
+                  <span className="gt-ws-bar__title">Editor Profil Medis</span>
+                  <span className="gt-ws-bar__badge">Tersinkron</span>
+                </div>
+                <div className="gt-ws-body">
+                  <div className="gt-ws-field">
+                    <span className="gt-ws-lbl">Nama lengkap</span>
+                    <div className="gt-ws-input">
+                      <span>Rina Putri</span>
+                    </div>
                   </div>
-                  <div className="ui-win__body">
-                    <nav className="ui-win__side" aria-hidden="true">
-                      <span className="ui-win__nav is-on">
-                        Profil<em>6</em>
-                      </span>
-                      <span className="ui-win__nav">
-                        Alergi<em>2</em>
-                      </span>
-                      <span className="ui-win__nav">
-                        Kontak<em>2</em>
-                      </span>
-                      <span className="ui-win__nav">Cetak A4</span>
-                      <span className="ui-win__label">Keluaran</span>
-                      <span className="ui-win__nav">
-                        <span className="ui-win__hash">#</span>Dompet
-                      </span>
-                      <span className="ui-win__nav">
-                        <span className="ui-win__hash">#</span>Helm
-                      </span>
-                    </nav>
-                    <div className="ui-win__main">
-                      <div className="ui-win__cols" aria-hidden="true">
-                        <span>Bagian</span>
-                        <span>Isi kartu</span>
-                        <span>Status</span>
-                        <span>Sisi</span>
-                      </div>
-                      <ul className="ui-win__rows">
-                        <li className="ui-win__row" data-row="">
-                          <span className="ui-avatar" data-tone="1">
-                            GD
-                          </span>
-                          <span className="ui-win__who">Golongan darah</span>
-                          <span className="ui-win__sub">O positif (wajib)</span>
-                          <span className="ui-win__st" data-st="">
-                            Aktif
-                          </span>
-                          <span className="ui-win__age">Depan</span>
-                        </li>
-                        <li className="ui-win__row" data-row="">
-                          <span className="ui-avatar" data-tone="2">
-                            AO
-                          </span>
-                          <span className="ui-win__who">Alergi obat</span>
-                          <span className="ui-win__sub">Penisilin · Berat</span>
-                          <span className="ui-win__st" data-st="">
-                            Aktif
-                          </span>
-                          <span className="ui-win__age">Depan</span>
-                        </li>
-                        <li className="ui-win__row" data-row="">
-                          <span className="ui-avatar" data-tone="3">
-                            AM
-                          </span>
-                          <span className="ui-win__who">Alergi makanan</span>
-                          <span className="ui-win__sub">Udang · Ruam kulit</span>
-                          <span className="ui-win__st" data-st="">
-                            Aktif
-                          </span>
-                          <span className="ui-win__age">Depan</span>
-                        </li>
-                        <li className="ui-win__row" data-row="">
-                          <span className="ui-avatar" data-tone="4">
-                            KM
-                          </span>
-                          <span className="ui-win__who">Kondisi medis</span>
-                          <span className="ui-win__sub">Asma · Inhaler</span>
-                          <span className="ui-win__st is-done" data-st="">
-                            Tersimpan
-                          </span>
-                          <span className="ui-win__age">Sisi 2</span>
-                        </li>
-                        <li className="ui-win__row" data-row="">
-                          <span className="ui-avatar" data-tone="5">
-                            KU
-                          </span>
-                          <span className="ui-win__who">Kontak utama</span>
-                          <span className="ui-win__sub">Ibu Rina · 1-ketuk</span>
-                          <span className="ui-win__st is-done" data-st="">
-                            Tersimpan
-                          </span>
-                          <span className="ui-win__age">Depan</span>
-                        </li>
-                        <li className="ui-win__row" data-row="">
-                          <span className="ui-avatar" data-tone="1">
-                            QR
-                          </span>
-                          <span className="ui-win__who">Kode QR</span>
-                          <span className="ui-win__sub">Hybrid · Siap pindai</span>
-                          <span className="ui-win__st is-done" data-st="">
-                            Tersimpan
-                          </span>
-                          <span className="ui-win__age">Siap</span>
-                        </li>
-                      </ul>
+                  <div className="gt-ws-field">
+                    <span className="gt-ws-lbl">Golongan darah &amp; rhesus</span>
+                    <div className="gt-ws-seg">
+                      <span className="gt-ws-seg__cell">A</span>
+                      <span className="gt-ws-seg__cell">B</span>
+                      <span className="gt-ws-seg__cell">AB</span>
+                      <span className="gt-ws-seg__cell is-on">O+</span>
+                      <span className="gt-ws-seg__cell">O-</span>
+                    </div>
+                  </div>
+                  <div className="gt-ws-field">
+                    <span className="gt-ws-lbl">Alergi obat &amp; makanan</span>
+                    <div className="gt-ws-input">
+                      <span>Penisilin (berat) · Udang (sedang)</span>
+                    </div>
+                  </div>
+                  <div className="gt-ws-field">
+                    <span className="gt-ws-lbl">Kondisi &amp; catatan medis</span>
+                    <div className="gt-ws-input">
+                      <span>Asma · EpiPen di ransel merah</span>
+                    </div>
+                  </div>
+                  <div className="gt-ws-field">
+                    <span className="gt-ws-lbl">Kontak darurat utama</span>
+                    <div className="gt-ws-input">
+                      <span>Ibu Rina (Orang tua)</span>
+                      <span style={{ color: '#b81a0e', fontSize: '12px', fontWeight: 600 }}>1-ketuk</span>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Right pane: live Genting emergency record preview (5 crisp rows, fits cleanly at 390px) */}
-              <div className="app__pane app__pane--open">
-                <div className="gt-app-card">
-                  <div className="gt-app-card__head">
-                    <div>
-                      <strong>Kartu Darurat Medis</strong>
-                      <div style={{ color: 'var(--u-muted)', fontSize: '12px' }}>
-                        Pratinjau layar penolong · Tanpa login
+              {/* Right Pane: Live Synchronized Card & QR Output */}
+              <div className="gt-ws-pane gt-ws-pane--preview">
+                <div className="gt-ws-bar">
+                  <span className="gt-ws-bar__title">Keluaran Kartu &amp; QR</span>
+                  <span style={{ color: '#4f4e57', fontSize: '12px', fontWeight: 500 }}>
+                    Otomatis diperbarui
+                  </span>
+                </div>
+                <div className="gt-ws-body">
+                  <div className="gt-ws-mini-card">
+                    <div className="gt-ws-mini-card__top">
+                      <strong style={{ fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <rect width="16" height="16" rx="4" fill="#d61f11" />
+                          <path d="M7 3.5h2V7h3.5v2H9v3.5H7V9H3.5V7H7V3.5z" fill="#ffffff" />
+                        </svg>
+                        Genting · Kartu Dompet
+                      </strong>
+                      <span style={{ color: '#a8a8b3', fontFamily: 'var(--font-mono)' }}>85,6×54 mm</span>
+                    </div>
+                    <div className="gt-ws-mini-card__main">
+                      <div>
+                        <span style={{ color: '#a8a8b3', fontSize: '11px', display: 'block' }}>
+                          Pemilik kartu
+                        </span>
+                        <strong style={{ fontSize: '18px', fontWeight: 600, letterSpacing: '-0.02em' }}>
+                          Rina Putri
+                        </strong>
+                      </div>
+                      <div style={{ textAlign: 'right' }}>
+                        <span style={{ color: '#a8a8b3', fontSize: '10px', fontFamily: 'var(--font-mono)', display: 'block' }}>
+                          GOL. DARAH
+                        </span>
+                        <strong style={{ color: '#ff7a6b', fontSize: '22px', fontWeight: 700, lineHeight: 1.05, letterSpacing: '-0.02em' }}>
+                          O+
+                        </strong>
                       </div>
                     </div>
-                    <span className="ui-chip">Mode offline</span>
+                    <div className="gt-ws-mini-card__meta">
+                      <span>
+                        <span style={{ color: '#ff8478' }}>Alergi:</span> Penisilin, Udang
+                      </span>
+                      <span>
+                        <span style={{ color: '#a8a8b3' }}>Kontak:</span> Ibu Rina
+                      </span>
+                    </div>
                   </div>
 
-                  <div className="gt-app-card__grid">
-                    <div>
-                      <div style={{ color: 'var(--u-muted)', fontSize: '12px' }}>Nama pemilik</div>
-                      <div style={{ fontSize: '22px', fontWeight: 500, letterSpacing: '-0.02em' }}>
-                        Rina Putri
-                      </div>
-                      <div style={{ color: 'var(--u-muted)', marginTop: '4px' }}>
-                        Diperbarui 14 November 2026
-                      </div>
+                  <div className="gt-ws-qr-box">
+                    <div className="gt-ws-qr-frame">
+                      <QRCodeSVG
+                        value={SAMPLE_QR_PAYLOAD}
+                        size={86}
+                        level="M"
+                        includeMargin={false}
+                        fgColor="#111113"
+                        bgColor="#ffffff"
+                      />
                     </div>
-                    <div className="gt-app-card__blood">
-                      <span>Golongan darah</span>
-                      <strong>O+</strong>
-                    </div>
-                  </div>
-
-                  <div className="gt-app-card__rows">
-                    <div className="gt-app-card__row">
-                      <span>Alergi obat</span>
-                      <strong>Penisilin (sesak napas)</strong>
-                    </div>
-                    <div className="gt-app-card__row">
-                      <span>Alergi makanan</span>
-                      <strong>Udang (ruam kulit)</strong>
-                    </div>
-                    <div className="gt-app-card__row">
-                      <span>Kondisi medis</span>
-                      <strong>Asma · Inhaler di tas</strong>
-                    </div>
-                    <div className="gt-app-card__row">
-                      <span>Catatan khusus</span>
-                      <strong>EpiPen di ransel merah</strong>
-                    </div>
-                    <div className="gt-app-card__row">
-                      <span>Kontak utama</span>
-                      <strong>Ibu Rina (Orang tua)</strong>
+                    <div className="gt-ws-qr-info">
+                      <strong>Kode QR Offline Aktif</strong>
+                      <span>Terbaca kamera bawaan tanpa sinyal internet.</span>
+                      <span>Siap dicetak pada kertas A4 atau stiker helm.</span>
                     </div>
                   </div>
                 </div>
@@ -605,7 +430,7 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* 4. FEATURES 2x2 (#fitur, .g2 — two screens of two cards each) */}
+        {/* 4. FEATURES 2x2 (#fitur, .g2 — Crimson-red grounds & fluted-glass) */}
         <section className="section g2" id="fitur" aria-labelledby="fitur-h">
           <div className="wrap">
             <div className="group">
@@ -617,7 +442,7 @@ export default function Landing() {
               </div>
 
               <div className="grid">
-                {/* Card 1: Pulsing diagram card */}
+                {/* Card 1: Pulsing diagram card on red ground */}
                 <article className="card card--row card--open span-6 m-nolift">
                   <h3>Kode QR offline terbaca tanpa sinyal</h3>
                   <p>
@@ -629,7 +454,7 @@ export default function Landing() {
                   </div>
                 </article>
 
-                {/* Card 2: Visibility toggles fragment */}
+                {/* Card 2: Visibility toggles fragment on red fluted-glass */}
                 <article className="card card--row card--open span-6 m-nolift">
                   <h3>Pengaturan data pada kartu publik</h3>
                   <p>
@@ -712,7 +537,7 @@ export default function Landing() {
 
             {/* Second row of 2x2 (second screen of .g2) */}
             <div className="grid">
-              {/* Card 3: Checklist fragment (the one fragment loop on screen 2) */}
+              {/* Card 3: Checklist fragment on red fluted-glass */}
               <article className="card card--row card--open span-6 m-nolift">
                 <h3>Lembar cetak kartu A4 siap potong</h3>
                 <p>
@@ -788,7 +613,7 @@ export default function Landing() {
                 </div>
               </article>
 
-              {/* Card 4: Notify fragment (1-tap emergency calls) */}
+              {/* Card 4: Notify fragment on red fluted-glass */}
               <article className="card card--row card--open span-6 m-nolift">
                 <h3>Kontak darurat satu ketuk di kartu</h3>
                 <p>
@@ -856,7 +681,7 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* 5. DEALT MOMENT (#momen — giant-type-pass, scroll statement with verified local photo) */}
+        {/* 5. DEALT MOMENT (#momen — giant-type-pass) */}
         <section
           className="section"
           id="momen"
@@ -896,15 +721,15 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* 6. PHYSICAL CARD WORKBENCH (#kartu — split-text-left + dealt bg-band) */}
-        <section className="section bg-band" id="kartu" aria-labelledby="kartu-h">
+        {/* 6. PHYSICAL CARD STUDIO (#kartu — Clean White ground, Hitam & Putih Card Switcher) */}
+        <section className="section" id="kartu" aria-labelledby="kartu-h">
           <div className="wrap">
             <div className="grid">
               <div className="span-5 split-col">
                 <h2 id="kartu-h">Cetak kartu medis dari browser</h2>
                 <p className="t-lead">
-                  Pilih tema gelap atau kertas terang, atur pas foto, lalu cetak di kertas A4 dengan
-                  garis potong.
+                  Pilih warna kartu hitam atau putih, atur pas foto 3:4, lalu cetak di kertas A4
+                  dengan garis potong.
                 </p>
                 <ul className="rows">
                   <li>
@@ -912,48 +737,61 @@ export default function Landing() {
                     <span className="rows__value">85,6 × 54 mm</span>
                   </li>
                   <li>
-                    <span className="rows__name">Biaya pembuatan</span>
-                    <span className="rows__value">Gratis</span>
+                    <span className="rows__name">Pilihan warna</span>
+                    <span className="rows__value">Hitam &amp; Putih</span>
                   </li>
                   <li>
-                    <span className="rows__name">Akses kamera</span>
-                    <span className="rows__value">Tanpa aplikasi</span>
+                    <span className="rows__name">Biaya cetak</span>
+                    <span className="rows__value">Gratis</span>
                   </li>
                 </ul>
 
-                <div className="tabs" role="group" aria-label="Pengaturan pratinjau kartu">
-                  <button
-                    type="button"
-                    className="tab"
-                    aria-pressed={cardTheme === 'dark'}
-                    aria-selected={cardTheme === 'dark'}
-                    onClick={() => setCardTheme(t => (t === 'dark' ? 'light' : 'dark'))}
-                  >
-                    {cardTheme === 'dark' ? 'Ganti tema terang' : 'Ganti tema gelap'}
-                  </button>
-                  <button
-                    type="button"
-                    className="tab"
-                    aria-pressed={showPhoto}
-                    aria-selected={showPhoto}
-                    onClick={() => setShowPhoto(p => !p)}
-                  >
-                    {showPhoto ? 'Sembunyikan foto' : 'Tampilkan foto'}
-                  </button>
+                <div className="gt-card-controls">
+                  <div className="tabs gt-pill-tabs" role="tablist" aria-label="Pilih warna kartu medis">
+                    <button
+                      type="button"
+                      role="tab"
+                      className="tab"
+                      aria-selected={cardTheme === 'dark'}
+                      onClick={() => setCardTheme('dark')}
+                    >
+                      Pilih hitam
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      className="tab"
+                      aria-selected={cardTheme === 'light'}
+                      onClick={() => setCardTheme('light')}
+                    >
+                      Pilih putih
+                    </button>
+                  </div>
+
+                  <div className="tabs gt-pill-tabs">
+                    <button
+                      type="button"
+                      className="tab"
+                      aria-pressed={showPhoto}
+                      onClick={() => setShowPhoto(p => !p)}
+                    >
+                      {showPhoto ? 'Tutup foto' : 'Pasang foto'}
+                    </button>
+                  </div>
                 </div>
 
                 <p>
                   <Link className="link" to="/profile/qr">
-                    Buka studio cetak A4
+                    Buka cetak A4
                   </Link>
                 </p>
               </div>
 
-              <div className="gt-card-stage span-6 start-7">
+              <div className="frame ui gt-card-stage span-6 start-7">
                 <PhysicalIDCard
                   data={SAMPLE_CARD_DATA}
                   qrValue={SAMPLE_QR_PAYLOAD}
-                  interactiveFlip={true}
+                  interactiveFlip={false}
                   showControls={true}
                   theme={cardTheme}
                   showPhoto={showPhoto}
@@ -963,7 +801,7 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* 7. FAQ (#faq — aligned on shared start-7 split line + 5 open questions filling screen cleanly) */}
+        {/* 7. FAQ (#faq — aligned on shared start-7 split line) */}
         <section className="section" id="faq" aria-labelledby="faq-h">
           <div className="wrap">
             <div className="grid">
@@ -1036,7 +874,7 @@ export default function Landing() {
         </section>
       </main>
 
-      {/* 8. FOOTER.CLOSING (close-word + footer-columns, dealt) */}
+      {/* 8. FOOTER.CLOSING (close-word + footer-columns) */}
       <footer className="footer closing" id="contact" aria-labelledby="close-h">
         <div className="wrap">
           <div className="closing__cta close--word">
@@ -1047,7 +885,6 @@ export default function Landing() {
               </div>
               <Link className="btn btn--primary" to="/register">
                 Buat kartu Genting
-                <ArrowIcon />
               </Link>
             </div>
             <p className="close__word" aria-hidden="true">
